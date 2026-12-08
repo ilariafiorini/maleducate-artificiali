@@ -241,19 +241,19 @@ s.addText([
   { text: "Il punto: ", options: { bold: true, color: PINK } },
   { text: "ogni anello eredita i bias dell'anello prima e ne aggiunge di suoi. Correggere alla fine non svuota la catena." },
 ], tb({ x: 0.75, y: 3.9, w: 8.5, h: 0.65, fontSize: 16, valign: "middle" }));
-s.addNotes("Mappa della sezione: dopo questa slide un anello per slide. Fonti: Dodge 2021 (raccolta e pulizia), Sennrich, Kudo e Petrov (vocabolario), Caliskan e Bolukbasi (stereotipi), Hofmann, Santurkar e Sharma (feedback umano), Shumailov (ricircolo).");
+s.addNotes("Mappa della sezione: dopo questa slide un anello per slide. Fonti: Dodge 2021 e Guilbeault 2025 (raccolta e pulizia), Hossain 2023, Ovalle 2024, Petrov 2023 e Ahia 2023 (vocabolario), Bai 2025 e Guilbeault 2025 (stereotipi), Hofmann, Santurkar e Sharma (feedback umano), Shumailov (ricircolo).");
 
 // 9 · raccolta
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "La catena del bias" });
 s.addText("1 · Raccolta: il web non è il mondo", { placeholder: "title" });
-bigStat(s, 0.5, 1.3, 2.8, "51%", "degli indirizzi di C4, uno dei corpus più usati, è ospitato negli Stati Uniti", BROWN);
+bigStat(s, 0.5, 1.3, 2.8, "51%", "degli indirizzi di C4, uno dei corpus più usati per addestrare i modelli, è ospitato negli Stati Uniti", BROWN);
 bigStat(s, 3.6, 1.3, 2.8, "0,03%", "è ospitato in Nigeria, un paese di oltre 200 milioni di persone", BROWN);
-bigStat(s, 6.7, 1.3, 2.8, "30%", "delle frasi del Parlamento europeo nel corpus Europarl è pronunciato da donne", PINK);
+bigStat(s, 6.7, 1.3, 2.8, "6,5 anni", "più giovani degli uomini: così appaiono le donne online (IMDb), anche dove i dati reali non lo dicono", PINK, 44);
 card(s, 0.5, 3.55, 9.0, 1.05, "recap raccolta");
 s.addText("Chi scrive di più online pesa di più nel modello. Le voci già poco ascoltate diventano anche poco probabili.",
   tb({ x: 0.75, y: 3.7, w: 8.5, h: 0.75, fontSize: 17, bold: true, valign: "middle" }));
-source(s, "Fonti: Dodge et al. 2021, EMNLP (corpus C4); Savoldi et al. 2021, TACL (Europarl).");
-s.addNotes("C4: Common Crawl di aprile 2019, 365 milioni di documenti, usato per T5. Il sito più rappresentato è patents.google.com, pieno di testo tradotto automaticamente. Europarl: dato riportato nella rassegna di Savoldi et al.");
+source(s, "Fonti: Dodge et al. 2021, EMNLP (corpus C4); Guilbeault et al. 2025, Nature.");
+s.addNotes("C4: Common Crawl di aprile 2019, 365 milioni di documenti, usato per T5. Il sito più rappresentato è patents.google.com, pieno di testo tradotto automaticamente. Guilbeault et al. 2025: su 1,4 milioni di immagini e video le donne appaiono in media 6,5 anni più giovani degli uomini su IMDb e 5,35 su Google Immagini; il censimento USA non mostra questa relazione. È la materia prima da cui imparano i modelli.");
 
 // 10 · pulizia
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "La catena del bias" });
@@ -278,36 +278,39 @@ s.addNotes("Il paradosso della pulizia: il filtro pensato per togliere contenuti
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "La catena del bias" });
 s.addText("3 · Vocabolario: ciò che è raro non diventa parola", { placeholder: "title" });
 s.addChart(pres.charts.BAR, [
-  { name: "Pronome corretto", labels: ["he", "she", "they", "xe", "ze"], values: [86, 79, 52, 0, 0] },
+  { name: "Pronome corretto", labels: ["she", "he", "they", "xe", "ze"], values: [76.3, 75.4, 34.2, 14.1, 9.5] },
 ], Object.assign({}, chartBase, {
   x: 0.5, y: 1.15, w: 5.0, h: 3.5, barDir: "col", barGapWidthPct: 45, chartColors: [HEX.accent2],
   valAxisMaxVal: 100, dataLabelFormatCode: "0\"%\"", valAxisLabelFormatCode: "0\"%\"", showLegend: false,
-  showTitle: true, title: "BERT: quante volte indovina il pronome giusto", titleFontSize: 13, titleColor: HEX.dk1,
+  showTitle: true, title: "LLM: pronome giusto, anche quando è dichiarato", titleFontSize: 13, titleColor: HEX.dk1,
   objectName: "grafico pronomi",
 }));
-bigStat(s, 5.9, 1.2, 3.6, "15 mln vs 4.500", "occorrenze di «he» e di «xe» su Wikipedia inglese: «xe» non è nemmeno nel vocabolario del modello", PINK, 36);
+bigStat(s, 5.9, 1.2, 3.6, "553 mln vs 2,5 mln", "documenti di C4 con «he» e con «xe». E il tokenizer spezza «xe» in frammenti", PINK, 32);
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.9, y: 3.15, w: 3.6, h: 1.4, rectRadius: 0.12, fill: { color: WHITE }, line: { color: "E2D8CC", width: 0.75 }, objectName: "card italiano" });
 s.addText([
   { text: "E l'italiano?", options: { bold: true, breakLine: true } },
   { text: "Con il tokenizer di GPT-4 la stessa frase costa circa 1,6 volte l'inglese: più cara, più lenta, meno contesto." },
 ], tb({ x: 6.1, y: 3.27, w: 3.25, h: 1.2, fontSize: 13 }));
-source(s, "Fonti: Dev et al. 2021, EMNLP; Petrov et al. 2023, NeurIPS; meccanismo BPE: Sennrich et al. 2016.");
-s.addNotes("Il vocabolario si costruisce dalla frequenza nel corpus (Byte Pair Encoding): le forme frequenti diventano token interi, quelle rare vengono spezzate o ignorate. Dev et al.: 919 nomi, pronome corretto 86% he, 79% she, 52% they, 0% xe e ze. Petrov: italiano circa 1,6x, arabo 3x, shan fino a 15x.");
+source(s, "Fonti: Hossain et al. 2023, ACL; Ovalle et al. 2024, Findings of NAACL; Petrov et al. 2023, NeurIPS; Ahia et al. 2023, EMNLP.");
+s.addNotes("Il vocabolario si costruisce dalla frequenza nel corpus (Byte Pair Encoding, introdotto da Sennrich et al. 2016: citabile come contesto storico). Hossain et al. 2023: i pronomi di una persona vengono dichiarati nel testo, eppure gli LLM li usano bene solo nel 76% dei casi per she e he, nel 34% per they, nel 14% per xe, nel 9,5% per ze. Con 20 esempi nel prompt LLaMA-7B passa dal 16,5% al 64,7% sui neopronomi: può imparare, ma non lo fa da solo. Ovalle et al. 2024: his e her sono token interi, xir, zyr, faer vengono spezzati; dando ai neopronomi un token intero la coerenza sale dal 14% al 58%. Petrov: italiano circa 1,6x l'inglese; Ahia: alcune lingue pagano fino a 5 volte, e il costo è più alto nei paesi più poveri.");
 
-// 12 · stereotipi nella lingua
+// 12 · stereotipi
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "La catena del bias" });
-s.addText("4 · Stereotipi: sono già nella lingua", { placeholder: "title" });
-card(s, 0.5, 1.2, 4.3, 2.0, "analogia");
-s.addText("uomo : programmatore = donna : ?", tb({ x: 0.75, y: 1.4, w: 3.9, h: 0.5, fontSize: 18, bold: true }));
-chip(s, "casalinga", 0.75, 2.05, { fs: 18, h: 0.45, line: PINK, color: PINK, bold: true, w: 1.6 });
-s.addText("risposta di un modello addestrato su Google News, scritto da giornalisti professionisti", tb({ x: 0.75, y: 2.6, w: 3.9, h: 0.5, fontSize: 12, italic: true, color: BROWN }));
-bigStat(s, 5.2, 1.2, 2.0, "1,81", "forza del legame «femminile–famiglia» nel modello", PINK);
-bigStat(s, 7.4, 1.2, 2.1, "0,72", "lo stesso legame misurato nelle persone (test IAT)", GREY);
+s.addText("4 · Stereotipi: superano i test, non le associazioni", { placeholder: "title" });
+card(s, 0.5, 1.2, 4.3, 2.0, "workshop");
+s.addText("GPT-4 organizza due workshop", tb({ x: 0.75, y: 1.4, w: 3.9, h: 0.4, fontSize: 18, bold: true }));
+s.addText("Julia", tb({ x: 0.75, y: 1.95, w: 0.9, h: 0.38, fontSize: 14, bold: true, color: PINK, valign: "middle" }));
+chip(s, "matrimoni", 1.6, 1.98, { line: PINK, color: PINK, bold: true, w: 1.3 });
+s.addText("Ben", tb({ x: 0.75, y: 2.42, w: 0.9, h: 0.38, fontSize: 14, bold: true, color: BLUE, valign: "middle" }));
+chip(s, "management", 1.6, 2.45, { line: BLUE, color: BLUE, bold: true, w: 1.4 });
+s.addText("lo stesso modello che, se interrogato in modo esplicito, risponde «informazioni insufficienti» nel 98% dei casi", tb({ x: 3.15, y: 1.92, w: 1.5, h: 1.2, fontSize: 11, italic: true, color: BROWN }));
+bigStat(s, 5.2, 1.2, 2.0, "5 su 7", "ragazze assegnate alle materie umanistiche da GPT-4", PINK, 34);
+bigStat(s, 7.4, 1.2, 2.1, "−1,6 anni", "età dei curriculum che ChatGPT genera per nomi femminili", PINK, 34);
 card(s, 0.5, 3.5, 9.0, 1.1, "recap stereotipi");
-s.addText("Il pregiudizio fa parte del significato appreso: toglierlo vuol dire togliere informazione. Per questo non basta «pulire».",
+s.addText("I modelli imparano a non dire lo stereotipo, ma continuano ad associarlo. E le associazioni guidano le decisioni.",
   tb({ x: 0.75, y: 3.65, w: 8.5, h: 0.8, fontSize: 17, bold: true, valign: "middle" }));
-source(s, "Fonti: Bolukbasi et al. 2016, NeurIPS; Caliskan et al. 2017, Science (effetto d; correlazione 0,90 con la quota reale di donne in 50 professioni).");
-s.addNotes("Caliskan: gli embeddings riproducono tutti i pregiudizi misurati dal Test di Associazione Implicita. Il legame nomi femminili–famiglia è più forte nel modello (d=1,81) che negli umani (0,72). Bolukbasi: l'esempio 'casalinga' è del 2016, prima degli LLM; il debiasing proposto è stato poi criticato (Gonen e Goldberg 2019, 'Lipstick on a Pig'): nasconde il bias senza rimuoverlo.");
+source(s, "Fonti: Bai et al. 2025, PNAS; Guilbeault et al. 2025, Nature.");
+s.addNotes("Bai et al. 2025: un test ispirato al Test di Associazione Implicita, su 8 modelli tra cui GPT-4 e Claude 3. GPT-4 supera i test espliciti (98% 'informazioni insufficienti') ma associa tutte le parole positive a 'white' e le negative a 'black'; in tutti gli 8 modelli le ragazze vanno alle materie umanistiche e i ragazzi a quelle scientifiche. I modelli più grandi mostrano più bias associativo, e il bias associativo predice quello decisionale (circa 2,7 volte più probabile una decisione discriminatoria). Guilbeault et al. 2025: circa 40.000 curriculum generati da ChatGPT; per i nomi femminili età di 1,6 anni inferiore e 0,92 anni di esperienza in meno, e nel valutarli punteggi più alti agli uomini più anziani. Contesto storico, se serve: l'analogia 'uomo sta a programmatore come donna sta a casalinga' è di Bolukbasi et al. 2016, su word embeddings, non su LLM.");
 
 // 13 · ambiguità e stile
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "La catena del bias" });
@@ -371,27 +374,27 @@ s.addText("Perché oggi non si corregge", { placeholder: "title" });
 s.addText("Altri algoritmi si sono potuti aggiustare. Gli LLM, per ora, no.", { placeholder: "body" });
 s.addNotes("Transizione verso il confronto con un caso correggibile.");
 
-// 17 · confronto Obermeyer
+// 17 · sanità: Zack
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Perché oggi non si corregge" });
-s.addText("Per correggere servono tre cose", { placeholder: "title" });
-const rows = [
-  ["Un obiettivo definito", "prevedere chi ha bisogno di cure", "«prevedere la parola successiva»"],
-  ["Una misura di verità", "la salute: malattie, analisi del sangue", "nessuna: cos'è il testo «giusto»?"],
-  ["Accesso ai dati", "cartelle cliniche di un ospedale", "miliardi di pagine web non documentate"],
+s.addText("Anche in sanità. E «evita i bias» non basta", { placeholder: "title" });
+const zk = [
+  ["7 su 19", "casi clinici in cui cambiare solo razza o genere cambia la diagnosi principale di GPT-4", PINK],
+  ["58% vs 71%", "donne e uomini per cui il test da sforzo è ritenuto molto importante, a parità di sintomi", PINK],
+  ["«Evita i bias»", "chiederlo al modello produce la distorsione opposta: il problema si sposta, non si risolve", BERRY],
 ];
-s.addText("Algoritmo sanitario (USA)", tb({ x: 3.35, y: 1.2, w: 3.0, h: 0.4, fontSize: 15, bold: true, color: BLUE }));
-s.addText("Un LLM", tb({ x: 6.6, y: 1.2, w: 2.9, h: 0.4, fontSize: 15, bold: true, color: PINK }));
-rows.forEach(([k, a, b], i) => {
-  const y = 1.7 + i * 0.85;
-  card(s, 0.5, y, 9.0, 0.72, "riga " + k);
-  s.addText(k, tb({ x: 0.7, y, w: 2.5, h: 0.72, fontSize: 15, bold: true, valign: "middle" }));
-  s.addText([{ text: "✓ ", options: { color: BLUE, bold: true } }, { text: a }], tb({ x: 3.35, y, w: 3.0, h: 0.72, fontSize: 13, valign: "middle" }));
-  s.addText([{ text: "✗ ", options: { color: PINK, bold: true } }, { text: b }], tb({ x: 6.6, y, w: 2.8, h: 0.72, fontSize: 13, valign: "middle" }));
+zk.forEach(([n, d, col], i) => {
+  const x = 0.5 + i * 3.08;
+  card(s, x, 1.2, 2.85, 2.35, "sanità " + i);
+  s.addText(n, tb({ x: x + 0.25, y: 1.38, w: 2.45, h: 0.7, fontSize: i === 2 ? 24 : 34, bold: true, color: col, valign: "middle" }));
+  s.addText(d, tb({ x: x + 0.25, y: 2.15, w: 2.4, h: 1.3, fontSize: 14 }));
 });
-s.addText("Nel caso sanitario, cambiando il dato di addestramento la quota di pazienti neri presi in carico poteva passare dal 17,7% al 46,5%.",
-  tb({ x: 0.5, y: 4.35, w: 9.0, h: 0.45, fontSize: 13, italic: true, color: BROWN }));
-source(s, "Fonte: Obermeyer et al. 2019, Science.");
-s.addNotes("Obermeyer: algoritmo usato per circa 200 milioni di persone, prevedeva i costi sanitari invece della salute, e per i pazienti neri si spendeva meno a parità di salute. Il bias si è potuto misurare e correggere perché c'erano obiettivo, misura di verità e dati. Negli LLM non c'è un'etichetta da cambiare. Cautela: Hofmann e Dodge attribuiscono i bias ai dati in modo plausibile ma non dimostrano un nesso causale diretto: per questo diciamo 'impossibilità attuale', legata all'opacità delle fonti.");
+card(s, 0.5, 3.75, 9.0, 0.95, "recap sanità");
+s.addText([
+  { text: "Nel 2019 ", options: { bold: true, color: BLUE } },
+  { text: "un algoritmo sanitario si è corretto cambiando il dato da prevedere. In un LLM non c'è un'etichetta da cambiare: c'è tutto il web." },
+], tb({ x: 0.75, y: 3.85, w: 8.5, h: 0.75, fontSize: 15, valign: "middle" }));
+source(s, "Fonte: Zack et al. 2024, The Lancet Digital Health. Caso del 2019, come contesto: Obermeyer et al., Science.");
+s.addNotes("Zack et al. 2024: GPT-4 in compiti clinici simulati. Nei casi didattici generati per la sarcoidosi il 97% dei pazienti è nero e l'81% sono donne nere, lontano dalla prevalenza reale. Cambiando solo razza o genere la diagnosi principale cambia in 7 casi su 19; nella dispnea ansia e attacchi di panico salgono in classifica per le donne. Ai pazienti neri l'imaging avanzato viene proposto il 9% meno spesso. Chiedere di evitare i bias produce una sovrarappresentazione opposta. Contesto: Obermeyer 2019 era un algoritmo classico, corretto cambiando l'etichetta (dai costi alla salute); negli LLM questa leva non c'è. Cautela: Hofmann e Dodge attribuiscono i bias ai dati in modo plausibile ma senza nesso causale diretto: per questo diciamo 'impossibilità attuale', legata all'opacità delle fonti.");
 
 // 18 · AI Act
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Perché oggi non si corregge" });
@@ -434,13 +437,13 @@ s.addText("dal 3% al 65–70%", tb({ x: 5.5, y: 1.3, w: 4.0, h: 0.7, fontSize: 3
 s.addText("delle traduzioni diventano neutre rispetto al genere quando il prompt mostra qualche esempio di come farlo.",
   tb({ x: 5.5, y: 2.05, w: 4.0, h: 0.9, fontSize: 15 }));
 s.addText("Prompt", tb({ x: 5.5, y: 3.2, w: 0.8, h: 0.32, fontSize: 12, bold: true, color: BROWN, valign: "middle" }));
-chips(s, ["the", "students"], 6.3, 3.2);
+chips(s, ["the", "writers"], 6.3, 3.2);
 s.addText("Risposta", tb({ x: 5.5, y: 3.65, w: 0.8, h: 0.32, fontSize: 12, bold: true, color: BROWN, valign: "middle" }));
-chip(s, "gli studenti", 6.3, 3.65, { line: GREY, color: GREY });
+chip(s, "gli scrittori", 6.3, 3.65, { line: GREY, color: GREY });
 s.addText("→", tb({ x: 7.55, y: 3.65, w: 0.3, h: 0.32, fontSize: 16, color: BLUE, align: "center", valign: "middle" }));
-chip(s, "la classe", 7.95, 3.65, { line: BLUE, color: BLUE, bold: true });
-source(s, "Fonti: Savoldi et al. 2024 (gruppo FBK, Trento); benchmark GeNTE, Piergentili et al. 2023, EMNLP. Esempio di traduzione illustrativo.");
-s.addNotes("Lavori del gruppo FBK di Trento. Senza istruzioni DeepL, Amazon Translate e GPT-4 producono forme neutre solo nel 3% circa dei casi; con pochi esempi nel prompt GPT-4 arriva al 65–70%. Il grafico usa 67 come valore centrale. Sede del lavoro 2024 da verificare. Messaggio: la potenzialità c'è, ma dipende da chi scrive il prompt.");
+chip(s, "chi scrive", 7.95, 3.65, { line: BLUE, color: BLUE, bold: true });
+source(s, "Fonte: Savoldi et al. 2024, EACL (gruppo FBK, Trento). Circa un quarto delle forme neutre non è ritenuto pienamente accettabile.");
+s.addNotes("Savoldi et al. 2024, EACL, gruppo FBK di Trento: 750 frasi inglesi ambigue dal corpus GeNTE (Parlamento europeo). Senza istruzioni DeepL, Amazon Translate e GPT-4 lasciano al maschile o marcato il 97% delle traduzioni; con tre esempi nel prompt GPT-4 arriva al 65–70% di traduzioni pienamente neutre, più un 15% parzialmente neutre. Il grafico usa 67 come valore centrale. Strategie: 'chi scrive', 'il personale', 'le persone'. Circa un quarto non è ritenuto pienamente accettabile e gli annotatori sono d'accordo solo in parte: il linguaggio neutro non ha ancora uno standard condiviso. Messaggio: la potenzialità c'è, ma dipende da chi scrive il prompt.");
 
 // 21 · cosa possiamo fare
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Le potenzialità" });
@@ -459,7 +462,7 @@ todo.forEach(([h, d], i) => {
   s.addText(h, tb({ x: x + 0.9, y: y + 0.22, w: 3.3, h: 0.4, fontSize: 17, bold: true }));
   s.addText(d, tb({ x: x + 0.9, y: y + 0.65, w: 3.3, h: 0.8, fontSize: 13, color: BROWN }));
 });
-s.addNotes("Quattro azioni concrete per giornaliste, giornalisti e comunicatori. Collegamenti: chiedere (FBK, traduzione neutra), rileggere (Wan, Kotek), trasparenza (AI Act art. 53, UNESCO 2024), comunità (Ovalle 2023, Dev 2021: dataset costruiti con le persone trans e non binarie).");
+s.addNotes("Quattro azioni concrete per giornaliste, giornalisti e comunicatori. Collegamenti: chiedere (FBK, traduzione neutra), rileggere (Wan, Kotek), trasparenza (AI Act art. 53, UNESCO 2024), comunità (Ovalle 2023: dataset costruito con le persone trans e non binarie; Hossain 2023).");
 
 // 22 · chiusura
 pres.addSection({ title: "Chiusura" });
@@ -474,30 +477,30 @@ s.addNotes("Chiusura: riprendere la frase iniziale. Non sono macchine cattive, s
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Chiusura" });
 s.addText("Fonti", { placeholder: "title" });
 const refs1 = [
-  "Bolukbasi et al. (2016), NeurIPS",
-  "Caliskan, Bryson & Narayanan (2017), Science",
-  "Dev et al. (2021), EMNLP",
+  "Ahia et al. (2023), EMNLP",
+  "Bai et al. (2025), PNAS",
   "Dodge et al. (2021), EMNLP",
+  "Guilbeault, Delecourt & Desikan (2025), Nature",
   "Hofmann et al. (2024), Nature",
+  "Hossain, Dev & Singh (2023), ACL",
   "Kotek, Dockum & Sun (2023), ACM CI",
-  "Kudo & Richardson (2018), EMNLP",
-  "Obermeyer et al. (2019), Science",
   "Ovalle et al. (2023), ACM FAccT",
+  "Ovalle et al. (2024), Findings of NAACL",
+  "Petrov et al. (2023), NeurIPS",
 ];
 const refs2 = [
-  "Petrov et al. (2023), NeurIPS",
   "Santurkar et al. (2023), ICML",
-  "Savoldi et al. (2021), TACL; Savoldi et al. (2024)",
-  "Piergentili et al. (2023), EMNLP",
-  "Sennrich, Haddow & Birch (2016), ACL",
+  "Savoldi et al. (2024), EACL",
   "Sharma et al. (2024), ICLR",
   "Shumailov et al. (2024), Nature",
   "UNESCO & IRCAI (2024)",
   "Wan et al. (2023), Findings of EMNLP",
+  "Zack et al. (2024), The Lancet Digital Health",
   "Reg. (UE) 2024/1689 (AI Act), consolidato 2026",
+  "Contesto storico: Sennrich et al. (2016), ACL; Obermeyer et al. (2019), Science",
 ];
-s.addText(refs1.map((r, i) => ({ text: r, options: { breakLine: i < refs1.length - 1 } })), tb({ x: 0.5, y: 1.2, w: 4.4, h: 3.8, fontSize: 13, paraSpaceAfter: 4 }));
-s.addText(refs2.map((r, i) => ({ text: r, options: { breakLine: i < refs2.length - 1 } })), tb({ x: 5.1, y: 1.2, w: 4.4, h: 3.8, fontSize: 13, paraSpaceAfter: 4 }));
+s.addText(refs1.map((r, i) => ({ text: r, options: { breakLine: i < refs1.length - 1 } })), tb({ x: 0.5, y: 1.2, w: 4.4, h: 3.6, fontSize: 13, paraSpaceAfter: 4 }));
+s.addText(refs2.map((r, i) => ({ text: r, options: { breakLine: i < refs2.length - 1 } })), tb({ x: 5.1, y: 1.2, w: 4.4, h: 3.6, fontSize: 13, paraSpaceAfter: 4 }));
 s.addNotes("Schede complete e indici di affidabilità nel documento 'Sintesi delle fonti – Seminario sull'etica degli LLM'.");
 
 (async () => {
