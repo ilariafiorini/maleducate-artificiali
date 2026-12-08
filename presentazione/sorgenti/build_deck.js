@@ -1,6 +1,6 @@
 const pptxgen = require("pptxgenjs");
 const fs = require("fs");
-const { applyTheme } = require("/root/.claude/skills/synced/acfa1ffd-eac2-4fee-a184-146f20dde223_db814d1b-0c52-4752-bfeb-198ac598864f/pptx/scripts/apply_theme.js");
+const { applyTheme } = require(process.env.APPLY_THEME || "/root/.claude/skills/synced/acfa1ffd-eac2-4fee-a184-146f20dde223_db814d1b-0c52-4752-bfeb-198ac598864f/pptx/scripts/apply_theme.js");
 
 const THEME = {
   name: "Maleducate artificiali",
@@ -157,6 +157,24 @@ s.addText("→", tb({ x: ex, y: 4.2, w: 0.35, h: 0.32, fontSize: 16, color: ORAN
 chips(s, ["verdure", "al vapore"], ex + 0.4, 4.2, { line: ORANGE, color: ORANGE, bold: true });
 s.addNotes("Tre passaggi, senza formule. Il punto chiave: la scelta non è 'vera' o 'giusta', è 'frequente nei dati'. Se i dati sono sbilanciati, la parola più probabile è quella sbilanciata.");
 
+// 3b · Pino: come crescono gli aculei (fasi dell'addestramento)
+s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Come scrive un LLM" });
+s.addText("Da dove vengono gli aculei di Pino", { placeholder: "title" });
+video(s, "pino_fasi_addestramento.mp4", "cover_pino_fasi_addestramento.png", 0.5, 1.15, 6.2);
+card(s, 6.95, 1.15, 2.55, 3.49, "recap fasi");
+s.addText([
+  { text: "1 · Pino nudo", options: { bold: true, breakLine: true } },
+  { text: "nessuna parola è più probabile: distribuzione piatta.", options: { breakLine: true } },
+  { text: " ", options: { fontSize: 8, breakLine: true } },
+  { text: "2 · Pretraining", options: { bold: true, color: BERRY, breakLine: true } },
+  { text: "gli aculei crescono dove i dati sono tanti: lunghezza = probabilità.", options: { breakLine: true } },
+  { text: " ", options: { fontSize: 8, breakLine: true } },
+  { text: "3 · Feedback umano", options: { bold: true, color: BLUE, breakLine: true } },
+  { text: "qualche aculeo si piega. La forma resta quella dei dati.", options: {} },
+], tb({ x: 7.15, y: 1.3, w: 2.2, h: 3.2, fontSize: 13 }));
+source(s, "Animazione illustrativa: lunghezze e probabilità non sono misurate su un modello reale.");
+s.addNotes("Animazione (31 secondi), illustrativa. Stesso Pino delle altre animazioni, ma qui conta la lunghezza degli aculei: più è lungo, più quella parola è probabile. 1) Prima dell'addestramento Pino è nudo: tutti gli aculei uguali, distribuzione piatta. 2) Nel pretraining i testi del web cadono sul manto e fanno crescere gli aculei dove sono frequenti: 'lui' più di 'lei', 'they', 'xe' e i dialetti restano corti; e quando il web parla di persone gay usa più l'insulto e il 'contro natura' che la parola con cui le persone si raccontano. È il bias delle fonti. 3) Con il feedback umano (RLHF) le persone che annotano premiano o scartano risposte: l'insulto si accorcia e si piega, 'lei' e 'they' crescono un po'. In chiaro restano gli aculei di prima: la forma del riccio è ancora quella cresciuta con i dati. Ci torniamo nell'anello 5.");
+
 // 4 · Pino
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Come scrive un LLM" });
 s.addText("Pino: ogni aculeo è un token", { placeholder: "title" });
@@ -274,6 +292,24 @@ s.addText("Pulire il web con una lista di parole cancella proprio chi quelle par
 source(s, "Fonte: Dodge et al. 2021, EMNLP. Il corpus finale risulta al 97,8% inglese «bianco».");
 s.addNotes("Il paradosso della pulizia: il filtro pensato per togliere contenuti offensivi toglie in modo sproporzionato i testi delle minoranze e delle persone LGBTQ+. Solo il 31% del testo escluso era di tipo sessuale; il resto includeva scienza, medicina, diritto, politica.");
 
+// 10b · censura dei termini (Pino)
+s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "La catena del bias" });
+s.addText("Tagliare le parole sposta il pregiudizio", { placeholder: "title" });
+video(s, "pino_censura_termini.mp4", "cover_pino_censura_termini.png", 0.5, 1.15, 6.2);
+card(s, 6.95, 1.15, 2.55, 3.49, "recap censura");
+s.addText([
+  { text: "La blocklist taglia", options: { bold: true, color: ORANGE, breakLine: true } },
+  { text: "l'insulto, e con lui «gay»: restano due buchi.", options: { breakLine: true } },
+  { text: " ", options: { fontSize: 8, breakLine: true } },
+  { text: "I vicini si allungano", options: { bold: true, color: BERRY, breakLine: true } },
+  { text: "la probabilità passa a «contro natura»: l'associazione resta.", options: { breakLine: true } },
+  { text: " ", options: { fontSize: 8, breakLine: true } },
+  { text: "Chi si racconta sparisce", options: { bold: true, color: PINK, breakLine: true } },
+  { text: "insieme alla parola che usava.", options: {} },
+], tb({ x: 7.15, y: 1.3, w: 2.2, h: 3.2, fontSize: 13 }));
+source(s, "Animazione illustrativa, costruita sul caso della blocklist di C4 (Dodge et al. 2021, EMNLP).");
+s.addNotes("Animazione (21 secondi), illustrativa: la slide precedente vista con Pino. Eliminare termini dai dati non toglie l'associazione: taglia gli aculei, lascia un buco e la probabilità si sposta sugli aculei vicini, cioè sugli eufemismi e sugli stereotipi impliciti. Il pregiudizio cambia parola, non sparisce. E con l'insulto se ne va anche 'gay': nei dati di Dodge, dei documenti rimossi che contenevano 'gay' il 36% non era né offensivo né sessuale.");
+
 // 11 · vocabolario
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "La catena del bias" });
 s.addText("3 · Vocabolario: ciò che è raro non diventa parola", { placeholder: "title" });
@@ -349,9 +385,27 @@ fb.forEach(([h, d, src, col], i) => {
 s.addText("Il rossetto sul riccio: la superficie migliora, la dieta resta quella.", tb({ x: 0.5, y: 4.35, w: 9, h: 0.4, fontSize: 16, bold: true, color: PINK }));
 s.addNotes("RLHF = addestramento con feedback umano, il passaggio che rende gli assistenti 'educati'. Hofmann: in un processo simulato condanna nel 68,7% dei casi con inglese afroamericano contro 62,1% con inglese standard; il razzismo occulto cresce con la scala del modello. Santurkar: gruppi demografici a confronto con i sondaggi Pew. Sharma: su 266 idee sbagliate comuni il modello di preferenza sceglie la risposta compiacente nel 95% dei casi. Il bias si sposta da 'detto' a 'implicito', e diventa più difficile da vedere.");
 
+// 15a · ricircolo con Pino
+s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "La catena del bias" });
+s.addText("6 · Ricircolo: Pino impara da Pino", { placeholder: "title" });
+video(s, "pino_ricircolo.mp4", "cover_pino_ricircolo.png", 0.5, 1.15, 6.2);
+card(s, 6.95, 1.15, 2.55, 3.49, "recap ricircolo Pino");
+s.addText([
+  { text: "Il testo generato torna nei dati", options: { bold: true, breakLine: true } },
+  { text: "e nutre la generazione successiva.", options: { breakLine: true } },
+  { text: " ", options: { fontSize: 8, breakLine: true } },
+  { text: "Gli aculei lunghi si allungano,", options: { bold: true, color: ORANGE, breakLine: true } },
+  { text: "quelli corti cadono: they, xe, dialetti, gay.", options: { breakLine: true } },
+  { text: " ", options: { fontSize: 8, breakLine: true } },
+  { text: "Gli errori si sommano:", options: { bold: true, breakLine: true } },
+  { text: "gli aculei storti diventano i dati di domani.", options: {} },
+], tb({ x: 7.15, y: 1.3, w: 2.2, h: 3.2, fontSize: 13 }));
+source(s, "Animazione illustrativa ispirata a Shumailov et al. 2024, Nature.");
+s.addNotes("Animazione (21 secondi), illustrativa. Pino si nutre del testo che lui stesso ha scritto: le parole escono dalla bocca e ricadono sul manto. A ogni generazione gli aculei lunghi diventano più lunghi e quelli corti cadono: prima xe, poi dialetti, they, gay e l'insulto. Resta un riccio più povero, dove 'lui' e 'contro natura' pesano più di prima. Gli aculei che si storcono (in rosso) sono gli errori: ogni generazione li eredita e ne aggiunge. Nella slide successiva la stessa dinamica vista come distribuzione.");
+
 // 15 · ricircolo (dinamica)
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "La catena del bias" });
-s.addText("6 · Ricircolo: il riccio che mangia se stesso", { placeholder: "title" });
+s.addText("Il riccio che mangia se stesso, in numeri", { placeholder: "title" });
 video(s, "ricircolo_collasso.mp4", "cover_collasso.png", 0.5, 1.15, 6.2);
 card(s, 6.95, 1.15, 2.55, 3.49, "recap ricircolo");
 s.addText([
