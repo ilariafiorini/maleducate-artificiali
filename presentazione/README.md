@@ -1,8 +1,10 @@
 # Presentazione · bozza intermedia
 
-[maleducate-artificiali_bozza.pptx](maleducate-artificiali_bozza.pptx): prima bozza per *Comunicare: femminile plurale* (Rimini, 12 dicembre 2026), 26 slide con note del relatore.
+[maleducate-artificiali_bozza.pptx](maleducate-artificiali_bozza.pptx): prima bozza per *Comunicare: femminile plurale* (Rimini, 12 dicembre 2026), 28 slide con note del relatore.
 
-Le sei animazioni sono incorporate nelle slide 4 (come crescono gli aculei di Pino), 5 (Pino), 6 (Pina), 12 (la blocklist), 17 (Pino impara da Pino) e 18 (il riccio che mangia se stesso) e **partono da sole** quando si arriva sulla slide; per passare alla slide successiva serve un clic.
+Le slide 4 e 5 sono «Le due maestre» e il gioco del bias «Perché ho detto maestre?», in versione semplice: la resa grafica è ancora da decidere.
+
+Le sei animazioni sono incorporate nelle slide 6 (come crescono gli aculei di Pino), 7 (Pino), 8 (Pina), 14 (la blocklist), 19 (Pino impara da Pino) e 20 (il riccio che mangia se stesso) e **partono da sole** quando si arriva sulla slide; per passare alla slide successiva serve un clic.
 
 ## Rigenerare la bozza
 Servono Node.js con `pptxgenjs`, Python 3 e `ffmpeg`.
