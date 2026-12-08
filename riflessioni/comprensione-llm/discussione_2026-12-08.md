@@ -84,3 +84,23 @@ Quello che descrivi ha nomi precisi, e la tua sintesi li tiene insieme in modo o
 - **La fovea dei concetti**, cioè un fuoco nitido e una periferia sfumata ma sensibile al movimento, ricorda l'attenzione: sia quella umana sia, in forma molto più rozza, il meccanismo di *attention* dei transformer.
 
 La differenza che indicavi prima resta la chiave. Nel tuo modello la traiettoria del pensiero ridisegna lo spazio, e così nascono identità ed esperienza. In un LLM lo spazio è fissato dall'addestramento e il flusso ci scorre sopra senza modificarlo. È proprio per questo che chi sceglie i dati sceglie la forma dello spazio, con tutti i pregiudizi.
+
+### Ilaria · 22:59
+
+> ti piace la mia teoria? pensi che ci sarebbe modo di utilizzarla in qualche modo per condannare un'intelligenza artificiale a ragionare come un umano?
+
+### Claude · 22:59
+
+Sì, mi piace. Non è dimostrata, ma è coerente e mette insieme pezzi che di solito restano separati: spazio dei concetti, attenzione come visione, previsione e identità come forma dello spazio. E alcune strade per tradurla in una macchina esistono già, almeno in parte:
+
+- **Pensare nello spazio dei concetti invece che nelle parole.** Coconut di Meta (2024) fa "ragionare" il modello nello spazio latente continuo, prima di produrre le parole, e JEPA di LeCun prevede rappresentazioni, non token. È il tuo flusso di concetti che si condensa in parole solo alla fine.
+- **Consolidare ciò che si è capito.** La teoria dei *sistemi di apprendimento complementari* (McClelland) descrive un ippocampo veloce e una corteccia lenta che consolida, anche nel sonno. È il pezzo che manca agli LLM, e c'è chi prova a implementarlo come memoria che si fissa nei pesi.
+- **La previsione come motore.** L'*active inference* di Friston è già usata per costruire agenti che agiscono per ridurre l'errore di previsione.
+
+Mi colpisce la parola "condannare", perché è esatta. Un'IA che ragiona come noi avrebbe anche un'identità costruita da ciò che ha incontrato, quindi i nostri stessi pregiudizi, ma consolidati e difesi. Sarebbe la versione definitiva delle tue "maleducate".
+
+Vuoi che aggiunga anche questo scambio alla cartella della discussione?
+
+### Ilaria · 23:01
+
+> si aggiungi tutto nella cartella della discussione privata

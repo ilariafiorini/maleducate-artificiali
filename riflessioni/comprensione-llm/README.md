@@ -12,6 +12,7 @@ Questa cartella raccoglie riflessioni nate a margine del talk *Maleducate artifi
 4. **I "globuli rossi" del flusso.** Osservando come cambia lo stato interno del modello a ogni parola, e non solo la sequenza di parole, si potrebbero trovare pattern ripetibili: concetti che scorrono nel "plasma" del flusso di parole.
 5. **Lo spazio concettuale e la fovea del pensiero.** I concetti sono zone di uno spazio in cui la vicinanza crea significato. Il pensiero scandisce questo spazio come la vista, con un fuoco nitido (il pensiero attuale) e una periferia sfumata ma attenta a dove si sposta il fuoco (la previsione, la logica). Non abbiamo un pensiero compiuto ma un flusso, e il discorso nasce giocando con i suoni che stanno dentro un concetto o ai suoi bordi.
 6. **Identità e previsione.** Il modo in cui teniamo vicini questi condensati di concetti è la nostra identità, cioè la capacità di ordinare l'esperienza e di prevedere. Prevedere è la grande droga del cervello umano.
+7. **Condannare un'IA a ragionare come un umano.** Se questa teoria si traducesse in una macchina, l'IA avrebbe anche un'identità costruita da ciò che ha incontrato: i nostri pregiudizi, ma consolidati e difesi. Sarebbe la versione definitiva delle "maleducate".
 
 ## Riferimenti emersi
 
@@ -25,6 +26,9 @@ Questa cartella raccoglie riflessioni nate a margine del talk *Maleducate artifi
 | Spazio concettuale | P. Gärdenfors, *Conceptual Spaces: The Geometry of Thought*, MIT Press, 2000; negli LLM, gli *embedding* |
 | Prevedere come motore del cervello | *Predictive processing*: K. Friston (principio dell'energia libera); A. Clark, *Surfing Uncertainty*, 2016 |
 | Fuoco e periferia | Attenzione visiva umana; meccanismo di *attention* dei transformer |
+| Pensare nello spazio dei concetti | Coconut (Meta, 2024): ragionamento nello spazio latente continuo; JEPA (Y. LeCun): previsione di rappresentazioni, non di token |
+| Consolidare ciò che si è capito | Sistemi di apprendimento complementari (J. L. McClelland et al., 1995): ippocampo veloce e corteccia lenta |
+| La previsione come motore dell'azione | *Active inference* (K. Friston) |
 
 ## La differenza chiave
 
