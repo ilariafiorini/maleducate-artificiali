@@ -30,6 +30,9 @@ Tre animazioni con lo stesso Pino (stessa figura, colori e punto di vista), dove
 
 Il modello comune (zone, pesi, disegno degli aculei e della striscia) è in `sorgenti/aculei.py`; i pesi dopo il pretraining sono in `ZONES`, quelli dopo il feedback umano in `W_RLHF`.
 
+## Le due maestre (illustrazioni)
+Tre disegni giocosi per le slide 4 e 5: la maestra del buon libro, la maestra con la verga e le due maestre con il «maestro?» che manca. In [illustrazioni/](illustrazioni/), rigenerabili con `python3 sorgenti/maestre.py illustrazioni`.
+
 ## In PowerPoint
 Inserisci › Video › Questo dispositivo, e scegli l'MP4 (più nitido e leggero della GIF).
 

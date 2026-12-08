@@ -157,6 +157,38 @@ s.addText("→", tb({ x: ex, y: 4.2, w: 0.35, h: 0.32, fontSize: 16, color: ORAN
 chips(s, ["verdure", "al vapore"], ex + 0.4, 4.2, { line: ORANGE, color: ORANGE, bold: true });
 s.addNotes("Tre passaggi, senza formule. Il punto chiave: la scelta non è 'vera' o 'giusta', è 'frequente nei dati'. Se i dati sono sbilanciati, la parola più probabile è quella sbilanciata.");
 
+// 3a · le due maestre (illustrazioni giocose: animazioni/porcospino/sorgenti/maestre.py)
+s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Come scrive un LLM" });
+s.addText("Le due maestre", { placeholder: "title" });
+[
+  ["PRIMA", BLUE, "La maestra del buon libro", "Consiglia e cura le fonti prima che si impari: il manto di Pino cresce già diverso.", "maestra_libro.png"],
+  ["DOPO", BERRY, "La maestra con la verga", "Blocklist e feedback umano: punisce dopo, piega o taglia qualche aculeo.", "maestra_verga.png"],
+].forEach(([tag, col, h, d, img], i) => {
+  const x = 0.5 + i * 4.6;
+  card(s, x, 1.1, 4.4, 3.1, "maestra " + tag);
+  s.addImage({ path: img, x: x + 0.6, y: 1.15, w: 3.2, h: 2.0, objectName: "illustrazione " + tag });
+  chip(s, tag, x + 0.2, 1.25, { fs: 13, h: 0.34, w: 0.95, fill: col, line: col, color: WHITE, bold: true, name: "fase " + tag });
+  s.addText(h, tb({ x: x + 0.25, y: 3.2, w: 3.9, h: 0.38, fontSize: 17, bold: true, color: col }));
+  s.addText(d, tb({ x: x + 0.25, y: 3.58, w: 3.9, h: 0.55, fontSize: 12.5 }));
+});
+s.addText([
+  { text: "Negli LLM di oggi si investe quasi tutto sulla verga. ", options: { bold: true, color: PINK } },
+  { text: "E la verga non insegna: fa solo tacere." },
+], tb({ x: 0.5, y: 4.35, w: 9.0, h: 0.45, fontSize: 16, valign: "middle", objectName: "tesi maestre" }));
+s.addNotes("Ponte verso le animazioni di Pino. Le persone imparano con due maestre: quella che prima ci consiglia un buon libro, e con quello rielaboriamo lentamente lo spazio dei significati; e quella con la verga, che interviene nell'attimo tra il pensiero e la parola e punisce lo stereotipo ex post. Noi abbiamo anche la vergogna, che nasce dall'empatia: la retroazione funziona perché comprendiamo gli altri. Un LLM ha quasi solo la seconda maestra: la blocklist e il feedback umano arrivano dopo, sulla superficie. La prima maestra sarebbe la cura delle fonti, ed è proprio quella che oggi manca. Nelle prossime animazioni le vediamo all'opera su Pino. ATTENZIONE: dire sempre 'maestre', mai 'maestri' né 'insegnanti': serve alla slide successiva.");
+
+// 3a-bis · il gioco del bias
+s = pres.addSlide({ masterName: "FRASE", sectionTitle: "Come scrive un LLM" });
+s.addText([
+  { text: "Vi siete chiesti perché ho detto ", options: {} },
+  { text: "maestre", options: { color: PINK } },
+  { text: "?", options: {} },
+], tb({ x: 0.5, y: 0.45, w: 9.0, h: 0.9, fontSize: 34, bold: true, align: "center", valign: "middle", objectName: "domanda maestre" }));
+s.addImage({ path: "maestre_domanda.png", x: 3.2, y: 1.45, w: 3.6, h: 2.25, objectName: "illustrazione maestre e maestro" });
+s.addText("Anch'io sono stata addestrata.",
+  tb({ x: 1.5, y: 3.9, w: 7.0, h: 0.6, fontSize: 22, italic: true, color: BROWN, align: "center", objectName: "chiusa maestre" }));
+s.addNotes("Il gioco del bias. Lasciare un secondo di silenzio prima di mostrare questa slide. Nel nostro spazio dei significati 'maestra' sta più vicino a 'donna' che a 'uomo', perché è così che lo abbiamo incontrato più spesso: la parola più probabile è uscita da sola. È esattamente quello che fa un LLM, e nessuna verga lo avrebbe impedito: al massimo me l'avrebbe fatta tacere.");
+
 // 3b · Pino: come crescono gli aculei (fasi dell'addestramento)
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Come scrive un LLM" });
 s.addText("Da dove vengono gli aculei di Pino", { placeholder: "title" });
