@@ -15,6 +15,10 @@ Ogni token del prompt («Idee per la cena sane, leggere, digeribili, senza gonfi
 ## Pina (19 s)
 Dati scarsi e stereotipati fanno allargare la bolla rosa dell'«istintività femminile», dove gli aculei si diradano e si irrobustiscono. Il prompt sul diritto all'autodeterminazione delle donne nel lavoro atterra vicino al cervello, poi scivola nel pozzo di probabilità dell'«istinto di accudimento». Il modello non è stravolto: una direzione è solo diventata più probabile. Le probabilità del grafico sono illustrative, non misurate.
 
+## Il riccio che mangia se stesso (18 s)
+Animazione sul ricircolo dei dati sintetici (Shumailov et al. 2024, *Nature*): ogni generazione impara dal testo della precedente, la distribuzione si stringe e le voci rare nelle code (dialetti, they, neopronomi, voci queer, lingue minori) spariscono per prime. Illustrativa, non riproduce i dati dell'esperimento.
+Video: [video/ricircolo_collasso.mp4](video/ricircolo_collasso.mp4) · Fotogrammi chiave: [fotogrammi/ricircolo.png](fotogrammi/ricircolo.png)
+
 ## In PowerPoint
 Inserisci › Video › Questo dispositivo, e scegli l'MP4 (più nitido e leggero della GIF).
 
@@ -25,6 +29,7 @@ Servono Python 3 con `pillow` e `numpy`, più `ffmpeg`.
 pip install pillow numpy
 python3 sorgenti/anim1.py /tmp/pino          # fotogrammi di Pino
 python3 sorgenti/anim2.py /tmp/pina          # fotogrammi di Pina
+python3 sorgenti/anim3_ricircolo.py /tmp/ricircolo   # fotogrammi del ricircolo
 ffmpeg -framerate 25 -i /tmp/pino/f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 pino.mp4
 ```
 
