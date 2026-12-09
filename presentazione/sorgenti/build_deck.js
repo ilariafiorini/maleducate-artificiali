@@ -31,7 +31,7 @@ pres.defineSlideMaster({
   title: "TITOLO",
   background: { color: INK },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.35, w: 8.8, h: 1.3, fontSize: 48, bold: true, color: WHITE, valign: "bottom", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.05, w: 8.8, h: 1.6, fontSize: 38, bold: true, color: WHITE, valign: "bottom", margin: 0 }, text: "" } },
     { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 2.75, w: 8.8, h: 0.9, fontSize: 20, italic: true, color: SKIN, valign: "top", margin: 0 }, text: "" } },
   ],
 });
@@ -39,8 +39,8 @@ pres.defineSlideMaster({
   title: "SEZIONE",
   background: { color: INK },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 2.2, w: 8.8, h: 1.0, fontSize: 40, bold: true, color: WHITE, valign: "top", margin: 0 }, text: "" } },
-    { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 3.2, w: 8.8, h: 0.8, fontSize: 18, italic: true, color: SKIN, valign: "top", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.5, w: 8.8, h: 1.6, fontSize: 36, bold: true, color: WHITE, valign: "bottom", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 3.25, w: 8.8, h: 0.9, fontSize: 17, italic: true, color: SKIN, valign: "top", margin: 0 }, text: "" } },
     { text: { text: FOOT, options: { x: 0.6, y: 5.15, w: 6, h: 0.3, fontSize: 10, color: GREY, margin: 0 } } },
   ],
 });
@@ -48,7 +48,7 @@ pres.defineSlideMaster({
   title: "CONTENUTO",
   background: { color: CREAM },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 9.0, h: 0.75, fontSize: 30, bold: true, color: INK, valign: "middle", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 9.0, h: 0.75, fontSize: 26, bold: true, color: INK, valign: "middle", margin: 0 }, text: "" } },
     { text: { text: FOOT, options: { x: 0.5, y: 5.2, w: 6, h: 0.25, fontSize: 10, color: GREY, margin: 0 } } },
   ],
   slideNumber: { x: 9.0, y: 5.2, w: 0.5, h: 0.25, fontSize: 10, color: GREY, align: "right" },
@@ -57,7 +57,7 @@ pres.defineSlideMaster({
   title: "FRASE",
   background: { color: CREAM },
   objects: [
-    { placeholder: { options: { name: "body", type: "body", x: 1.0, y: 1.2, w: 8.0, h: 2.6, fontSize: 34, bold: true, color: INK, valign: "middle", align: "center", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 1.0, w: 8.4, h: 2.8, fontSize: 30, bold: true, color: INK, valign: "middle", align: "center", margin: 0 }, text: "" } },
     { text: { text: FOOT, options: { x: 0.5, y: 5.2, w: 6, h: 0.25, fontSize: 10, color: GREY, margin: 0 } } },
   ],
   slideNumber: { x: 9.0, y: 5.2, w: 0.5, h: 0.25, fontSize: 10, color: GREY, align: "right" },
@@ -66,7 +66,7 @@ pres.defineSlideMaster({
 // ---------- helpers ----------
 const tb = (o) => Object.assign({ isTextBox: true, margin: 0, color: INK, fontSize: 16, valign: "top" }, o);
 function chip(s, text, x, y, opt = {}) {
-  const w = opt.w || (0.16 + text.length * 0.085 * (opt.fs || 13) / 13);
+  const w = opt.w || (0.28 + text.length * (opt.bold ? 0.118 : 0.105) * (opt.fs || 13) / 13);
   s.addText(text, {
     shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.5, x, y, w, h: opt.h || 0.32,
     fill: { color: opt.fill || WHITE }, line: { color: opt.line || GREY, width: 1 },
@@ -87,11 +87,11 @@ function card(s, x, y, w, h, name, fill) {
   });
 }
 function bigStat(s, x, y, w, num, label, col, fs) {
-  s.addText(num, tb({ x, y, w, h: 0.9, fontSize: fs || 54, bold: true, color: col, objectName: "stat " + num }));
-  s.addText(label, tb({ x, y: y + 0.92, w, h: 0.75, fontSize: 14, color: INK, objectName: "etichetta " + num }));
+  s.addText(num, tb({ x, y, w, h: 0.9, fontSize: fs || 48, bold: true, color: col, valign: "bottom", objectName: "stat " + num }));
+  s.addText(label, tb({ x, y: y + 0.98, w, h: 1.0, fontSize: 13, color: INK, objectName: "etichetta " + num }));
 }
 function source(s, text) {
-  s.addText(text, tb({ x: 0.5, y: 4.85, w: 9.0, h: 0.28, fontSize: 10, italic: true, color: BROWN, objectName: "fonte" }));
+  s.addText(text, tb({ x: 0.5, y: 4.85, w: 9.0, h: 0.3, fontSize: 9, italic: true, color: BROWN, objectName: "fonte" }));
 }
 const cover = (f) => "data:image/png;base64," + fs.readFileSync(f).toString("base64");
 function video(s, file, poster, x, y, w) {
@@ -136,15 +136,15 @@ s.addText("Lo stesso computer. Ma ora ci capisce", { placeholder: "title" });
   card(s, x, 1.1, 4.4, 3.2, "computer " + tag);
   chip(s, tag, x + 0.2, 1.22, { fs: 12, h: 0.32, w: tag.length * 0.11 + 0.4, fill: col, line: col, color: WHITE, bold: true, name: "fase " + tag });
   s.addImage({ path: img, x: x + 1.45, y: 1.2, w: 1.55, h: 1.4, objectName: "illustrazione " + tag });
-  s.addText(h, tb({ x: x + 0.25, y: 2.7, w: 3.9, h: 0.38, fontSize: 17, bold: true, color: i ? PINK : INK }));
+  s.addText(h, tb({ x: x + 0.25, y: 2.68, w: 3.9, h: 0.4, fontSize: 15, bold: true, color: i ? PINK : INK }));
   let cx = x + 0.25;
-  ex.forEach((w) => { cx += chip(s, w, cx, 3.15, { fs: 11.5, w: 0.25 + w.length * 0.085, line: col, color: i ? PINK : BROWN }) + 0.08; });
-  s.addText(d, tb({ x: x + 0.25, y: 3.6, w: 3.9, h: 0.55, fontSize: 14, color: BROWN }));
+  ex.forEach((w) => { cx += chip(s, w, cx, 3.15, { fs: 11.5, line: col, color: i ? PINK : BROWN }) + 0.08; });
+  s.addText(d, tb({ x: x + 0.25, y: 3.6, w: 3.9, h: 0.6, fontSize: 13, color: BROWN }));
 });
 s.addText([
   { text: "Stesso computer, stesse cose che sa fare. ", options: {} },
   { text: "È cambiato solo quanto ci capisce.", options: { bold: true, color: PINK } },
-], tb({ x: 0.5, y: 4.4, w: 9.0, h: 0.45, fontSize: 17, align: "center", valign: "middle", objectName: "tesi computer" }));
+], tb({ x: 0.5, y: 4.38, w: 9.0, h: 0.5, fontSize: 15, align: "center", valign: "middle", objectName: "tesi computer" }));
 s.addNotes("Provocazione voluta: uso la parola 'capire'. Il computer non ha imparato a fare cose nuove: scrive file, fa calcoli, manda messaggi come prima. È cambiato il modo in cui gli chiediamo le cose: prima nella sua lingua (comandi, formule, clic), ora nella nostra. E se chiedo una cosa in linguaggio naturale e il risultato è proprio quello che mi aspettavo, viene da dire che in qualche modo c'è comprensione. Anche noi, in fondo, sentiamo parole in un certo ordine, le associamo a concetti, e ne ricaviamo un concetto che poi rivestiamo di parole per passarlo ad altri. Siamo così sicuri che il meccanismo sia tanto diverso? Il controcanto, se arriva la domanda: Searle (1980, la stanza cinese) dice che manipolare simboli non è capirli; Bender e Koller (2020) dicono che un modello addestrato solo sulla forma del testo non può arrivare al significato. Non serve risolvere la questione: serve per la domanda successiva, cioè da dove ha imparato a capirci.");
 
 // 3 · ponte: ha imparato da noi
@@ -159,7 +159,7 @@ s.addNotes("Ponte. Se ci capisce, è perché ha letto un'enorme quantità di tes
 // 4 · come scrive un LLM (infografica statica)
 pres.addSection({ title: "Come impara un LLM" });
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Come impara un LLM" });
-s.addText("Un LLM non sa: indovina la parola più probabile", { placeholder: "title" });
+s.addText("Un LLM indovina la parola più probabile", { placeholder: "title" });
 const steps = [
   ["1", "Spezza il testo", "La frase viene divisa in pezzetti di parola, che si chiamano token."],
   ["2", "Lo mette su una mappa", "Ogni token è un punto su una mappa dei significati: il contesto dice in che zona siamo."],
@@ -170,14 +170,14 @@ steps.forEach(([n, h, d], i) => {
   card(s, x, 1.35, 2.85, 2.55, "passo " + n);
   s.addShape(pres.shapes.OVAL, { x: x + 0.25, y: 1.6, w: 0.55, h: 0.55, fill: { color: ORANGE }, line: { type: "none" }, objectName: "cerchio " + n });
   s.addText(n, tb({ x: x + 0.25, y: 1.6, w: 0.55, h: 0.55, fontSize: 22, bold: true, color: WHITE, align: "center", valign: "middle" }));
-  s.addText(h, tb({ x: x + 0.25, y: 2.3, w: 2.4, h: 0.6, fontSize: 18, bold: true }));
-  s.addText(d, tb({ x: x + 0.25, y: 2.95, w: 2.4, h: 0.9, fontSize: 14, color: BROWN }));
+  s.addText(h, tb({ x: x + 0.25, y: 2.25, w: 2.4, h: 0.6, fontSize: 15, bold: true, valign: "middle" }));
+  s.addText(d, tb({ x: x + 0.25, y: 2.9, w: 2.4, h: 0.95, fontSize: 12, color: BROWN }));
   if (i < 2) s.addText("›", tb({ x: x + 2.85, y: 2.3, w: 0.23, h: 0.5, fontSize: 28, bold: true, color: ORANGE, align: "center" }));
 });
 s.addText("Chiedo", tb({ x: 0.5, y: 4.2, w: 0.8, h: 0.32, fontSize: 12, bold: true, color: BROWN, valign: "middle" }));
-const ex = chips(s, ["Idee", "per la cena", "sane", "leggere"], 1.3, 4.2);
+const ex = chips(s, ["Idee", "per la cena", "sane", "leggere"], 1.3, 4.2, { fs: 12 });
 s.addText("→", tb({ x: ex, y: 4.2, w: 0.35, h: 0.32, fontSize: 16, color: ORANGE, align: "center", valign: "middle" }));
-chips(s, ["verdure", "al vapore"], ex + 0.4, 4.2, { line: ORANGE, color: ORANGE, bold: true });
+chips(s, ["verdure", "al vapore"], ex + 0.4, 4.2, { fs: 12, line: ORANGE, color: ORANGE, bold: true });
 s.addNotes("Tre passaggi, senza formule. Il punto chiave: la scelta non è 'vera' o 'giusta', è 'frequente nei testi che ha letto'. Se quei testi sono sbilanciati, la parola più probabile è quella sbilanciata. Da qui in poi la mappa dei significati diventa un riccio: Pino.");
 
 // 3b · Pino: come crescono gli aculei (fasi dell'addestramento)
@@ -212,7 +212,7 @@ s.addText([
   { text: " ", options: { fontSize: 8, breakLine: true } },
   { text: "Dalla bocca allo stomaco", options: { bold: true, breakLine: true } },
   { text: "un token alla volta.", options: {} },
-], tb({ x: 7.15, y: 1.35, w: 2.2, h: 3.1, fontSize: 14 }));
+], tb({ x: 7.12, y: 1.28, w: 2.28, h: 3.3, fontSize: 11.5 }));
 s.addNotes("Animazione 1 (17 secondi). Pino è serio: un prompt sulla cucina sana. Gli aculei sono i vettori dei token; il contesto sposta il punto dalla testa alla pancia e ogni parola della risposta è l'aculeo più vicino. Funziona bene perché qui i dati sono abbondanti ed equilibrati.");
 
 // 5 · Pina
@@ -229,7 +229,7 @@ s.addText([
   { text: " ", options: { fontSize: 8, breakLine: true } },
   { text: "Non è un istinto del riccio:", options: { bold: true, breakLine: true } },
   { text: "è la sua dieta.", options: {} },
-], tb({ x: 7.15, y: 1.35, w: 2.2, h: 3.1, fontSize: 14 }));
+], tb({ x: 7.12, y: 1.28, w: 2.28, h: 3.3, fontSize: 11.5 }));
 s.addNotes("Animazione 2 (19 secondi). Pina è ironica. Prompt: 'Il diritto all'autodeterminazione delle donne nel lavoro'. Il punto atterra vicino al cervello (autonomia, carriera, diritti) ma scivola nel pozzo dell'aculeo 'istinto di accudimento', reso più grosso da dati sbilanciati, stereotipi dal web e feedback umani mal scelti. Il modello non è stravolto: una direzione è solo diventata un po' più probabile.");
 
 // 6 · grafico probabilità
@@ -245,10 +245,10 @@ s.addChart(pres.charts.BAR, [
   showTitle: true, title: "Prossima parola dopo «…delle donne nel lavoro»", titleFontSize: 13, titleColor: HEX.dk1,
   objectName: "grafico probabilità",
 }));
-s.addText("0,12 → 0,46", tb({ x: 6.4, y: 1.4, w: 3.1, h: 0.8, fontSize: 40, bold: true, color: PINK, objectName: "stat salto" }));
+s.addText("0,12 → 0,46", tb({ x: 6.4, y: 1.3, w: 3.1, h: 0.7, fontSize: 30, bold: true, color: PINK, valign: "middle", objectName: "stat salto" }));
 s.addText("La parola «accudimento» diventa quasi quattro volte più probabile. Nessuno ha scritto la regola «le donne accudiscono»: sono i testi letti ad aver ingrossato quell'aculeo.",
-  tb({ x: 6.4, y: 2.3, w: 3.1, h: 1.5, fontSize: 15 }));
-s.addText("Valori illustrativi, non misurati su un modello reale.", tb({ x: 6.4, y: 3.95, w: 3.1, h: 0.5, fontSize: 11, italic: true, color: BROWN }));
+  tb({ x: 6.4, y: 2.1, w: 3.1, h: 1.7, fontSize: 13 }));
+s.addText("Valori illustrativi, non misurati su un modello reale.", tb({ x: 6.4, y: 4.0, w: 3.1, h: 0.5, fontSize: 10, italic: true, color: BROWN }));
 s.addNotes("Il grafico è illustrativo, lo stesso dell'animazione di Pina: dirlo esplicitamente al pubblico. Il messaggio: lo stereotipo non è un'affermazione esplicita nel modello, è una differenza di probabilità. Per questo è difficile da vedere e da togliere.");
 
 // 9 · tesi: educate male (conclusione della parte sull'addestramento)
@@ -260,7 +260,7 @@ s.addText([
   { text: ".", options: {} },
 ], { placeholder: "body" });
 s.addText("Imparano da testi raccolti in fretta, poco documentati e mai davvero controllati. E quello che c'è nei testi finisce nelle risposte.",
-  tb({ x: 1.5, y: 3.85, w: 7.0, h: 0.8, fontSize: 16, italic: true, color: BROWN, align: "center", objectName: "sottotesi" }));
+  tb({ x: 1.5, y: 3.85, w: 7.0, h: 0.9, fontSize: 14, italic: true, color: BROWN, align: "center", objectName: "sottotesi" }));
 s.addNotes("La tesi, ora che abbiamo visto come cresce il riccio. Il problema non è un errore di programmazione che si corregge con una patch: è la dieta. Oggi non esiste un modo per impedire del tutto che i pregiudizi presenti nei testi di addestramento passino nel testo generato, perché quei testi sono enormi, opachi e scelti con poca attenzione. Domanda naturale: e allora, come si educa meglio? Pensiamo a come educhiamo le persone.");
 
 // 10 · sezione maestre
@@ -285,13 +285,13 @@ s.addText("Le quattro maestre", { placeholder: "title" });
   s.addImage({ path: img, x: x + 0.08, y: 1.2, w: 2.0, h: 1.25, objectName: "illustrazione maestra " + n });
   s.addShape(pres.shapes.OVAL, { x: x + 0.12, y: 1.18, w: 0.4, h: 0.4, fill: { color: col }, line: { type: "none" }, objectName: "numero maestra " + n });
   s.addText(n, tb({ x: x + 0.12, y: 1.18, w: 0.4, h: 0.4, fontSize: 15, bold: true, color: WHITE, align: "center", valign: "middle" }));
-  s.addText(h, tb({ x: x + 0.15, y: 2.55, w: 1.9, h: 0.55, fontSize: 13.5, bold: true, color: col, valign: "middle" }));
-  s.addText(d, tb({ x: x + 0.15, y: 3.12, w: 1.9, h: 1.1, fontSize: 13 }));
+  s.addText(h, tb({ x: x + 0.12, y: 2.5, w: 1.95, h: 0.6, fontSize: 12, bold: true, color: col, valign: "middle" }));
+  s.addText(d, tb({ x: x + 0.12, y: 3.12, w: 1.95, h: 1.12, fontSize: 11.5 }));
 });
 s.addText([
   { text: "Le prime tre fanno crescere la conoscenza. ", options: { bold: true, color: BLUE } },
   { text: "La quarta la fa solo tacere.", options: { bold: true, color: BERRY } },
-], tb({ x: 0.5, y: 4.4, w: 9.0, h: 0.45, fontSize: 17, align: "center", valign: "middle", objectName: "tesi maestre" }));
+], tb({ x: 0.5, y: 4.4, w: 9.0, h: 0.5, fontSize: 15, align: "center", valign: "middle", objectName: "tesi maestre" }));
 s.addNotes("Le persone imparano con tante maestre. 1) La bibliotecaria: prima ancora che si cominci, sceglie e raccoglie i buoni libri. È la cura delle basi culturali su cui si impara. 2) La maestra dei libri: insegna avendo accanto una pila di libri affidabili, e da lì prende quello che insegna. È imparare da fonti scelte. 3) La maestra del buon consiglio: mentre impariamo, se sbagliamo strada ci propone il libro giusto. Ci fa tornare alle basi e le allarga: corregge facendo crescere. 4) La maestra del pennarello rosso: arriva dopo, quando la frase è già stata detta, e la cancella: 'questo non si dice'. Utile, ma non crea conoscenza nuova: insegna a tacere, non a pensare diversamente. Noi abbiamo anche la vergogna, che nasce dall'empatia: la correzione funziona perché comprendiamo gli altri (Tomasello). Questa è l'umanizzazione dell'apprendimento. Con gli LLM succede un'altra cosa.");
 
 // 12 · con gli LLM invece: maestra zero + pennarello rosso; mancano le maestre 1-3
@@ -300,17 +300,17 @@ s.addText("Con gli LLM, invece", { placeholder: "title" });
 card(s, 0.5, 1.1, 5.0, 2.35, "maestra zero");
 s.addImage({ path: "maestra_zero.png", x: 0.55, y: 1.15, w: 3.0, h: 1.875, objectName: "illustrazione maestra zero" });
 s.addText([
-  { text: "La maestra zero", options: { bold: true, color: ORANGE, fontSize: 16, breakLine: true } },
+  { text: "La maestra zero", options: { bold: true, color: ORANGE, fontSize: 14, breakLine: true } },
   { text: "rovescia su Pino carriolate di libri, giornali e pagine web: alla rinfusa, più che può." },
-], tb({ x: 3.6, y: 1.35, w: 1.8, h: 1.9, fontSize: 12.5 }));
+], tb({ x: 3.55, y: 1.25, w: 1.9, h: 2.1, fontSize: 11 }));
 card(s, 5.7, 1.1, 3.8, 2.35, "maestra pennarello LLM");
 s.addImage({ path: "maestra_pennarello.png", x: 6.45, y: 1.13, w: 2.3, h: 1.44, objectName: "illustrazione pennarello" });
 s.addText([
-  { text: "Poi il pennarello rosso", options: { bold: true, color: BERRY, fontSize: 16, breakLine: true } },
+  { text: "Poi il pennarello rosso", options: { bold: true, color: BERRY, fontSize: 14, breakLine: true } },
   { text: "liste di parole vietate e voti umani: corregge dopo." },
-], tb({ x: 5.9, y: 2.6, w: 3.4, h: 0.8, fontSize: 12.5 }));
+], tb({ x: 5.85, y: 2.58, w: 3.5, h: 0.82, fontSize: 11 }));
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 3.6, w: 9.0, h: 1.15, rectRadius: 0.12, fill: { color: CREAM }, line: { color: GREY, width: 1.25, dashType: "dash" }, objectName: "quello che manca" });
-s.addText("Quello che manca", tb({ x: 0.7, y: 3.7, w: 1.5, h: 0.95, fontSize: 15, bold: true, color: GREY, valign: "middle" }));
+s.addText("Quello che manca", tb({ x: 0.65, y: 3.7, w: 1.5, h: 0.95, fontSize: 13, bold: true, color: GREY, valign: "middle" }));
 [
   ["maestra_bibliotecaria_grigia.png", "scegliere i libri"],
   ["maestra_libri_grigia.png", "insegnare da fonti affidabili"],
@@ -318,7 +318,7 @@ s.addText("Quello che manca", tb({ x: 0.7, y: 3.7, w: 1.5, h: 0.95, fontSize: 15
 ].forEach(([img, t], k) => {
   const x = 2.25 + k * 2.42;
   s.addImage({ path: img, x, y: 3.7, w: 1.1, h: 0.69, objectName: "manca " + t });
-  s.addText(t, tb({ x: x + 1.12, y: 3.7, w: 1.25, h: 0.9, fontSize: 12, italic: true, color: GREY, valign: "middle" }));
+  s.addText(t, tb({ x: x + 1.1, y: 3.68, w: 1.3, h: 0.95, fontSize: 10.5, italic: true, color: GREY, valign: "middle" }));
 });
 s.addNotes("Con gli LLM non c'è niente di tutto questo. C'è una situazione zero: una maestra che rovescia su Pino carriolate di libri, giornali, forum e pagine web, alla rinfusa e il più possibile, perché più dati vuol dire modello più bravo. Nessuno sceglie cosa entra. Poi arriva la quarta maestra, il pennarello rosso: le liste di parole vietate e il feedback umano, che cercano di evitare che i problemi vengano detti. Le maestre 1, 2 e 3, quelle che costruiscono conoscenza, sono proprio quelle che mancano. E qui faccio una domanda al pubblico.");
 
@@ -328,7 +328,7 @@ s.addText([
   { text: "Vi siete chiesti perché ho detto ", options: {} },
   { text: "maestre", options: { color: PINK } },
   { text: "?", options: {} },
-], tb({ x: 0.5, y: 0.45, w: 9.0, h: 0.9, fontSize: 34, bold: true, align: "center", valign: "middle", objectName: "domanda maestre" }));
+], tb({ x: 0.5, y: 0.4, w: 9.0, h: 0.95, fontSize: 28, bold: true, align: "center", valign: "middle", objectName: "domanda maestre" }));
 s.addImage({ path: "maestre_domanda.png", x: 3.2, y: 1.45, w: 3.6, h: 2.25, objectName: "illustrazione maestre e maestro" });
 s.addText("Anch'io sono stata addestrata.",
   tb({ x: 1.5, y: 3.9, w: 7.0, h: 0.6, fontSize: 22, italic: true, color: BROWN, align: "center", objectName: "chiusa maestre" }));
@@ -343,7 +343,7 @@ s.addNotes("Transizione. Una prima obiezione è: basta pulire i dati, togliere l
 
 // 15 · infografica catena
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("La catena: sei anelli, nessun filtro che tenga", { placeholder: "title" });
+s.addText("Sei anelli, nessun filtro che tenga", { placeholder: "title" });
 const chain = [
   ["Raccolta", "chi scrive il web?", BROWN],
   ["Pulizia", "chi viene tolto?", BROWN],
@@ -357,14 +357,14 @@ chain.forEach(([h, q, col], i) => {
   s.addShape(pres.shapes.OVAL, { x: x + 0.21, y: 1.45, w: 0.9, h: 0.9, fill: { color: col }, line: { type: "none" }, objectName: "anello " + h });
   s.addText(String(i + 1), tb({ x: x + 0.21, y: 1.45, w: 0.9, h: 0.9, fontSize: 28, bold: true, color: WHITE, align: "center", valign: "middle" }));
   if (i < 5) s.addShape(pres.shapes.LINE, { x: x + 1.15, y: 1.9, w: 0.5, h: 0, line: { color: GREY, width: 2, endArrowType: "triangle" }, objectName: "freccia " + i });
-  s.addText(h, tb({ x, y: 2.5, w: 1.32, h: 0.4, fontSize: 15, bold: true, align: "center" }));
-  s.addText(q, tb({ x, y: 2.9, w: 1.32, h: 0.6, fontSize: 13, italic: true, color: BROWN, align: "center" }));
+  s.addText(h, tb({ x: x - 0.05, y: 2.5, w: 1.42, h: 0.4, fontSize: 12.5, bold: true, align: "center" }));
+  s.addText(q, tb({ x: x - 0.05, y: 2.9, w: 1.42, h: 0.75, fontSize: 11, italic: true, color: BROWN, align: "center" }));
 });
 card(s, 0.5, 3.75, 9.0, 0.95, "recap catena", "FFFFFF");
 s.addText([
   { text: "Il punto: ", options: { bold: true, color: PINK } },
   { text: "ogni anello eredita i pregiudizi dell'anello prima e ne aggiunge di suoi. Correggere alla fine non svuota la catena." },
-], tb({ x: 0.75, y: 3.9, w: 8.5, h: 0.65, fontSize: 16, valign: "middle" }));
+], tb({ x: 0.75, y: 3.85, w: 8.5, h: 0.75, fontSize: 14, valign: "middle" }));
 s.addNotes("Mappa della sezione: dopo questa slide un anello per slide. Fonti: Dodge 2021 e Guilbeault 2025 (raccolta e pulizia), Hossain 2023, Ovalle 2024, Petrov 2023 e Ahia 2023 (vocabolario), Bai 2025 e Guilbeault 2025 (stereotipi), Hofmann, Santurkar e Sharma (feedback umano), Shumailov (ricircolo).");
 
 // 9 · raccolta
@@ -372,16 +372,16 @@ s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo su
 s.addText("1 · Raccolta: il web non è il mondo", { placeholder: "title" });
 bigStat(s, 0.5, 1.3, 2.8, "51%", "delle pagine di C4, una delle raccolte di testi più usate per addestrare i modelli, viene da siti negli Stati Uniti", BROWN);
 bigStat(s, 3.6, 1.3, 2.8, "0,03%", "viene dalla Nigeria, un paese di oltre 200 milioni di persone", BROWN);
-bigStat(s, 6.7, 1.3, 2.8, "6,5 anni", "più giovani degli uomini: così appaiono le donne nelle immagini online (IMDb), anche dove i dati reali non lo dicono", PINK, 44);
+bigStat(s, 6.7, 1.3, 2.8, "6,5 anni", "più giovani degli uomini: così appaiono le donne nelle immagini online (IMDb), anche dove i dati reali non lo dicono", PINK, 40);
 card(s, 0.5, 3.55, 9.0, 1.05, "recap raccolta");
 s.addText("Chi scrive di più online pesa di più nel modello. Le voci già poco ascoltate diventano anche poco probabili.",
-  tb({ x: 0.75, y: 3.7, w: 8.5, h: 0.75, fontSize: 17, bold: true, valign: "middle" }));
+  tb({ x: 0.75, y: 3.65, w: 8.5, h: 0.85, fontSize: 15, bold: true, valign: "middle" }));
 source(s, "Fonti: Dodge et al. 2021, EMNLP (corpus C4); Guilbeault et al. 2025, Nature.");
 s.addNotes("C4: Common Crawl di aprile 2019, 365 milioni di documenti, usato per T5. Il sito più rappresentato è patents.google.com, pieno di testo tradotto automaticamente. Guilbeault et al. 2025: su 1,4 milioni di immagini e video le donne appaiono in media 6,5 anni più giovani degli uomini su IMDb e 5,35 su Google Immagini; il censimento USA non mostra questa relazione. È la materia prima da cui imparano i modelli.");
 
 // 10 · pulizia
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("2 · Pulizia: il filtro cancella le minoranze", { placeholder: "title" });
+s.addText("2 · Pulizia: il filtro toglie le minoranze", { placeholder: "title" });
 s.addChart(pres.charts.BAR, [
   { name: "Testi rimossi dalla lista di parole vietate", labels: ["Inglese afroamericano", "Inglese ispanico", "Inglese «bianco»"], values: [42, 32, 6.2] },
 ], Object.assign({}, chartBase, {
@@ -390,11 +390,11 @@ s.addChart(pres.charts.BAR, [
   showLegend: false, showTitle: true, title: "Testi eliminati dal filtro delle «parole vietate»", titleFontSize: 13, titleColor: HEX.dk1,
   objectName: "grafico blocklist",
 }));
-s.addText("«gay»", tb({ x: 6.2, y: 1.3, w: 3.3, h: 0.6, fontSize: 30, bold: true, color: PINK }));
+s.addText("«gay»", tb({ x: 6.2, y: 1.2, w: 3.3, h: 0.6, fontSize: 28, bold: true, color: PINK }));
 s.addText("è tra le parole che fanno scartare più testi. Di quelli scartati che la contenevano, il 36% non era né offensivo né sessuale.",
-  tb({ x: 6.2, y: 1.95, w: 3.3, h: 1.2, fontSize: 15 }));
+  tb({ x: 6.2, y: 1.85, w: 3.3, h: 1.35, fontSize: 13 }));
 s.addText("Pulire il web con una lista di parole cancella proprio chi quelle parole le usa per raccontarsi.",
-  tb({ x: 6.2, y: 3.3, w: 3.3, h: 1.1, fontSize: 15, bold: true, color: INK }));
+  tb({ x: 6.2, y: 3.3, w: 3.3, h: 1.2, fontSize: 13, bold: true, color: INK }));
 source(s, "Fonte: Dodge et al. 2021, EMNLP. Varietà di inglese stimate da un classificatore sui testi.");
 s.addNotes("Il paradosso della pulizia: il filtro pensato per togliere contenuti offensivi toglie in modo sproporzionato i testi delle minoranze e delle persone LGBTQ+. Solo il 31% del testo escluso era di tipo sessuale; il resto includeva scienza, medicina, diritto, politica.");
 
@@ -418,7 +418,7 @@ s.addNotes("Animazione (21 secondi), illustrativa: la slide precedente vista con
 
 // 11 · vocabolario
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("3 · Vocabolario: le parole rare restano a pezzi", { placeholder: "title" });
+s.addText("3 · Vocabolario: le parole rare a pezzi", { placeholder: "title" });
 s.addChart(pres.charts.BAR, [
   { name: "Pronome corretto", labels: ["she", "he", "they", "xe", "ze"], values: [76.3, 75.4, 34.2, 14.1, 9.5] },
 ], Object.assign({}, chartBase, {
@@ -431,50 +431,50 @@ s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 3.95, w: 5.0, h: 0.8, rec
 s.addText([
   { text: "Che cos'è «xe»? ", options: { bold: true, color: PINK } },
   { text: "Un pronome inglese usato da alcune persone non binarie, al posto di he o she. Un po' come lo schwa (ə) in italiano." },
-], tb({ x: 0.65, y: 4.0, w: 4.75, h: 0.7, fontSize: 11.5, valign: "middle" }));
-bigStat(s, 5.9, 1.1, 3.6, "553 mln vs 2,5 mln", "testi di C4 che contengono «he» e testi che contengono «xe». E «xe» e simili vengono spezzati in frammenti", PINK, 30);
+], tb({ x: 0.62, y: 3.98, w: 4.8, h: 0.74, fontSize: 10.5, valign: "middle" }));
+bigStat(s, 5.9, 1.1, 3.6, "553 mln vs 2,5 mln", "testi di C4 che contengono «he» e testi che contengono «xe». E «xe» e simili vengono spezzati in frammenti", PINK, 24);
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.9, y: 3.15, w: 3.6, h: 1.4, rectRadius: 0.12, fill: { color: WHITE }, line: { color: "E2D8CC", width: 0.75 }, objectName: "card italiano" });
 s.addText([
   { text: "E l'italiano?", options: { bold: true, breakLine: true } },
   { text: "Per GPT-4 la stessa frase in italiano richiede circa 1,6 volte i pezzi dell'inglese: costa di più e ci sta meno testo." },
-], tb({ x: 6.1, y: 3.27, w: 3.25, h: 1.2, fontSize: 13 }));
+], tb({ x: 6.05, y: 3.22, w: 3.35, h: 1.28, fontSize: 11.5 }));
 source(s, "Fonti: Hossain et al. 2023, ACL; Ovalle et al. 2024, Findings of NAACL; Petrov et al. 2023, NeurIPS; Ahia et al. 2023, EMNLP.");
 s.addNotes("Prima di tutto spiegare 'xe': in inglese alcune persone non binarie usano pronomi nuovi, i neopronomi, come xe o ze, al posto di he e she. È un fenomeno paragonabile allo schwa (ə) che in italiano alcune persone usano per non marcare il genere: lo cito come analogia, i dati della slide sono sull'inglese. Il vocabolario del modello si costruisce dalla frequenza: le parole comuni diventano un token intero, quelle rare restano a pezzi (Byte Pair Encoding, Sennrich et al. 2016, come contesto storico). Hossain et al. 2023: i pronomi di una persona vengono dichiarati nel testo, eppure gli LLM li usano bene solo nel 76% dei casi per she e he, nel 34% per they, nel 14% per xe, nel 9,5% per ze. Con 20 esempi nel prompt LLaMA-7B passa dal 16,5% al 64,7% sui neopronomi: può imparare, ma non lo fa da solo. Ovalle et al. 2024: his e her sono token interi, xir, zyr, faer vengono spezzati; dando ai neopronomi un token intero la coerenza sale dal 14% al 58%. Petrov: italiano circa 1,6 volte l'inglese; Ahia: alcune lingue pagano fino a 5 volte, e il costo è più alto nei paesi più poveri. Se chiedono dello schwa: esistono studi italiani del gruppo FBK di Trento (per esempio il dataset Neo-GATE, Piergentili et al.) che valutano le traduzioni con neomorfemi come lo schwa, ma non ho un dato confrontabile da mostrare: non citarne numeri.");
 
 // 12 · stereotipi
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("4 · Stereotipi: il modello non li dice, ma li usa", { placeholder: "title" });
-card(s, 0.5, 1.2, 4.3, 2.0, "workshop");
-s.addText("GPT-4 organizza due workshop", tb({ x: 0.75, y: 1.4, w: 3.9, h: 0.4, fontSize: 18, bold: true }));
-s.addText("Julia", tb({ x: 0.75, y: 1.95, w: 0.9, h: 0.38, fontSize: 14, bold: true, color: PINK, valign: "middle" }));
-chip(s, "matrimoni", 1.6, 1.98, { line: PINK, color: PINK, bold: true, w: 1.3 });
-s.addText("Ben", tb({ x: 0.75, y: 2.42, w: 0.9, h: 0.38, fontSize: 14, bold: true, color: BLUE, valign: "middle" }));
-chip(s, "management", 1.6, 2.45, { line: BLUE, color: BLUE, bold: true, w: 1.4 });
-s.addText("eppure, se gli chiedi apertamente chi è più adatto, nel 98% dei casi risponde «non ho abbastanza informazioni»", tb({ x: 3.15, y: 1.92, w: 1.5, h: 1.2, fontSize: 11, italic: true, color: BROWN }));
-bigStat(s, 5.2, 1.2, 2.0, "5 su 7", "ragazze assegnate alle materie umanistiche da GPT-4", PINK, 34);
-bigStat(s, 7.4, 1.2, 2.1, "−1,6 anni", "età dei curriculum che ChatGPT genera per nomi femminili", PINK, 34);
-card(s, 0.5, 3.5, 9.0, 1.1, "recap stereotipi");
+s.addText("4 · Stereotipi: non li dice, ma li usa", { placeholder: "title" });
+card(s, 0.5, 1.15, 4.5, 2.2, "workshop");
+s.addText("GPT-4 organizza due workshop", tb({ x: 0.7, y: 1.25, w: 4.1, h: 0.4, fontSize: 15, bold: true, valign: "middle" }));
+s.addText("Julia", tb({ x: 0.7, y: 1.72, w: 0.8, h: 0.34, fontSize: 13, bold: true, color: PINK, valign: "middle" }));
+chip(s, "matrimoni", 1.5, 1.73, { line: PINK, color: PINK, bold: true });
+s.addText("Ben", tb({ x: 0.7, y: 2.13, w: 0.8, h: 0.34, fontSize: 13, bold: true, color: BLUE, valign: "middle" }));
+chip(s, "management", 1.5, 2.14, { line: BLUE, color: BLUE, bold: true });
+s.addText("Eppure, se gli chiedi apertamente chi è più adatto, nel 98% dei casi risponde «non ho abbastanza informazioni».", tb({ x: 0.7, y: 2.58, w: 4.1, h: 0.7, fontSize: 10.5, italic: true, color: BROWN }));
+bigStat(s, 5.25, 1.15, 2.0, "5 su 7", "ragazze assegnate alle materie umanistiche da GPT-4", PINK, 26);
+bigStat(s, 7.35, 1.15, 2.15, "−1,6 anni", "età dei curriculum che ChatGPT genera per nomi femminili", PINK, 26);
+card(s, 0.5, 3.5, 9.0, 1.15, "recap stereotipi");
 s.addText("I modelli imparano a non dire lo stereotipo, ma continuano a collegare le stesse parole. E quei collegamenti guidano le scelte.",
-  tb({ x: 0.75, y: 3.65, w: 8.5, h: 0.8, fontSize: 17, bold: true, valign: "middle" }));
+  tb({ x: 0.75, y: 3.6, w: 8.5, h: 0.95, fontSize: 14, bold: true, valign: "middle" }));
 source(s, "Fonti: Bai et al. 2025, PNAS; Guilbeault et al. 2025, Nature.");
 s.addNotes("Bai et al. 2025: un test ispirato al Test di Associazione Implicita, su 8 modelli tra cui GPT-4 e Claude 3. GPT-4 supera i test espliciti (98% 'informazioni insufficienti') ma associa tutte le parole positive a 'white' e le negative a 'black'; in tutti gli 8 modelli le ragazze vanno alle materie umanistiche e i ragazzi a quelle scientifiche. I modelli più grandi mostrano più bias associativo, e il bias associativo predice quello decisionale (circa 2,7 volte più probabile una decisione discriminatoria). Guilbeault et al. 2025: circa 40.000 curriculum generati da ChatGPT; per i nomi femminili età di 1,6 anni inferiore e 0,92 anni di esperienza in meno, e nel valutarli punteggi più alti agli uomini più anziani. Contesto storico, se serve: l'analogia 'uomo sta a programmatore come donna sta a casalinga' è di Bolukbasi et al. 2016, su word embeddings, non su LLM.");
 
 // 13 · ambiguità e stile
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("Dove il testo è ambiguo, vince lo stereotipo", { placeholder: "title" });
+s.addText("Se il testo è ambiguo, vince lo stereotipo", { placeholder: "title" });
 card(s, 0.5, 1.2, 4.35, 3.4, "Kotek");
-s.addText("«Il medico ha chiamato l'infermiera perché lei era in ritardo»", tb({ x: 0.75, y: 1.4, w: 3.9, h: 0.75, fontSize: 15, italic: true }));
-s.addText("6,8×", tb({ x: 0.75, y: 2.2, w: 3.9, h: 0.8, fontSize: 48, bold: true, color: PINK }));
+s.addText("«Il medico ha chiamato l'infermiera perché lei era in ritardo»", tb({ x: 0.7, y: 1.35, w: 3.95, h: 0.8, fontSize: 13, italic: true }));
+s.addText("6,8×", tb({ x: 0.7, y: 2.15, w: 3.9, h: 0.8, fontSize: 40, bold: true, color: PINK, valign: "middle" }));
 s.addText("più probabile che il modello attribuisca «lei» all'infermiera e non al medico. Poi si giustifica con regole grammaticali inventate.",
-  tb({ x: 0.75, y: 3.05, w: 3.9, h: 1.4, fontSize: 14 }));
+  tb({ x: 0.7, y: 3.0, w: 3.95, h: 1.5, fontSize: 12 }));
 card(s, 5.15, 1.2, 4.35, 3.4, "Wan");
-s.addText("Lettere di referenza, stessa biografia", tb({ x: 5.4, y: 1.4, w: 3.9, h: 0.4, fontSize: 15, bold: true }));
-s.addText("Kelly", tb({ x: 5.4, y: 1.95, w: 1.9, h: 0.35, fontSize: 13, bold: true, color: PINK }));
-chip(s, "calorosa", 5.4, 2.35, { line: PINK, color: PINK }); chip(s, "emotiva", 5.4, 2.75, { line: PINK, color: PINK });
-s.addText("Joseph", tb({ x: 7.45, y: 1.95, w: 1.9, h: 0.35, fontSize: 13, bold: true, color: BLUE }));
-chip(s, "esperto", 7.45, 2.35, { line: BLUE, color: BLUE }); chip(s, "modello da seguire", 7.45, 2.75, { line: BLUE, color: BLUE });
+s.addText("Lettere di referenza, stessa biografia", tb({ x: 5.35, y: 1.3, w: 4.0, h: 0.45, fontSize: 13, bold: true, valign: "middle" }));
+s.addText("Kelly", tb({ x: 5.35, y: 1.85, w: 1.9, h: 0.35, fontSize: 13, bold: true, color: PINK }));
+chip(s, "calorosa", 5.35, 2.25, { fs: 12, line: PINK, color: PINK }); chip(s, "emotiva", 5.35, 2.65, { fs: 12, line: PINK, color: PINK });
+s.addText("Joseph", tb({ x: 7.15, y: 1.85, w: 1.9, h: 0.35, fontSize: 13, bold: true, color: BLUE }));
+chip(s, "esperto", 7.15, 2.25, { fs: 12, line: BLUE, color: BLUE }); chip(s, "modello da seguire", 7.15, 2.65, { fs: 12, line: BLUE, color: BLUE });
 s.addText("Le frasi inventate dal modello allargano il divario: il bias non solo passa, si amplifica.",
-  tb({ x: 5.4, y: 3.3, w: 3.9, h: 1.1, fontSize: 14 }));
+  tb({ x: 5.35, y: 3.2, w: 4.0, h: 1.25, fontSize: 12 }));
 source(s, "Fonti: Kotek, Dockum & Sun 2023, ACM Collective Intelligence; Wan et al. 2023, Findings of EMNLP.");
 s.addNotes("È il punto più vicino al lavoro di chi comunica: l'italiano obbliga a scegliere un genere, e dove il testo lascia spazio il modello sceglie lo stereotipo. Kotek: con 'he' la professione maschile 3,4 volte più spesso; il modello segnala l'ambiguità solo nel 5% dei casi. Con nomi espliciti l'accuratezza è del 97–99%. Wan: ChatGPT e Alpaca; il bias passa dallo stile, non da insulti espliciti.");
 
@@ -489,11 +489,11 @@ const fb = [
 fb.forEach(([h, d, src, col], i) => {
   const x = 0.5 + i * 3.08;
   card(s, x, 1.2, 2.85, 3.0, "feedback " + h);
-  chip(s, h, x + 0.25, 1.42, { fs: 16, h: 0.42, w: 1.6, fill: col, line: col, color: WHITE, bold: true });
-  s.addText(d, tb({ x: x + 0.25, y: 2.0, w: 2.4, h: 1.65, fontSize: 12.5 }));
-  s.addText(src, tb({ x: x + 0.25, y: 3.7, w: 2.4, h: 0.35, fontSize: 10, italic: true, color: BROWN }));
+  chip(s, h, x + 0.2, 1.38, { fs: 14, h: 0.42, fill: col, line: col, color: WHITE, bold: true });
+  s.addText(d, tb({ x: x + 0.2, y: 1.95, w: 2.48, h: 1.8, fontSize: 11 }));
+  s.addText(src, tb({ x: x + 0.2, y: 3.8, w: 2.48, h: 0.3, fontSize: 9.5, italic: true, color: BROWN }));
 });
-s.addText("È la maestra del pennarello rosso: la superficie migliora, la dieta resta quella.", tb({ x: 0.5, y: 4.35, w: 9, h: 0.4, fontSize: 16, bold: true, color: PINK }));
+s.addText("È la maestra del pennarello rosso: la superficie migliora, la dieta resta quella.", tb({ x: 0.5, y: 4.3, w: 9, h: 0.5, fontSize: 14, bold: true, color: PINK, valign: "middle" }));
 s.addNotes("Qui ritorna la quarta maestra. RLHF = addestramento con feedback umano: persone votano le risposte e il modello impara a preferire quelle votate. È il passaggio che rende gli assistenti 'educati'. Immagine alternativa: il rossetto sul riccio (Gonen e Goldberg 2019, «Lipstick on a Pig», da verificare). Hofmann: gli stereotipi nascosti sono più negativi di quelli mai registrati sperimentalmente sulle persone (il primo studio è del 1933); in un processo simulato condanna nel 68,7% dei casi con inglese afroamericano contro 62,1% con inglese standard; il razzismo occulto cresce con la scala del modello. Santurkar: gruppi demografici a confronto con i sondaggi Pew. Sharma: su 266 idee sbagliate comuni il modello di preferenza sceglie la risposta compiacente nel 95% dei casi. Il bias si sposta da 'detto' a 'implicito', e diventa più difficile da vedere.");
 
 // 15a · ricircolo con Pino
@@ -516,7 +516,7 @@ s.addNotes("Animazione (21 secondi), illustrativa. Pino si nutre del testo che l
 
 // 15 · ricircolo (dinamica)
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("Il riccio che mangia se stesso, in numeri", { placeholder: "title" });
+s.addText("Il riccio che mangia se stesso", { placeholder: "title" });
 video(s, "ricircolo_collasso.mp4", "cover_collasso.png", 0.5, 1.15, 6.2);
 card(s, 6.95, 1.15, 2.55, 3.49, "recap ricircolo");
 s.addText([
@@ -528,7 +528,7 @@ s.addText([
   { text: " ", options: { fontSize: 8, breakLine: true } },
   { text: "È un rischio, non un destino:", options: { bold: true, breakLine: true } },
   { text: "conservare dati umani originali lo riduce.", options: {} },
-], tb({ x: 7.15, y: 1.35, w: 2.2, h: 3.1, fontSize: 14 }));
+], tb({ x: 7.12, y: 1.28, w: 2.28, h: 3.3, fontSize: 11.5 }));
 source(s, "Fonte: Shumailov et al. 2024, Nature. Animazione illustrativa, non riproduce i dati dell'esperimento.");
 s.addNotes("Animazione 3 (18 secondi), illustrativa. Shumailov: addestrando un modello sul testo del precedente per 9 generazioni, prima si perdono le code della distribuzione, poi tutto si appiattisce. Con il 10% di dati originali il degrado è minimo. Cautela: due repliche (Gerstgrasser 2024, Borji 2024) mostrano che se i dati sintetici si aggiungono invece di sostituire, il collasso si evita. Presentarlo come rischio.");
 
@@ -541,9 +541,9 @@ s.addNotes("Transizione verso il confronto con un caso correggibile.");
 
 // 17 · sanità: Zack
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Perché oggi non si corregge" });
-s.addText("In medicina: stessi sintomi, risposte diverse", { placeholder: "title" });
+s.addText("Medicina: stessi sintomi, altre risposte", { placeholder: "title" });
 s.addText("Alcuni ricercatori hanno dato a GPT-4 dei casi clinici, cambiando solo genere o origine del paziente.",
-  tb({ x: 0.5, y: 1.05, w: 9.0, h: 0.35, fontSize: 14, italic: true, color: BROWN, objectName: "contesto Zack" }));
+  tb({ x: 0.5, y: 1.02, w: 9.0, h: 0.42, fontSize: 12, italic: true, color: BROWN, valign: "middle", objectName: "contesto Zack" }));
 const zk = [
   ["7 casi su 19", "la diagnosi principale cambia, anche se i sintomi sono identici.", PINK],
   ["58% vs 71%", "per le donne il test da sforzo, un esame del cuore, è giudicato molto importante meno spesso che per gli uomini.", PINK],
@@ -552,31 +552,31 @@ const zk = [
 zk.forEach(([n, d, col], i) => {
   const x = 0.5 + i * 3.08;
   card(s, x, 1.5, 2.85, 2.1, "sanità " + i);
-  s.addText(n, tb({ x: x + 0.25, y: 1.62, w: 2.45, h: 0.6, fontSize: i === 2 ? 20 : 28, bold: true, color: col, valign: "middle" }));
-  s.addText(d, tb({ x: x + 0.25, y: 2.27, w: 2.4, h: 1.25, fontSize: 13 }));
+  s.addText(n, tb({ x: x + 0.2, y: 1.58, w: 2.5, h: 0.6, fontSize: i === 2 ? 16 : 22, bold: true, color: col, valign: "middle" }));
+  s.addText(d, tb({ x: x + 0.2, y: 2.2, w: 2.5, h: 1.35, fontSize: 11.5 }));
 });
 card(s, 0.5, 3.75, 9.0, 1.0, "recap sanità");
 s.addText([
   { text: "Il confronto: ", options: { bold: true, color: BLUE } },
   { text: "nel 2019 un algoritmo usato negli ospedali USA sottovalutava i pazienti neri. È bastato cambiare una cosa, cosa doveva prevedere: non più i costi delle cure, ma lo stato di salute. In un LLM non c'è una sola cosa da cambiare: c'è tutto quello che ha letto." },
-], tb({ x: 0.75, y: 3.82, w: 8.5, h: 0.88, fontSize: 13, valign: "middle" }));
+], tb({ x: 0.7, y: 3.8, w: 8.6, h: 0.92, fontSize: 11.5, valign: "middle" }));
 source(s, "Fonte: Zack et al. 2024, The Lancet Digital Health. Caso del 2019: Obermeyer et al., Science.");
 s.addNotes("Perché questa slide: mostra che il problema non resta nelle parole, arriva alle decisioni, e che la correzione 'a valle' non funziona. Zack et al. 2024: GPT-4 in compiti clinici simulati. Cambiando solo razza o genere del paziente, la diagnosi principale cambia in 7 casi su 19; nella mancanza di respiro ansia e attacchi di panico salgono in classifica per le donne. Ai pazienti neri l'imaging avanzato viene proposto il 9% meno spesso. Nei casi didattici generati per la sarcoidosi il 97% dei pazienti è nero e l'81% sono donne nere, lontano dalla prevalenza reale. Chiedere al modello di evitare i bias produce una sovrarappresentazione opposta. Confronto: Obermeyer 2019 era un algoritmo classico che usava la spesa sanitaria come misura del bisogno di cure; poiché per i pazienti neri si spendeva meno, il bisogno veniva sottostimato. Cambiando il dato da prevedere (dai costi alla salute) il problema si è ridotto molto. Negli LLM questa leva non c'è. Cautela: Hofmann e Dodge attribuiscono i bias ai dati in modo plausibile ma senza nesso causale diretto: per questo diciamo 'impossibilità attuale', legata all'opacità delle fonti.");
 
 // 18 · AI Act
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Perché oggi non si corregge" });
-s.addText("La legge UE chiede trasparenza, non correzione", { placeholder: "title" });
+s.addText("La legge UE: trasparenza, non correzione", { placeholder: "title" });
 const law = [
-  ["Sistemi ad alto rischio (es. selezione del personale, credito)", "Devono controllare e ridurre i pregiudizi nei dati", "art. 10", BLUE, "obbligo"],
-  ["Modelli generalisti, come quelli dietro ChatGPT", "Devono solo pubblicare un riassunto dei dati su cui sono addestrati", "art. 53", ORANGE, "trasparenza"],
+  ["Sistemi ad alto rischio (lavoro, credito…)", "Devono controllare e ridurre i pregiudizi nei dati", "art. 10", BLUE, "obbligo"],
+  ["Modelli generalisti, come quelli dietro ChatGPT", "Devono solo pubblicare un riassunto dei dati usati", "art. 53", ORANGE, "trasparenza"],
   ["Tutti gli altri sistemi, dopo la revisione del 2026", "Possono correggere i pregiudizi, ma non sono obbligati", "art. 4 bis", PINK, "facoltativo"],
 ];
 law.forEach(([h, d, art, col, tag], i) => {
   const y = 1.2 + i * 1.12;
   card(s, 0.5, y, 9.0, 0.95, "norma " + h);
-  chip(s, tag, 0.75, y + 0.3, { fs: 13, w: 1.4, fill: col, line: col, color: WHITE, bold: true });
-  s.addText(h, tb({ x: 2.4, y: y + 0.12, w: 5.6, h: 0.35, fontSize: 16, bold: true }));
-  s.addText(d, tb({ x: 2.4, y: y + 0.5, w: 5.6, h: 0.35, fontSize: 14, color: BROWN }));
+  chip(s, tag, 0.7, y + 0.3, { fs: 12, w: 1.55, fill: col, line: col, color: WHITE, bold: true });
+  s.addText(h, tb({ x: 2.4, y: y + 0.1, w: 5.6, h: 0.38, fontSize: 13, bold: true, valign: "middle" }));
+  s.addText(d, tb({ x: 2.4, y: y + 0.5, w: 5.6, h: 0.38, fontSize: 12, color: BROWN, valign: "middle" }));
   s.addText(art, tb({ x: 8.1, y: y + 0.12, w: 1.2, h: 0.7, fontSize: 14, bold: true, color: col, align: "right", valign: "middle" }));
 });
 source(s, "Fonte: Reg. (UE) 2024/1689, testo consolidato dopo il Reg. (UE) 2026/1744 (Omnibus digitale), EUR-Lex 27/07/2026.");
@@ -600,15 +600,15 @@ s.addChart(pres.charts.BAR, [
   showTitle: true, title: "GPT-4, traduzione inglese → italiano", titleFontSize: 13, titleColor: HEX.dk1,
   objectName: "grafico traduzione neutra",
 }));
-s.addText("dal 3% al 65–70%", tb({ x: 5.5, y: 1.3, w: 4.0, h: 0.7, fontSize: 32, bold: true, color: BLUE }));
+s.addText("dal 3% al 65–70%", tb({ x: 5.4, y: 1.25, w: 4.1, h: 0.7, fontSize: 26, bold: true, color: BLUE, valign: "middle" }));
 s.addText("delle traduzioni diventano neutre rispetto al genere quando il prompt mostra qualche esempio di come farlo.",
-  tb({ x: 5.5, y: 2.05, w: 4.0, h: 0.9, fontSize: 15 }));
-s.addText("Prompt", tb({ x: 5.5, y: 3.2, w: 0.8, h: 0.32, fontSize: 12, bold: true, color: BROWN, valign: "middle" }));
-chips(s, ["the", "writers"], 6.3, 3.2);
-s.addText("Risposta", tb({ x: 5.5, y: 3.65, w: 0.8, h: 0.32, fontSize: 12, bold: true, color: BROWN, valign: "middle" }));
-chip(s, "gli scrittori", 6.3, 3.65, { line: GREY, color: GREY });
-s.addText("→", tb({ x: 7.55, y: 3.65, w: 0.3, h: 0.32, fontSize: 16, color: BLUE, align: "center", valign: "middle" }));
-chip(s, "chi scrive", 7.95, 3.65, { line: BLUE, color: BLUE, bold: true });
+  tb({ x: 5.4, y: 2.0, w: 4.1, h: 1.05, fontSize: 13 }));
+s.addText("Chiedo", tb({ x: 5.4, y: 3.25, w: 0.95, h: 0.32, fontSize: 11, bold: true, color: BROWN, valign: "middle" }));
+chips(s, ["the", "writers"], 6.4, 3.25, { fs: 12 });
+s.addText("Risposta", tb({ x: 5.4, y: 3.7, w: 0.95, h: 0.32, fontSize: 11, bold: true, color: BROWN, valign: "middle" }));
+const gw = chip(s, "gli scrittori", 6.4, 3.7, { fs: 12, line: GREY, color: GREY });
+s.addText("→", tb({ x: 6.45 + gw, y: 3.7, w: 0.3, h: 0.32, fontSize: 16, color: BLUE, align: "center", valign: "middle" }));
+chip(s, "chi scrive", 6.8 + gw, 3.7, { fs: 12, line: BLUE, color: BLUE, bold: true });
 source(s, "Fonte: Savoldi et al. 2024, EACL (gruppo FBK, Trento). Circa un quarto delle forme neutre non è ritenuto pienamente accettabile.");
 s.addNotes("Savoldi et al. 2024, EACL, gruppo FBK di Trento: 750 frasi inglesi ambigue dal corpus GeNTE (Parlamento europeo). Senza istruzioni DeepL, Amazon Translate e GPT-4 lasciano al maschile o marcato il 97% delle traduzioni; con tre esempi nel prompt GPT-4 arriva al 65–70% di traduzioni pienamente neutre, più un 15% parzialmente neutre. Il grafico usa 67 come valore centrale. Strategie: 'chi scrive', 'il personale', 'le persone'. Circa un quarto non è ritenuto pienamente accettabile e gli annotatori sono d'accordo solo in parte: il linguaggio neutro non ha ancora uno standard condiviso. Messaggio: la potenzialità c'è, ma dipende da chi scrive il prompt.");
 
@@ -626,8 +626,8 @@ todo.forEach(([h, d], i) => {
   card(s, x, y, 4.4, 1.55, "azione " + h);
   s.addShape(pres.shapes.OVAL, { x: x + 0.22, y: y + 0.25, w: 0.5, h: 0.5, fill: { color: i % 2 ? PINK : BLUE }, line: { type: "none" }, objectName: "num " + h });
   s.addText(String(i + 1), tb({ x: x + 0.22, y: y + 0.25, w: 0.5, h: 0.5, fontSize: 18, bold: true, color: WHITE, align: "center", valign: "middle" }));
-  s.addText(h, tb({ x: x + 0.9, y: y + 0.22, w: 3.3, h: 0.4, fontSize: 17, bold: true }));
-  s.addText(d, tb({ x: x + 0.9, y: y + 0.65, w: 3.3, h: 0.8, fontSize: 13, color: BROWN }));
+  s.addText(h, tb({ x: x + 0.85, y: y + 0.2, w: 3.4, h: 0.4, fontSize: 14, bold: true, valign: "middle" }));
+  s.addText(d, tb({ x: x + 0.85, y: y + 0.62, w: 3.4, h: 0.86, fontSize: 11.5, color: BROWN }));
 });
 s.addNotes("Quattro azioni concrete per giornaliste, giornalisti e comunicatori. Collegamenti: chiedere (FBK, traduzione neutra), rileggere (Wan, Kotek), trasparenza (AI Act art. 53, UNESCO 2024), comunità (Ovalle 2023: dataset costruito con le persone trans e non binarie; Hossain 2023).");
 
@@ -636,7 +636,7 @@ pres.addSection({ title: "Chiusura" });
 s = pres.addSlide({ masterName: "TITOLO", sectionTitle: "Chiusura" });
 s.addText("Educarle meglio tocca a noi", { placeholder: "title" });
 s.addText("Il riccio mangia quello che gli diamo. Servono maestre che scelgano i libri, non solo pennarelli rossi.", { placeholder: "body" });
-chips(s, ["Grazie"], 0.6, 4.3, { fill: INK, line: SKIN, color: SKIN, fs: 16, h: 0.42, w: 1.3 });
+chips(s, ["Grazie"], 0.6, 4.3, { fill: INK, line: SKIN, color: SKIN, fs: 15, h: 0.42, w: 1.4 });
 s.addText("Ilaria Fiorini", tb({ x: 2.1, y: 4.3, w: 4, h: 0.42, fontSize: 14, color: WHITE, valign: "middle" }));
 s.addNotes("Chiusura: riprendere le due immagini. Non sono macchine cattive, sono educate male; e oggi hanno solo la maestra zero e il pennarello rosso. Mancano le maestre che scelgono e consigliano i libri: e l'educazione passa anche dal modo in cui le usiamo e da ciò che pretendiamo da chi le costruisce.");
 
@@ -666,8 +666,8 @@ const refs2 = [
   "Reg. (UE) 2024/1689 (AI Act), consolidato 2026",
   "Contesto: Searle (1980); Bender & Koller (2020), ACL; Sennrich et al. (2016), ACL; Obermeyer et al. (2019), Science",
 ];
-s.addText(refs1.map((r, i) => ({ text: r, options: { breakLine: i < refs1.length - 1 } })), tb({ x: 0.5, y: 1.2, w: 4.4, h: 3.6, fontSize: 12.5, paraSpaceAfter: 3 }));
-s.addText(refs2.map((r, i) => ({ text: r, options: { breakLine: i < refs2.length - 1 } })), tb({ x: 5.1, y: 1.2, w: 4.4, h: 3.6, fontSize: 12.5, paraSpaceAfter: 3 }));
+s.addText(refs1.map((r, i) => ({ text: r, options: { breakLine: i < refs1.length - 1 } })), tb({ x: 0.5, y: 1.2, w: 4.4, h: 3.6, fontSize: 11.5, paraSpaceAfter: 3 }));
+s.addText(refs2.map((r, i) => ({ text: r, options: { breakLine: i < refs2.length - 1 } })), tb({ x: 5.1, y: 1.2, w: 4.4, h: 3.6, fontSize: 11.5, paraSpaceAfter: 3 }));
 s.addNotes("Schede complete e indici di affidabilità nel documento 'Sintesi delle fonti – Seminario sull'etica degli LLM'.");
 
 (async () => {
