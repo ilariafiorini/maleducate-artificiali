@@ -31,7 +31,7 @@ Tre animazioni con lo stesso Pino (stessa figura, colori e punto di vista), dove
 Il modello comune (zone, pesi, disegno degli aculei e della striscia) è in `sorgenti/aculei.py`; i pesi dopo il pretraining sono in `ZONES`, quelli dopo il feedback umano in `W_RLHF`.
 
 ## Le maestre e il computer (illustrazioni)
-Disegni giocosi per l'introduzione e la parte «Come si educa» (slide 2 e 11–13): il computer prima e dopo gli LLM; le quattro maestre (la bibliotecaria, la maestra dei libri, la maestra del buon consiglio, la maestra del pennarello rosso), con le versioni grigie delle prime tre per «quello che manca»; la maestra zero con la carriola; le due maestre con il «maestro?» che manca. In [illustrazioni/](illustrazioni/), rigenerabili con `python3 sorgenti/maestre.py illustrazioni`.
+Disegni giocosi per l'introduzione e la parte «Come si educa» (slide 2 e 11–13): il computer prima e dopo gli LLM; le quattro maestre (la bibliotecaria, la maestra dei libri, la maestra del buon consiglio, la maestra del pennarello rosso), con le versioni grigie delle prime tre per «quello che manca»; la maestra zero con la carriola; le due maestre con il «maestro?» che manca. In [illustrazioni/](illustrazioni/), rigenerabili con `python3 sorgenti/maestre.py illustrazioni`. Pino a riposo, senza simboli, per la slide «Ecco Pino!»: `python3 sorgenti/ecco_pino.py illustrazioni`.
 
 ## In PowerPoint
 Inserisci › Video › Questo dispositivo, e scegli l'MP4 (più nitido e leggero della GIF).
@@ -47,6 +47,7 @@ python3 sorgenti/anim3_ricircolo.py /tmp/ricircolo   # fotogrammi del ricircolo
 python3 sorgenti/anim4_fasi.py /tmp/fasi              # Pino: nudo, pretraining, feedback umano
 python3 sorgenti/anim5_censura.py /tmp/censura        # Pino: blocklist
 python3 sorgenti/anim6_ricircolo_pino.py /tmp/ricpino # Pino impara da Pino
+python3 sorgenti/anim7_maestre_schwa.py /tmp/schwa    # chiusura: maestre → maestrɜ → maestre e maestri (font Carlito)
 ffmpeg -framerate 25 -i /tmp/pino/f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 pino.mp4
 ```
 
