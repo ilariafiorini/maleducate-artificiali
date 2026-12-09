@@ -47,7 +47,7 @@ python3 sorgenti/anim3_ricircolo.py /tmp/ricircolo   # fotogrammi del ricircolo
 python3 sorgenti/anim4_fasi.py /tmp/fasi              # Pino: nudo, pretraining, feedback umano
 python3 sorgenti/anim5_censura.py /tmp/censura        # Pino: blocklist
 python3 sorgenti/anim6_ricircolo_pino.py /tmp/ricpino # Pino impara da Pino
-python3 sorgenti/anim7_maestre_schwa.py /tmp/schwa    # chiusura: maestre → maestrɜ → maestre e maestri (font Carlito)
+python3 sorgenti/anim7_maestre_schwa.py /tmp/schwa    # chiusura: tabellone a palette maestrɜ / maestre e maestri (font Carlito)
 ffmpeg -framerate 25 -i /tmp/pino/f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 pino.mp4
 ```
 

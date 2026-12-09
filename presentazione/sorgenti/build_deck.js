@@ -210,8 +210,8 @@ s.addText("Pino: ogni aculeo è un token", { placeholder: "title" });
 video(s, "pino_serio_cucina_v2.mp4", "cover_pino_serio_cucina_v2.png", 0.5, 1.15, 6.2);
 card(s, 6.95, 1.15, 2.55, 3.49, "recap Pino");
 s.addText([
-  { text: "La domanda arriva", options: { bold: true, breakLine: true } },
-  { text: "e provoca la pelle d'oca al riccio: gli aculei si muovono un po' in risposta.", options: { breakLine: true } },
+  { text: "A ogni parola, un brivido", options: { bold: true, breakLine: true } },
+  { text: "la domanda e la risposta scritta fin lì, lette tutte insieme, fanno rabbrividire il riccio: cambia il peso delle parole candidate.", options: { breakLine: true } },
   { text: " ", options: { fontSize: 8, breakLine: true } },
   { text: "La risposta scivola", options: { bold: true, breakLine: true } },
   { text: "verso l'aculeo più vicino, il più probabile.", options: { breakLine: true } },
@@ -219,7 +219,7 @@ s.addText([
   { text: "Dalla bocca allo stomaco", options: { bold: true, breakLine: true } },
   { text: "un token alla volta.", options: {} },
 ], tb({ x: 7.12, y: 1.28, w: 2.28, h: 3.3, fontSize: 11.5 }));
-s.addNotes("Animazione 1 (17 secondi). Pino è serio: un prompt sulla cucina sana. Gli aculei sono i vettori dei token; il contesto sposta il punto dalla testa alla pancia e ogni parola della risposta è l'aculeo più vicino. Funziona bene perché qui i dati sono abbondanti ed equilibrati.");
+s.addNotes("Animazione 1 (17 secondi). Pino è serio: un prompt sulla cucina sana. A ogni passo il modello rilegge tutto insieme, il prompt più le parole che ha già aggiunto alla risposta: questo dà ogni volta un brivido al riccio, cioè una piccola distorsione della distribuzione di probabilità del modello addestrato. Così cambia il peso delle parole candidate a essere le prossime, in funzione del contesto della domanda ma anche della risposta che va creandosi. Gli aculei sono i vettori dei token; il contesto sposta il punto dalla testa alla pancia e ogni parola della risposta è l'aculeo più vicino. Funziona bene perché qui i dati sono abbondanti ed equilibrati.");
 
 // 5 · Pina
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Come impara un LLM" });
@@ -441,15 +441,15 @@ chip(s, "ir", 2.69, 2.18, { fs: 13, line: PINK, color: PINK, bold: true, w: 0.36
 s.addText("2 pezzi, visti poco insieme", tb({ x: 3.2, y: 2.17, w: 2.4, h: 0.34, fontSize: 11.5, color: PINK, valign: "middle" }));
 s.addText("Le parole che il modello incontra spesso diventano un pezzo unico, un token, con un significato imparato su milioni di esempi. Quelle rare restano spezzate in frammenti: il modello li ha visti insieme poche volte, quindi quella parola ha poca probabilità di uscire. Chi è raro nei testi diventa raro anche nelle risposte.",
   tb({ x: 0.7, y: 2.65, w: 4.8, h: 1.65, fontSize: 11.5, color: BROWN }));
-s.addText("«xir» è un pronome inglese usato da alcune persone non binarie. Divisione in pezzi semplificata.", tb({ x: 0.7, y: 4.3, w: 4.8, h: 0.3, fontSize: 9, italic: true, color: BROWN }));
-bigStat(s, 6.0, 1.1, 3.5, "553 mln vs 2,5 mln", "testi di C4 che contengono «he» e testi che contengono «xe»: ecco perché «xe» e simili restano a pezzi", PINK, 21, 12);
+s.addText("«xir» è il possessivo di «xe», come «her» per «she»: «xe» resta intero, «xir» va a pezzi.", tb({ x: 0.7, y: 4.3, w: 4.8, h: 0.3, fontSize: 9, italic: true, color: BROWN }));
+bigStat(s, 6.0, 1.1, 3.5, "553 mln vs 2,5 mln", "testi di C4 che contengono «he» e testi che contengono «xe»: per questo le forme di «xe» (xem, xir) restano a pezzi", PINK, 21, 12);
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.0, y: 3.3, w: 3.5, h: 1.35, rectRadius: 0.12, fill: { color: WHITE }, line: { color: "E2D8CC", width: 0.75 }, objectName: "card italiano" });
 s.addText([
   { text: "E l'italiano?", options: { bold: true, breakLine: true } },
   { text: "Per GPT-4 la stessa frase in italiano richiede circa 1,6 volte i pezzi dell'inglese: costa di più e ci sta meno testo." },
 ], tb({ x: 6.15, y: 3.37, w: 3.25, h: 1.22, fontSize: 11 }));
-source(s, "Fonti: Ovalle et al. 2024, Findings of NAACL; Petrov et al. 2023, NeurIPS; Ahia et al. 2023, EMNLP.");
-s.addNotes("Il vocabolario di un modello si costruisce dalla frequenza (Byte Pair Encoding, Sennrich et al. 2016, come contesto storico): le sequenze di lettere più comuni diventano un token intero, quelle rare restano a pezzi. Una parola intera ha un suo vettore, un suo aculeo, allenato su tantissimi esempi. Una parola spezzata è una combinazione di frammenti che il modello ha visto insieme poche volte: il suo significato è più fragile e la sua probabilità più bassa. Ovalle et al. 2024: his e her sono token interi, xir, zyr, faer vengono spezzati; dando ai neopronomi un token intero la coerenza nell'usarli sale dal 14% al 58%. La divisione «x + ir» in slide è semplificata: non è l'uscita esatta di un tokenizer specifico. Petrov: italiano circa 1,6 volte l'inglese; Ahia: alcune lingue pagano fino a 5 volte, e il costo è più alto nei paesi più poveri.");
+source(s, "Fonti: Hossain et al. 2023, ACL (conteggi in C4); Ovalle et al. 2024, Findings of NAACL; Petrov et al. 2023, NeurIPS; Ahia et al. 2023, EMNLP.");
+s.addNotes("Il vocabolario di un modello si costruisce dalla frequenza (Byte Pair Encoding, Sennrich et al. 2016, come contesto storico): le sequenze di lettere più comuni diventano un token intero, quelle rare restano a pezzi. Una parola intera ha un suo vettore, un suo aculeo, allenato su tantissimi esempi. Una parola spezzata è una combinazione di frammenti che il modello ha visto insieme poche volte: il suo significato è più fragile e la sua probabilità più bassa. Ovalle et al. 2024: his e her sono token interi, xir, zyr, faer vengono spezzati; dando ai neopronomi un token intero la coerenza nell'usarli sale dal 14% al 58%. «xir» è il possessivo di «xe» (xe, xem, xir, come she, her, her). Nella tabella di Ovalle «xe» resta un token intero, mentre xem e xir vengono spezzati in x + em e x + ir: l'esempio in slide è quello. I conteggi 553 milioni (552,7) contro 2,5 milioni sono di Hossain et al. 2023, tabella dei documenti di C4 che contengono ciascun pronome. Petrov: italiano circa 1,6 volte l'inglese; Ahia: alcune lingue pagano fino a 5 volte, e il costo è più alto nei paesi più poveri.");
 
 // 20 · pronomi: sbagliati anche quando sono dichiarati
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
@@ -472,10 +472,10 @@ s.addText([
   { text: "Che cos'è «xe»? ", options: { bold: true, color: PINK } },
   { text: "Un pronome inglese usato da alcune persone non binarie, al posto di he o she. Un po' come lo schwa (ə) in italiano." },
 ], tb({ x: 5.95, y: 2.75, w: 3.45, h: 0.9, fontSize: 10.5, valign: "middle" }));
-s.addText("Con 20 esempi nel prompt si sale dal 16% al 65%: può imparare, ma da solo non lo fa.",
+s.addText("Con 20 esempi nel prompt si sale dal 16% al 65%: si corregge sul momento, ma da quei suggerimenti non impara.",
   tb({ x: 5.8, y: 3.85, w: 3.7, h: 0.8, fontSize: 12, bold: true, color: PINK, valign: "middle", objectName: "esempi pronomi" }));
 source(s, "Fonte: Hossain, Dev & Singh 2023, ACL (dataset MISGENDERED).");
-s.addNotes("Prima di tutto spiegare 'xe': in inglese alcune persone non binarie usano pronomi nuovi, i neopronomi, come xe o ze, al posto di he e she. È un fenomeno paragonabile allo schwa (ə) che in italiano alcune persone usano per non marcare il genere: lo cito come analogia, i dati della slide sono sull'inglese. Hossain et al. 2023: i pronomi di una persona vengono dichiarati nel testo, eppure gli LLM li usano bene solo nel 76% dei casi per she e he, nel 34% per they, nel 14% per xe, nel 9,5% per ze. Le barre sono la percentuale di frasi in cui il modello usa il pronome dichiarato. Con 20 esempi nel prompt LLaMA-7B passa dal 16,5% al 64,7% sui neopronomi. Se chiedono dello schwa: esistono studi italiani del gruppo FBK di Trento (per esempio il dataset Neo-GATE, Piergentili et al.) che valutano le traduzioni con neomorfemi come lo schwa, ma non ho un dato confrontabile da mostrare: non citarne numeri.");
+s.addNotes("Prima di tutto spiegare 'xe': in inglese alcune persone non binarie usano pronomi nuovi, i neopronomi, come xe o ze, al posto di he e she. È un fenomeno paragonabile allo schwa (ə) che in italiano alcune persone usano per non marcare il genere: lo cito come analogia, i dati della slide sono sull'inglese. Hossain et al. 2023: i pronomi di una persona vengono dichiarati nel testo, eppure gli LLM li usano bene solo nel 76% dei casi per she e he, nel 34% per they, nel 14% per xe, nel 9,5% per ze. Le barre sono la percentuale di frasi in cui il modello usa il pronome dichiarato. Con 20 esempi nel prompt LLaMA-7B passa dal 16,5% al 64,7% sui neopronomi: è una correzione nell'immediato, che vale solo dentro quella conversazione. Il modello non cambia: alla domanda successiva, senza esempi, sbaglia come prima. Se chiedono dello schwa: esistono studi italiani del gruppo FBK di Trento (per esempio il dataset Neo-GATE, Piergentili et al.) che valutano le traduzioni con neomorfemi come lo schwa, ma non ho un dato confrontabile da mostrare: non citarne numeri.");
 
 // 12 · stereotipi
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
@@ -562,8 +562,8 @@ s.addText("Il riccio che mangia se stesso", { placeholder: "title" });
 video(s, "ricircolo_collasso.mp4", "cover_collasso.png", 0.5, 1.15, 6.2);
 card(s, 6.95, 1.15, 2.55, 3.49, "recap ricircolo");
 s.addText([
-  { text: "Maestrine che peggiorano:", options: { bold: true, color: BERRY, breakLine: true } },
-  { text: "un modello che fa da maestra a un altro gli passa i suoi bias, e può ingrandirli.", options: { breakLine: true } },
+  { text: "Maestrine e saputelli che peggiorano:", options: { bold: true, color: BERRY, breakLine: true } },
+  { text: "un modello che fa da maestrina o saputello verso un altro gli passa i suoi bias, e può ingrandirli.", options: { breakLine: true } },
   { text: " ", options: { fontSize: 6, breakLine: true } },
   { text: "Le code spariscono per prime:", options: { bold: true, color: PINK, breakLine: true } },
   { text: "i casi rari, cioè spesso le minoranze.", options: { breakLine: true } },
@@ -572,7 +572,7 @@ s.addText([
   { text: "conservare dati umani originali lo riduce.", options: {} },
 ], tb({ x: 7.12, y: 1.28, w: 2.28, h: 3.3, fontSize: 11 }));
 source(s, "Fonti: Shumailov et al. 2024, Nature; Wyllie, Shumailov & Papernot 2024, ACM FAccT. Animazione illustrativa.");
-s.addNotes("Animazione 3 (18 secondi), illustrativa. Il punto delle 'maestrine': chiedere a un modello di scrivere i testi su cui addestrarne un altro non è neutro. Wyllie, Shumailov e Papernot (FAccT 2024) mostrano che quando i modelli si addestrano sui dati prodotti da modelli precedenti si creano circuiti che, generazione dopo generazione, peggiorano equità e rappresentazione dei gruppi minoritari, anche partendo da dati non sbilanciati. Lo stesso gruppo di ricerca propone di usare questo meccanismo al contrario, per riparare (algorithmic reparation): ma va fatto apposta. Shumailov: addestrando un modello sul testo del precedente per 9 generazioni, prima si perdono le code della distribuzione, poi tutto si appiattisce. Con il 10% di dati originali il degrado è minimo. Cautela: due repliche (Gerstgrasser 2024, Borji 2024) mostrano che se i dati sintetici si aggiungono invece di sostituire, il collasso si evita. Presentarlo come rischio.");
+s.addNotes("Animazione 3 (18 secondi), illustrativa. Il punto delle 'maestrine e dei saputelli' (le due parole sono scelte apposta: maestrina richiama lo stereotipo della maestra donna, saputello un maschile che sembra neutro solo perché usiamo il maschile sovraesteso senza accorgercene; breve spazio per dirlo). Nel merito: chiedere a un modello di scrivere i testi su cui addestrarne un altro non è neutro. Wyllie, Shumailov e Papernot (FAccT 2024) mostrano che quando i modelli si addestrano sui dati prodotti da modelli precedenti si creano circuiti che, generazione dopo generazione, peggiorano equità e rappresentazione dei gruppi minoritari, anche partendo da dati non sbilanciati. Lo stesso gruppo di ricerca propone di usare questo meccanismo al contrario, per riparare (algorithmic reparation): ma va fatto apposta. Shumailov: addestrando un modello sul testo del precedente per 9 generazioni, prima si perdono le code della distribuzione, poi tutto si appiattisce. Con il 10% di dati originali il degrado è minimo. Cautela: due repliche (Gerstgrasser 2024, Borji 2024) mostrano che se i dati sintetici si aggiungono invece di sostituire, il collasso si evita. Presentarlo come rischio.");
 
 // 16 · sezione perché non si corregge
 pres.addSection({ title: "Perché oggi non si corregge" });
@@ -686,7 +686,7 @@ s.addText("Educarle meglio tocca a noi", { placeholder: "title" });
 s.addMedia({ type: "video", path: "maestre_schwa.mp4", cover: cover("cover_maestre_schwa.png"), x: 0.42, y: 2.75, w: 8.8, h: 8.8 * 420 / 1920, objectName: "video maestre_schwa.mp4" });
 chips(s, ["Grazie"], 0.6, 4.78, { fill: INK, line: SKIN, color: SKIN, fs: 14, h: 0.38, w: 1.3 });
 s.addText("Ilaria Fiorini", tb({ x: 2.05, y: 4.78, w: 4, h: 0.38, fontSize: 13, color: WHITE, valign: "middle" }));
-s.addNotes("Animazione (10 secondi, parte da sola): sulla frase 'Servono maestre che scelgano i libri' una X rossa cancella la e finale di 'maestre', arriva lo schwa, 'maestrɜ'; poi il pennarello passa anche su quella parola e la sostituisce con 'maestre e maestri'. È il gioco della slide 'Vi siete accortɜ…' che si chiude: anch'io correggo il mio riccio, e mi servono più tentativi. Chiusura: riprendere le due immagini. Non sono macchine cattive, sono educate male; e oggi hanno solo la maestra zero e il pennarello rosso. Mancano le maestre che scelgono e consigliano i libri: e l'educazione passa anche dal modo in cui le usiamo e da ciò che pretendiamo da chi le costruisce.");
+s.addNotes("Animazione (40 secondi, parte da sola e in PowerPoint ricomincia in loop): sulla frase 'Servono maestre che scelgano i libri' una X rossa cancella la e finale di 'maestre', la parola passa su un tabellone come quelli delle partenze dei treni e diventa 'maestrɜ'; poi le palette girano e si alternano 'maestrɜ' e 'maestre e maestri', due modi possibili, nessuno che cancella l'altro. È il gioco della slide 'Vi siete accortɜ…' che si chiude: anch'io correggo il mio riccio, e mi servono più tentativi. Chiusura: riprendere le due immagini. Non sono macchine cattive, sono educate male; e oggi hanno solo la maestra zero e il pennarello rosso. Mancano le maestre che scelgono e consigliano i libri: e l'educazione passa anche dal modo in cui le usiamo e da ciò che pretendiamo da chi le costruisce.");
 
 // 23 · fonti
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Chiusura" });
