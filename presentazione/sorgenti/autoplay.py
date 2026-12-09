@@ -9,6 +9,7 @@ TPL = ('<p:timing><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never"
  '</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>'
  '<p:video><p:cMediaNode vol="80000"><p:cTn id="6" fill="hold" display="0"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{ID}"/></p:tgtEl></p:cMediaNode></p:video>'
  '</p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>')
+LOOP = {"maestre_schwa.mp4"}  # video che ricominciano da capo (Riproduci a ciclo continuo)
 zin = zipfile.ZipFile(src); zout = zipfile.ZipFile(dst + ".tmp", "w", zipfile.ZIP_DEFLATED)
 for item in zin.infolist():
     data = zin.read(item.filename)
@@ -18,7 +19,10 @@ for item in zin.infolist():
         spid, fname = m.group(1), m.group(2)
         dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", sys.argv[3] + "/" + fname]))
         assert "<p:timing>" not in s
-        s = s.replace("</p:clrMapOvr>", "</p:clrMapOvr>" + TPL.replace("{ID}", spid).replace("{DUR}", str(int(dur * 1000))), 1)
+        tpl = TPL.replace("{ID}", spid).replace("{DUR}", str(int(dur * 1000)))
+        if fname in LOOP:
+            tpl = tpl.replace('<p:cTn id="6" fill="hold" display="0">', '<p:cTn id="6" repeatCount="indefinite" fill="hold" display="0">')
+        s = s.replace("</p:clrMapOvr>", "</p:clrMapOvr>" + tpl, 1)
         data = s.encode("utf8"); print("autoplay", item.filename, fname, spid, dur)
     zout.writestr(item, data)
 zout.close(); shutil.move(dst + ".tmp", dst)
