@@ -103,7 +103,7 @@ def frame(t):
                        stroke_width=4 * S, stroke_fill=(255, 255, 255))
     # titles
     if t < 8.3:
-        title = "1 · Il prompt arriva: ogni token fa la pelle d'oca a Pino"
+        title = "1 · Il prompt arriva: ogni token nuovo fa venire la pelle d'oca a Pino"
         sub = "l'onda riorienta gli aculei verso il punto di massima probabilità"
     elif t < 14.6:
         title = "2 · La risposta: ogni parola è l'aculeo più vicino, il più probabile"
