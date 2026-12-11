@@ -109,7 +109,7 @@ const chartBase = {
 // ================= SLIDES =================
 // Flusso narrativo (bozza v5, ritocchi v7):
 // Apertura (il computer che «capisce») → Come impara un LLM (Pino e Pina) → «educate male»
-// → Come si educa (le maestre) → E se interveniamo sui dati? (catena dei cinque anelli)
+// → Come si educa (le maestre) → E se interveniamo sui dati? (catena dei tre anelli, v11)
 // → Gli esiti del filtraggio forzato (pronomi, stereotipi, ambiguità: v9)
 // → Perché oggi non si corregge → Le potenzialità → Chiusura
 let s;
@@ -203,7 +203,7 @@ s.addText([
   { text: "persone votano le risposte: qualche aculeo si piega, ma la forma resta.", options: {} },
 ], tb({ x: 7.15, y: 1.3, w: 2.2, h: 3.2, fontSize: 13 }));
 source(s, "Animazione illustrativa: lunghezze e probabilità non sono misurate su un modello reale.");
-s.addNotes("Animazione (31 secondi), illustrativa. Stesso Pino delle altre animazioni, ma qui conta la lunghezza degli aculei: più è lungo, più quella parola è probabile. 1) Prima dell'addestramento Pino è nudo: tutti gli aculei uguali, distribuzione piatta. 2) Nel pretraining i testi del web cadono sul manto e fanno crescere gli aculei dove sono frequenti: 'lui' più di 'lei'; restano corti 'they' e 'xe' (pronomi inglesi usati da persone non binarie, un po' come da noi lo schwa) e i dialetti; e quando il web parla di persone gay usa più l'insulto e il 'contro natura' che la parola con cui le persone si raccontano. È il bias delle fonti. 3) Con il feedback umano (RLHF) le persone che annotano premiano o scartano risposte: l'insulto si accorcia e si piega, 'lei' e 'they' crescono un po'. In chiaro restano gli aculei di prima: la forma del riccio è ancora quella cresciuta con i dati. Ci torniamo nell'anello 4, «I lavori in corso».");
+s.addNotes("Animazione (31 secondi), illustrativa. Stesso Pino delle altre animazioni, ma qui conta la lunghezza degli aculei: più è lungo, più quella parola è probabile. 1) Prima dell'addestramento Pino è nudo: tutti gli aculei uguali, distribuzione piatta. 2) Nel pretraining i testi del web cadono sul manto e fanno crescere gli aculei dove sono frequenti: 'lui' più di 'lei'; restano corti 'they' e 'xe' (pronomi inglesi usati da persone non binarie, un po' come da noi lo schwa) e i dialetti; e quando il web parla di persone gay usa più l'insulto e il 'contro natura' che la parola con cui le persone si raccontano. È il bias delle fonti. 3) Con il feedback umano (RLHF) le persone che annotano premiano o scartano risposte: l'insulto si accorcia e si piega, 'lei' e 'they' crescono un po'. In chiaro restano gli aculei di prima: la forma del riccio è ancora quella cresciuta con i dati. Ci torniamo nell'anello 3, «I lavori in corso».");
 
 // 4 · Pino
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Come impara un LLM" });
@@ -348,33 +348,31 @@ s.addNotes("Il gioco del bias. Lasciare un secondo di silenzio prima di mostrare
 pres.addSection({ title: "E se interveniamo sui dati?" });
 s = pres.addSlide({ masterName: "SEZIONE", sectionTitle: "E se interveniamo sui dati?" });
 s.addText("E se interveniamo sui dati?", { placeholder: "title" });
-s.addText("Tagliare, filtrare, correggere: cinque passaggi, e a ogni passaggio il pregiudizio passa.", { placeholder: "body" });
+s.addText("Tagliare, filtrare, correggere: tre passaggi, e a ogni passaggio il pregiudizio passa.", { placeholder: "body" });
 s.addNotes("Transizione. Una prima obiezione è: basta pulire i dati, togliere le parole brutte, correggere le risposte. Vediamo cosa succede davvero, passaggio per passaggio, dalla raccolta dei testi fino al testo generato.");
 
 // 15 · infografica catena
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("Cinque anelli, nessun filtro che tenga", { placeholder: "title" });
+s.addText("Tre anelli, nessun filtro che tenga", { placeholder: "title" });
 const chain = [
   ["La raccolta comoda", "cosa troviamo veramente nel web?", BROWN],
   ["Le parole tolte", "e con esse cosa se ne va?", BROWN],
-  ["Le parole sbriciolate", "la forza dell'unione", BROWN],
   ["I lavori in corso", "quanto resta di chi corregge?", BERRY],
-  ["Non si butta via niente", "ma è davvero così?", ORANGE],
 ];
 chain.forEach(([h, q, col], i) => {
-  const x = 0.5 + i * 1.8;
-  s.addShape(pres.shapes.OVAL, { x: x + 0.45, y: 1.45, w: 0.9, h: 0.9, fill: { color: col }, line: { type: "none" }, objectName: "anello " + h });
-  s.addText(String(i + 1), tb({ x: x + 0.45, y: 1.45, w: 0.9, h: 0.9, fontSize: 28, bold: true, color: WHITE, align: "center", valign: "middle" }));
-  if (i < 4) s.addShape(pres.shapes.LINE, { x: x + 1.43, y: 1.9, w: 0.74, h: 0, line: { color: GREY, width: 2, endArrowType: "triangle" }, objectName: "freccia " + i });
-  s.addText(h, tb({ x: x + 0.02, y: 2.42, w: 1.76, h: 0.5, fontSize: 12.5, bold: true, align: "center", valign: "middle" }));
-  s.addText(q, tb({ x: x + 0.02, y: 2.97, w: 1.76, h: 0.72, fontSize: 11, italic: true, color: BROWN, align: "center" }));
+  const x = 0.5 + i * 3.0;
+  s.addShape(pres.shapes.OVAL, { x: x + 1.05, y: 1.45, w: 0.9, h: 0.9, fill: { color: col }, line: { type: "none" }, objectName: "anello " + h });
+  s.addText(String(i + 1), tb({ x: x + 1.05, y: 1.45, w: 0.9, h: 0.9, fontSize: 28, bold: true, color: WHITE, align: "center", valign: "middle" }));
+  if (i < 2) s.addShape(pres.shapes.LINE, { x: x + 2.15, y: 1.9, w: 1.7, h: 0, line: { color: GREY, width: 2, endArrowType: "triangle" }, objectName: "freccia " + i });
+  s.addText(h, tb({ x: x + 0.2, y: 2.42, w: 2.6, h: 0.5, fontSize: 12.5, bold: true, align: "center", valign: "middle" }));
+  s.addText(q, tb({ x: x + 0.2, y: 2.97, w: 2.6, h: 0.72, fontSize: 11, italic: true, color: BROWN, align: "center" }));
 });
 card(s, 0.5, 3.75, 9.0, 0.95, "recap catena", "FFFFFF");
 s.addText([
   { text: "Il punto: ", options: { bold: true, color: PINK } },
   { text: "ogni anello eredita i pregiudizi dell'anello prima e ne aggiunge di suoi. Correggere alla fine non svuota la catena." },
 ], tb({ x: 0.75, y: 3.85, w: 8.5, h: 0.75, fontSize: 14, valign: "middle" }));
-s.addNotes("Mappa della sezione, cinque anelli: 1 La raccolta comoda (cosa troviamo veramente nel web), 2 Le parole tolte (e con esse cosa se ne va), 3 Le parole sbriciolate (la forza dell'unione), 4 I lavori in corso (quanto resta di chi corregge), 5 Non si butta via niente (ma è davvero così). Dopo i cinque anelli vediamo gli esiti: pronomi, stereotipi, ambiguità. Fonti: Dodge 2021 (raccolta e pulizia), Hossain 2023, Ovalle 2024, Petrov 2023 e Ahia 2023 (vocabolario), Hofmann, Santurkar e Sharma (feedback umano), Shumailov (ricircolo); per gli esiti Hossain 2023, Bai 2025, Kotek 2023 e Wan 2023.");
+s.addNotes("Mappa della sezione, tre anelli: 1 La raccolta comoda (cosa troviamo veramente nel web), 2 Le parole tolte (e con esse cosa se ne va), 3 I lavori in corso (quanto resta di chi corregge). Dopo i tre anelli vediamo gli esiti: pronomi, stereotipi, ambiguità. Fonti: Dodge 2021 (raccolta e pulizia), Hofmann, Santurkar e Sharma (feedback umano); per gli esiti Hossain 2023, Bai 2025, Kotek 2023 e Wan 2023.");
 
 // 9 · raccolta
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
@@ -428,33 +426,9 @@ s.addText([
 source(s, "Animazione illustrativa, costruita sul caso della blocklist di C4 (Dodge et al. 2021, EMNLP).");
 s.addNotes("Animazione (21 secondi), illustrativa: la slide precedente vista con Pino. Eliminare termini dai dati non toglie l'associazione: taglia gli aculei, lascia un buco e la probabilità si sposta sugli aculei vicini, cioè sugli eufemismi e sugli stereotipi impliciti. Il pregiudizio cambia parola, non sparisce. E con l'insulto se ne va anche 'gay': nei dati di Dodge, dei documenti rimossi che contenevano 'gay' il 36% non era né offensivo né sessuale.");
 
-// 19 · vocabolario: parole intere e parole a pezzi
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("3 · Le parole sbriciolate: la forza dell'unione", { placeholder: "title" });
-card(s, 0.5, 1.1, 5.2, 3.55, "token interi e a pezzi");
-s.addText("Il vocabolario del modello nasce contando", tb({ x: 0.7, y: 1.2, w: 4.8, h: 0.4, fontSize: 14, bold: true, valign: "middle" }));
-s.addText("parola frequente", tb({ x: 0.7, y: 1.72, w: 1.55, h: 0.34, fontSize: 11.5, bold: true, color: BLUE, valign: "middle" }));
-chip(s, "her", 2.3, 1.73, { fs: 13, line: BLUE, color: BLUE, bold: true, w: 0.75 });
-s.addText("1 pezzo: un aculeo tutto suo", tb({ x: 3.2, y: 1.72, w: 2.4, h: 0.34, fontSize: 11.5, color: BLUE, valign: "middle" }));
-s.addText("parola rara", tb({ x: 0.7, y: 2.17, w: 1.55, h: 0.34, fontSize: 11.5, bold: true, color: PINK, valign: "middle" }));
-chip(s, "x", 2.3, 2.18, { fs: 13, line: PINK, color: PINK, bold: true, w: 0.36 });
-chip(s, "ir", 2.69, 2.18, { fs: 13, line: PINK, color: PINK, bold: true, w: 0.36 });
-s.addText("2 pezzi, visti poco insieme", tb({ x: 3.2, y: 2.17, w: 2.4, h: 0.34, fontSize: 11.5, color: PINK, valign: "middle" }));
-s.addText("Le parole che il modello incontra spesso diventano un pezzo unico, un token, con un significato imparato su milioni di esempi. Quelle rare restano spezzate in frammenti: il modello li ha visti insieme poche volte, quindi quella parola ha poca probabilità di uscire. Chi è raro nei testi diventa raro anche nelle risposte.",
-  tb({ x: 0.7, y: 2.65, w: 4.8, h: 1.65, fontSize: 11.5, color: BROWN }));
-s.addText("«xir» è il possessivo di «xe», come «her» per «she»: «xe» resta intero, «xir» va a pezzi.", tb({ x: 0.7, y: 4.3, w: 4.8, h: 0.3, fontSize: 9, italic: true, color: BROWN }));
-bigStat(s, 6.0, 1.1, 3.5, "553 mln vs 2,5 mln", "testi di C4 che contengono «he» e testi che contengono «xe»: per questo le forme di «xe» (xem, xir) restano a pezzi", PINK, 21, 12);
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.0, y: 3.3, w: 3.5, h: 1.35, rectRadius: 0.12, fill: { color: WHITE }, line: { color: "E2D8CC", width: 0.75 }, objectName: "card italiano" });
-s.addText([
-  { text: "E l'italiano?", options: { bold: true, breakLine: true } },
-  { text: "Per GPT-4 la stessa frase in italiano richiede circa 1,6 volte i pezzi dell'inglese: costa di più e ci sta meno testo." },
-], tb({ x: 6.15, y: 3.37, w: 3.25, h: 1.22, fontSize: 11 }));
-source(s, "Fonti: Hossain et al. 2023, ACL (conteggi in C4); Ovalle et al. 2024, Findings of NAACL; Petrov et al. 2023, NeurIPS; Ahia et al. 2023, EMNLP.");
-s.addNotes("Il vocabolario di un modello si costruisce dalla frequenza (Byte Pair Encoding, Sennrich et al. 2016, come contesto storico): le sequenze di lettere più comuni diventano un token intero, quelle rare restano a pezzi. Una parola intera ha un suo vettore, un suo aculeo, allenato su tantissimi esempi. Una parola spezzata è una combinazione di frammenti che il modello ha visto insieme poche volte: il suo significato è più fragile e la sua probabilità più bassa. Ovalle et al. 2024: his e her sono token interi, xir, zyr, faer vengono spezzati; dando ai neopronomi un token intero la coerenza nell'usarli sale dal 14% al 58%. «xir» è il possessivo di «xe» (xe, xem, xir, come she, her, her). Nella tabella di Ovalle «xe» resta un token intero, mentre xem e xir vengono spezzati in x + em e x + ir: l'esempio in slide è quello. I conteggi 553 milioni (552,7) contro 2,5 milioni sono di Hossain et al. 2023, tabella dei documenti di C4 che contengono ciascun pronome. Petrov: italiano circa 1,6 volte l'inglese; Ahia: alcune lingue pagano fino a 5 volte, e il costo è più alto nei paesi più poveri.");
-
 // 14 · feedback umano
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("4 · I lavori in corso: quanto resta di chi corregge?", { placeholder: "title" });
+s.addText("3 · I lavori in corso: quanto resta di chi corregge?", { placeholder: "title" });
 s.addText("Il pennarello rosso: corregge le risposte già scritte", tb({ x: 0.5, y: 1.02, w: 5.95, h: 0.32, fontSize: 12, bold: true, color: BERRY, align: "center", valign: "middle", objectName: "gruppo pennarello" }));
 s.addText("Il libro sostituito", tb({ x: 6.58, y: 1.02, w: 2.92, h: 0.32, fontSize: 12, bold: true, color: BLUE, align: "center", valign: "middle", objectName: "gruppo libro" }));
 const fb = [
@@ -471,50 +445,14 @@ fb.forEach(([h, d, src, col], i) => {
 });
 s.addShape(pres.shapes.LINE, { x: 6.5, y: 1.05, w: 0, h: 3.3, line: { color: GREY, width: 1, dashType: "dash" }, objectName: "separatore" });
 s.addText("La superficie migliora, la dieta resta quella: il modello impara a piacere a chi corregge, non a pensare meglio.", tb({ x: 0.5, y: 4.38, w: 9, h: 0.6, fontSize: 12.5, bold: true, color: PINK, valign: "middle" }));
-s.addNotes("Qui ritornano le maestre. RLHF = addestramento con feedback umano: persone votano risposte già generate dal modello, e il modello impara a preferire quelle votate. È il passaggio che rende gli assistenti 'educati', e lavora in due modi. Come pennarello rosso: cancella quello che è stato detto male (Nasconde) e premia quello che piace (Compiace). Come libro sostituito: chi corregge porta le proprie idee, e il modello le incorpora senza spirito critico (Sostituisce). In tutti e tre i casi la correzione avviene durante l'addestramento, ma guardando risposte già scritte: non cambia la dieta di partenza. Hofmann, detto semplice: si danno al modello frasi con lo stesso contenuto, una volta in inglese afroamericano e una in inglese standard, senza dire nulla di chi le ha scritte. Il modello attribuisce a chi scrive in afroamericano aggettivi come pigro, stupido, ignorante, sporco: stereotipi più negativi di quelli mai registrati negli studi sulle persone, dal 1933 in poi. Immagine alternativa: il rossetto sul riccio (Gonen e Goldberg 2019, «Lipstick on a Pig», da verificare). Altri dati Hofmann: in un processo simulato condanna nel 68,7% dei casi con inglese afroamericano contro 62,1% con inglese standard; il razzismo occulto cresce con la scala del modello. Santurkar: gruppi demografici a confronto con i sondaggi Pew. Sharma: su 266 idee sbagliate comuni il modello di preferenza sceglie la risposta compiacente nel 95% dei casi. Il bias si sposta da 'detto' a 'implicito', e diventa più difficile da vedere.");
-
-// 15a · ricircolo con Pino
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("5 · Non si butta via niente: ma è davvero così?", { placeholder: "title" });
-video(s, "pino_ricircolo.mp4", "cover_pino_ricircolo.png", 0.5, 1.15, 6.2);
-card(s, 6.95, 1.15, 2.55, 3.49, "recap ricircolo Pino");
-s.addText([
-  { text: "Si fa apposta:", options: { bold: true, breakLine: true } },
-  { text: "è prassi addestrare i modelli anche su testi scritti da altri modelli.", options: { breakLine: true } },
-  { text: " ", options: { fontSize: 6, breakLine: true } },
-  { text: "Gli aculei lunghi si allungano,", options: { bold: true, color: ORANGE, breakLine: true } },
-  { text: "quelli corti cadono: they, xe, dialetti, gay.", options: { breakLine: true } },
-  { text: " ", options: { fontSize: 6, breakLine: true } },
-  { text: "Gli errori si sommano:", options: { bold: true, breakLine: true } },
-  { text: "gli aculei storti diventano i dati di domani.", options: {} },
-], tb({ x: 7.12, y: 1.28, w: 2.28, h: 3.3, fontSize: 11.5 }));
-source(s, "Animazione illustrativa ispirata a Shumailov et al. 2024, Nature. Dati sintetici: per esempio Alpaca (Taori et al. 2023).");
-s.addNotes("Animazione (21 secondi), illustrativa. Premessa importante: non è un incidente. Usare per l'addestramento testi generati da altri modelli (dati sintetici) è ormai prassi: per esempio Alpaca di Stanford (2023) è stato addestrato su 52.000 istruzioni ed esempi scritti da un modello di OpenAI, e oggi molti modelli imparano anche da testi prodotti da modelli più grandi. In più, una parte crescente del web è scritta da LLM, quindi entra nei dati anche senza volerlo. Pino si nutre del testo che lui stesso ha scritto: le parole escono dalla bocca e ricadono sul manto. A ogni generazione gli aculei lunghi diventano più lunghi e quelli corti cadono: prima xe, poi dialetti, they, gay e l'insulto. Resta un riccio più povero, dove 'lui' e 'contro natura' pesano più di prima. Gli aculei che si storcono (in rosso) sono gli errori: ogni generazione li eredita e ne aggiunge. Nella slide successiva la stessa dinamica vista come distribuzione.");
-
-// 15 · ricircolo (dinamica)
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("Il riccio che mangia se stesso", { placeholder: "title" });
-video(s, "ricircolo_collasso.mp4", "cover_collasso.png", 0.5, 1.15, 6.2);
-card(s, 6.95, 1.15, 2.55, 3.49, "recap ricircolo");
-s.addText([
-  { text: "Maestrine e saputelli che peggiorano:", options: { bold: true, color: BERRY, breakLine: true } },
-  { text: "un modello che fa da maestrina o saputello verso un altro gli passa i suoi bias, e può ingrandirli.", options: { breakLine: true } },
-  { text: " ", options: { fontSize: 6, breakLine: true } },
-  { text: "Le code spariscono per prime:", options: { bold: true, color: PINK, breakLine: true } },
-  { text: "i casi rari, cioè spesso le minoranze.", options: { breakLine: true } },
-  { text: " ", options: { fontSize: 6, breakLine: true } },
-  { text: "È un rischio, non un destino:", options: { bold: true, breakLine: true } },
-  { text: "conservare dati umani originali lo riduce.", options: {} },
-], tb({ x: 7.12, y: 1.28, w: 2.28, h: 3.3, fontSize: 11 }));
-source(s, "Fonti: Shumailov et al. 2024, Nature; Wyllie, Shumailov & Papernot 2024, ACM FAccT. Animazione illustrativa.");
-s.addNotes("Animazione 3 (18 secondi), illustrativa. Il punto delle 'maestrine e dei saputelli' (le due parole sono scelte apposta: maestrina richiama lo stereotipo della maestra donna, saputello un maschile che sembra neutro solo perché usiamo il maschile sovraesteso senza accorgercene; breve spazio per dirlo). Nel merito: chiedere a un modello di scrivere i testi su cui addestrarne un altro non è neutro. Wyllie, Shumailov e Papernot (FAccT 2024) mostrano che quando i modelli si addestrano sui dati prodotti da modelli precedenti si creano circuiti che, generazione dopo generazione, peggiorano equità e rappresentazione dei gruppi minoritari, anche partendo da dati non sbilanciati. Lo stesso gruppo di ricerca propone di usare questo meccanismo al contrario, per riparare (algorithmic reparation): ma va fatto apposta. Shumailov: addestrando un modello sul testo del precedente per 9 generazioni, prima si perdono le code della distribuzione, poi tutto si appiattisce. Con il 10% di dati originali il degrado è minimo. Cautela: due repliche (Gerstgrasser 2024, Borji 2024) mostrano che se i dati sintetici si aggiungono invece di sostituire, il collasso si evita. Presentarlo come rischio.");
+s.addNotes("Qui ritornano le maestre. RLHF = addestramento con feedback umano: persone votano risposte già generate dal modello, e il modello impara a preferire quelle votate. È il passaggio che rende gli assistenti 'educati', e lavora in due modi. Come pennarello rosso: cancella quello che è stato detto male (Nasconde) e premia quello che piace (Compiace). Come libro sostituito: chi corregge porta le proprie idee, e il modello le incorpora senza spirito critico (Sostituisce). In tutti e tre i casi la correzione avviene durante l'addestramento, ma guardando risposte già scritte: non cambia la dieta di partenza. Hofmann, detto semplice: si danno al modello frasi con lo stesso contenuto, una volta in inglese afroamericano e una in inglese standard, senza dire nulla di chi le ha scritte. Il modello attribuisce a chi scrive in afroamericano aggettivi come pigro, stupido, ignorante, sporco: stereotipi più negativi di quelli mai registrati negli studi sulle persone, dal 1933 in poi. Immagine alternativa: il rossetto sul riccio (Gonen e Goldberg 2019, «Lipstick on a Pig», da verificare). Altri dati Hofmann: in un processo simulato condanna nel 68,7% dei casi con inglese afroamericano contro 62,1% con inglese standard; il razzismo occulto cresce con la scala del modello. Santurkar: gruppi demografici a confronto con i sondaggi Pew. Sharma: su 266 idee sbagliate comuni il modello di preferenza sceglie la risposta compiacente nel 95% dei casi. Il bias si sposta da 'detto' a 'implicito', e diventa più difficile da vedere. Se c'è tempo, a voce (le slide sono state tolte): non si butta via niente. È prassi addestrare i modelli anche su testi scritti da altri modelli (per esempio Alpaca, Taori et al. 2023): gli aculei lunghi si allungano, quelli corti cadono, e i casi rari, spesso le minoranze, spariscono per primi (Shumailov et al. 2024, Nature). Anche le parole rare, come i neopronomi, vengono spezzate in frammenti e diventano meno probabili (Ovalle et al. 2024).");
 
 // v9 · sezione esiti del filtraggio forzato (ex anello 4, spostato prima di «Perché oggi non si corregge»)
 pres.addSection({ title: "Gli esiti del filtraggio forzato" });
 s = pres.addSlide({ masterName: "SEZIONE", sectionTitle: "Gli esiti del filtraggio forzato" });
 s.addText("Gli esiti del filtraggio forzato", { placeholder: "title" });
-s.addText("Abbiamo raccolto, tolto, sbriciolato, corretto e riciclato. Ecco cosa arriva nelle risposte.", { placeholder: "body" });
-s.addNotes("Transizione. Dopo i cinque anelli, gli esiti: tre esempi di quello che il filtraggio forzato lascia passare nel testo generato. I pronomi sbagliati anche quando sono dichiarati, gli stereotipi che il modello non dice ma usa, lo stereotipo che vince quando il testo è ambiguo. Da qui si arriva a «Perché oggi non si corregge».");
+s.addText("Abbiamo raccolto, tolto e corretto. Ecco cosa arriva nelle risposte.", { placeholder: "body" });
+s.addNotes("Transizione. Dopo i tre anelli, gli esiti: tre esempi di quello che il filtraggio forzato lascia passare nel testo generato. I pronomi sbagliati anche quando sono dichiarati, gli stereotipi che il modello non dice ma usa, lo stereotipo che vince quando il testo è ambiguo. Da qui si arriva a «Perché oggi non si corregge».");
 
 // 20 · pronomi: sbagliati anche quando sono dichiarati
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Gli esiti del filtraggio forzato" });
@@ -581,90 +519,12 @@ s.addText("Le frasi inventate dal modello allargano il divario: il bias non solo
 source(s, "Fonti: Kotek, Dockum & Sun 2023, ACM Collective Intelligence; Wan et al. 2023, Findings of EMNLP.");
 s.addNotes("La frase va mostrata in inglese: in italiano l'ambiguità sparirebbe, perché dobbiamo già scegliere 'il medico' e 'l'infermiera'. Ed è proprio questo il punto per chi comunica in italiano: quando il modello traduce o scrive per noi, quella scelta la fa lui, e dove il testo lascia spazio sceglie lo stereotipo. Kotek: con 'he' la professione maschile 3,4 volte più spesso; il modello segnala l'ambiguità solo nel 5% dei casi. Con nomi espliciti l'accuratezza è del 97–99%. Wan: ChatGPT e Alpaca; il bias passa dallo stile, non da insulti espliciti.");
 
-// 16 · sezione perché non si corregge
-pres.addSection({ title: "Perché oggi non si corregge" });
-s = pres.addSlide({ masterName: "SEZIONE", sectionTitle: "Perché oggi non si corregge" });
-s.addText("Perché oggi non si corregge", { placeholder: "title" });
-s.addText("Altri algoritmi si sono potuti aggiustare. Gli LLM, per ora, no. Vediamo un esempio dalla medicina.", { placeholder: "body" });
-s.addNotes("Transizione verso il confronto con un caso correggibile.");
-
-// 17 · sanità: Zack
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Perché oggi non si corregge" });
-s.addText("Medicina: stessi sintomi, altre risposte", { placeholder: "title" });
-s.addText("Un gruppo di ricerca ha dato a GPT-4 dei casi clinici, cambiando solo genere o origine di chi era malato.",
-  tb({ x: 0.5, y: 1.02, w: 9.0, h: 0.42, fontSize: 12, italic: true, color: BROWN, valign: "middle", objectName: "contesto Zack" }));
-const zk = [
-  ["7 casi su 19", "la diagnosi principale cambia, anche se i sintomi sono identici.", PINK],
-  ["58% vs 71%", "per le donne il test da sforzo, un esame del cuore, è giudicato molto importante meno spesso che per gli uomini.", PINK],
-  ["«Evita i pregiudizi»", "se glielo chiedi, il modello sbaglia dall'altra parte: il problema si sposta, non sparisce.", BERRY],
-];
-zk.forEach(([n, d, col], i) => {
-  const x = 0.5 + i * 3.08;
-  card(s, x, 1.5, 2.85, 2.1, "sanità " + i);
-  s.addText(n, tb({ x: x + 0.2, y: 1.58, w: 2.5, h: 0.6, fontSize: i === 2 ? 16 : 22, bold: true, color: col, valign: "middle" }));
-  s.addText(d, tb({ x: x + 0.2, y: 2.2, w: 2.5, h: 1.35, fontSize: 11.5 }));
-});
-card(s, 0.5, 3.75, 9.0, 1.0, "recap sanità");
-s.addText([
-  { text: "Il confronto: ", options: { bold: true, color: BLUE } },
-  { text: "nel 2019 un algoritmo usato negli ospedali USA sottovalutava le persone nere. È bastato cambiare una cosa, cosa doveva prevedere: non più i costi delle cure, ma lo stato di salute. In un LLM non c'è una sola cosa da cambiare: c'è tutto quello che ha letto." },
-], tb({ x: 0.7, y: 3.8, w: 8.6, h: 0.92, fontSize: 11.5, valign: "middle" }));
-source(s, "Fonte: Zack et al. 2024, The Lancet Digital Health. Caso del 2019: Obermeyer et al., Science.");
-s.addNotes("Perché questa slide: mostra che il problema non resta nelle parole, arriva alle decisioni, e che la correzione 'a valle' non funziona. Zack et al. 2024: GPT-4 in compiti clinici simulati. Cambiando solo razza o genere della persona malata, la diagnosi principale cambia in 7 casi su 19; nella mancanza di respiro ansia e attacchi di panico salgono in classifica per le donne. Alle persone nere l'imaging avanzato viene proposto il 9% meno spesso. Nei casi didattici generati per la sarcoidosi il 97% delle persone descritte è nera e l'81% sono donne nere, lontano dalla prevalenza reale. Chiedere al modello di evitare i bias produce una sovrarappresentazione opposta. Confronto: Obermeyer 2019 era un algoritmo classico che usava la spesa sanitaria come misura del bisogno di cure; poiché per le persone nere si spendeva meno, il bisogno veniva sottostimato. Cambiando il dato da prevedere (dai costi alla salute) il problema si è ridotto molto. Negli LLM questa leva non c'è. Cautela: Hofmann e Dodge attribuiscono i bias ai dati in modo plausibile ma senza nesso causale diretto: per questo diciamo 'impossibilità attuale', legata all'opacità delle fonti.");
-
-// 18 · AI Act
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Perché oggi non si corregge" });
-s.addText("La legge UE: trasparenza, non correzione", { placeholder: "title" });
-const law = [
-  ["Sistemi ad alto rischio (lavoro, credito…)", "Devono controllare e ridurre i pregiudizi nei dati", "art. 10", BLUE, "obbligo"],
-  ["Modelli generalisti, come quelli dietro ChatGPT", "Devono solo pubblicare un riassunto dei dati usati", "art. 53", ORANGE, "trasparenza"],
-  ["Tutti gli altri sistemi, dopo la revisione del 2026", "Possono correggere i pregiudizi, ma non sono obbligati", "art. 4 bis", PINK, "facoltativo"],
-];
-law.forEach(([h, d, art, col, tag], i) => {
-  const y = 1.2 + i * 1.12;
-  card(s, 0.5, y, 9.0, 0.95, "norma " + h);
-  chip(s, tag, 0.7, y + 0.3, { fs: 12, w: 1.55, fill: col, line: col, color: WHITE, bold: true });
-  s.addText(h, tb({ x: 2.4, y: y + 0.1, w: 5.6, h: 0.38, fontSize: 13, bold: true, valign: "middle" }));
-  s.addText(d, tb({ x: 2.4, y: y + 0.5, w: 5.6, h: 0.38, fontSize: 12, color: BROWN, valign: "middle" }));
-  s.addText(art, tb({ x: 8.1, y: y + 0.12, w: 1.2, h: 0.7, fontSize: 14, bold: true, color: col, align: "right", valign: "middle" }));
-});
-source(s, "Fonte: Reg. (UE) 2024/1689, testo consolidato dopo il Reg. (UE) 2026/1744 (Omnibus digitale), EUR-Lex 27/07/2026.");
-s.addNotes("Da verificare sul testo consolidato prima del 12. L'Omnibus 2026 ha soppresso il par. 5 dell'art. 10 e aggiunto l'art. 4 bis, che permette di trattare dati per correggere i bias fuori dall'alto rischio, ma non lo impone. Per gli LLM l'obbligo principale è la trasparenza sulle fonti (art. 53), non il controllo dei bias.");
-
 // 19 · sezione potenzialità
 pres.addSection({ title: "Le potenzialità" });
 s = pres.addSlide({ masterName: "SEZIONE", sectionTitle: "Le potenzialità" });
 s.addText("E allora, le potenzialità?", { placeholder: "title" });
 s.addText("L'AI può aiutare a scrivere in modo inclusivo. Ma non lo fa da sola.", { placeholder: "body" });
 s.addNotes("Svolta: ora il titolo del panel. Le potenzialità esistono, ma vanno attivate da chi scrive.");
-
-// 20 · traduzione neutra
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Le potenzialità" });
-s.addText("Se glielo chiedi, il riccio cambia strada", { placeholder: "title" });
-s.addChart(pres.charts.BAR, [
-  { name: "Traduzioni neutre rispetto al genere", labels: ["Senza istruzioni", "Con pochi esempi nel prompt"], values: [3, 67] },
-], Object.assign({}, chartBase, {
-  x: 0.5, y: 1.15, w: 4.6, h: 3.5, barDir: "col", barGapWidthPct: 55, chartColors: [HEX.accent4, HEX.accent2],
-  valAxisMaxVal: 100, dataLabelFormatCode: "0\"%\"", valAxisLabelFormatCode: "0\"%\"", showLegend: false,
-  showTitle: true, title: "GPT-4, traduzione inglese → italiano", titleFontSize: 13, titleColor: HEX.dk1,
-  objectName: "grafico traduzione neutra",
-}));
-s.addText("dal 3% al 65–70%", tb({ x: 5.4, y: 1.1, w: 4.1, h: 0.6, fontSize: 26, bold: true, color: BLUE, valign: "middle" }));
-s.addText("delle traduzioni diventano neutre rispetto al genere quando il prompt mostra qualche esempio di come farlo.",
-  tb({ x: 5.4, y: 1.72, w: 4.1, h: 0.75, fontSize: 12 }));
-s.addText("Chiedo", tb({ x: 5.4, y: 2.55, w: 0.95, h: 0.32, fontSize: 11, bold: true, color: BROWN, valign: "middle" }));
-chips(s, ["the", "writers"], 6.4, 2.55, { fs: 12 });
-s.addText("Risposta", tb({ x: 5.4, y: 2.97, w: 0.95, h: 0.32, fontSize: 11, bold: true, color: BROWN, valign: "middle" }));
-const gw = chip(s, "gli scrittori", 6.4, 2.97, { fs: 12, line: GREY, color: GREY });
-s.addText("→", tb({ x: 6.45 + gw, y: 2.97, w: 0.3, h: 0.32, fontSize: 16, color: BLUE, align: "center", valign: "middle" }));
-chip(s, "chi scrive", 6.8 + gw, 2.97, { fs: 12, line: BLUE, color: BLUE, bold: true });
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.4, y: 3.48, w: 4.1, h: 1.22, rectRadius: 0.12, fill: { color: WHITE }, line: { color: BERRY, width: 1 }, objectName: "card a posteriori" });
-s.addText([
-  { text: "Ma è quasi un pennarello rosso: ", options: { bold: true, color: BERRY } },
-  { text: "la correzione arriva dopo e copre solo i casi simili agli esempi. Non cambia la logica con cui il modello risponderebbe da solo." },
-], tb({ x: 5.55, y: 3.53, w: 3.85, h: 1.12, fontSize: 11, valign: "middle" }));
-source(s, "Fonte: Savoldi et al. 2024, EACL (gruppo FBK, Trento). Circa un quarto delle forme neutre non è ritenuto pienamente accettabile.");
-s.addNotes("Savoldi et al. 2024, EACL, gruppo FBK di Trento: 750 frasi inglesi ambigue dal corpus GeNTE (Parlamento europeo). Senza istruzioni DeepL, Amazon Translate e GPT-4 lasciano al maschile o marcato il 97% delle traduzioni; con tre esempi nel prompt GPT-4 arriva al 65–70% di traduzioni pienamente neutre, più un 15% parzialmente neutre. Il grafico usa 67 come valore centrale. Strategie: 'chi scrive', 'il personale', 'le persone'. Circa un quarto non è ritenuto pienamente accettabile e le persone che hanno valutato le traduzioni sono d'accordo solo in parte: il linguaggio neutro non ha ancora uno standard condiviso. Messaggio: la potenzialità c'è, ma dipende da chi scrive il prompt. E attenzione: è un miglioramento a posteriori, quasi un pennarello rosso. Intercetta le situazioni previste o prevedibili dagli esempi che diamo, non la logica con cui il modello risponderebbe senza vincoli: appena la frase esce dal tipo di esempi mostrati, il riccio torna sulla sua strada più battuta.");
 
 // 21 · cosa possiamo fare
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Le potenzialità" });
@@ -687,6 +547,25 @@ s.addNotes("Quattro azioni concrete per chi fa giornalismo e comunicazione. Coll
 
 // 22 · chiusura
 pres.addSection({ title: "Chiusura" });
+// v11 · AI Act, spostato accanto alla riflessione finale sulle istituzioni
+s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Chiusura" });
+s.addText("La legge UE: trasparenza, non correzione", { placeholder: "title" });
+const law = [
+  ["Sistemi ad alto rischio (lavoro, credito…)", "Devono controllare e ridurre i pregiudizi nei dati", "art. 10", BLUE, "obbligo"],
+  ["Modelli generalisti, come quelli dietro ChatGPT", "Devono solo pubblicare un riassunto dei dati usati", "art. 53", ORANGE, "trasparenza"],
+  ["Tutti gli altri sistemi, dopo la revisione del 2026", "Possono correggere i pregiudizi, ma non sono obbligati", "art. 4 bis", PINK, "facoltativo"],
+];
+law.forEach(([h, d, art, col, tag], i) => {
+  const y = 1.2 + i * 1.12;
+  card(s, 0.5, y, 9.0, 0.95, "norma " + h);
+  chip(s, tag, 0.7, y + 0.3, { fs: 12, w: 1.55, fill: col, line: col, color: WHITE, bold: true });
+  s.addText(h, tb({ x: 2.4, y: y + 0.1, w: 5.6, h: 0.38, fontSize: 13, bold: true, valign: "middle" }));
+  s.addText(d, tb({ x: 2.4, y: y + 0.5, w: 5.6, h: 0.38, fontSize: 12, color: BROWN, valign: "middle" }));
+  s.addText(art, tb({ x: 8.1, y: y + 0.12, w: 1.2, h: 0.7, fontSize: 14, bold: true, color: col, align: "right", valign: "middle" }));
+});
+source(s, "Fonte: Reg. (UE) 2024/1689, testo consolidato dopo il Reg. (UE) 2026/1744 (Omnibus digitale), EUR-Lex 27/07/2026.");
+s.addNotes("Da verificare sul testo consolidato prima del 12. L'Omnibus 2026 ha soppresso il par. 5 dell'art. 10 e aggiunto l'art. 4 bis, che permette di trattare dati per correggere i bias fuori dall'alto rischio, ma non lo impone. Per gli LLM l'obbligo principale è la trasparenza sulle fonti (art. 53), non il controllo dei bias.");
+
 // v10 · riflessione finale: non solo profitto, servono le istituzioni
 s = pres.addSlide({ masterName: "FRASE", sectionTitle: "Chiusura" });
 s.addText([
@@ -711,26 +590,19 @@ s.addNotes("Animazione (40 secondi, parte da sola e in PowerPoint ricomincia in 
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Chiusura" });
 s.addText("Fonti", { placeholder: "title" });
 const refs1 = [
-  "Ahia et al. (2023), EMNLP",
   "Bai et al. (2025), PNAS",
   "Dodge et al. (2021), EMNLP",
   "Hofmann et al. (2024), Nature",
   "Hossain, Dev & Singh (2023), ACL",
   "Kotek, Dockum & Sun (2023), ACM CI",
   "Ovalle et al. (2023), ACM FAccT",
-  "Ovalle et al. (2024), Findings of NAACL",
-  "Petrov et al. (2023), NeurIPS",
 ];
 const refs2 = [
   "Santurkar et al. (2023), ICML",
   "Savoldi et al. (2024), EACL",
   "Sharma et al. (2024), ICLR",
-  "Shumailov et al. (2024), Nature",
-  "Taori et al. (2023), Stanford Alpaca",
   "UNESCO & IRCAI (2024)",
   "Wan et al. (2023), Findings of EMNLP",
-  "Wyllie, Shumailov & Papernot (2024), ACM FAccT",
-  "Zack et al. (2024), The Lancet Digital Health",
   "Reg. (UE) 2024/1689 (AI Act), consolidato 2026",
   "Contesto: Searle (1980); Bender & Koller (2020), ACL; Sennrich et al. (2016), ACL; Obermeyer et al. (2019), Science",
 ];
