@@ -384,8 +384,10 @@ bigStat(s, 5.2, 1.3, 4.3, "0,03%", "viene dalla Nigeria, un paese di oltre 200 m
 card(s, 0.5, 3.55, 9.0, 1.05, "recap raccolta");
 s.addText("Chi scrive di più online pesa di più nel modello. Le voci già poco ascoltate diventano anche poco probabili.",
   tb({ x: 0.75, y: 3.65, w: 8.5, h: 0.85, fontSize: 15, bold: true, valign: "middle" }));
+s.addText("Affidarsi a raccolte generaliste, scelte perché grandi, facili da trovare e gratuite, porta con sé un sacco di problemi.",
+  tb({ x: 0.5, y: 2.92, w: 9.0, h: 0.5, fontSize: 14, italic: true, color: BROWN, objectName: "didascalia raccolta" }));
 source(s, "Fonte: Dodge et al. 2021, EMNLP (corpus C4).");
-s.addNotes("C4: Common Crawl di aprile 2019, 365 milioni di documenti, usato per T5. Il sito più rappresentato è patents.google.com, pieno di testo tradotto automaticamente. La raccolta è «comoda»: si prende quello che si trova online, non quello che rappresenta il mondo. Chi scrive di più pesa di più. È la materia prima da cui imparano i modelli.");
+s.addNotes("C4: Common Crawl di aprile 2019, 365 milioni di documenti, usato per T5. Il sito più rappresentato è patents.google.com, pieno di testo tradotto automaticamente. La raccolta è «comoda»: si prende quello che si trova online, non quello che rappresenta il mondo. Chi scrive di più pesa di più. È la materia prima da cui imparano i modelli. Didascalia: le raccolte come C4 si usano perché sono enormi, già pronte e gratuite, non perché sono state scelte con cura. È la maestra zero con la carriola.");
 
 // 10 · pulizia
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
@@ -685,6 +687,18 @@ s.addNotes("Quattro azioni concrete per chi fa giornalismo e comunicazione. Coll
 
 // 22 · chiusura
 pres.addSection({ title: "Chiusura" });
+// v10 · riflessione finale: non solo profitto, servono le istituzioni
+s = pres.addSlide({ masterName: "FRASE", sectionTitle: "Chiusura" });
+s.addText([
+  { text: "Non può decidere solo il profitto.", options: { breakLine: true } },
+  { text: "Servono ", options: {} },
+  { text: "le istituzioni", options: { color: PINK } },
+  { text: ".", options: {} },
+], { placeholder: "body" });
+s.addText("Le criticità che abbiamo visto mostrano dove si può migliorare, e le piste di ricerca sono aperte. Vanno valorizzate e finanziate.",
+  tb({ x: 1.5, y: 3.85, w: 7.0, h: 0.9, fontSize: 14, italic: true, color: BROWN, align: "center", objectName: "sottotesi" }));
+s.addNotes("Riflessione finale. Questo settore non può essere affidato solo al profitto. Le criticità che abbiamo visto (fonti scelte per comodità, filtri che tolgono le minoranze, parole sbriciolate, correzioni che restano in superficie, dati riciclati) non sono un destino: indicano proprio gli spazi in cui intervenire per migliorare in senso etico, e su molti di questi ci sono piste di ricerca aperte. Ma scegliere con cura le fonti costa, e un'azienda che ragiona solo sul profitto non ha motivo di farlo: per questo serve che le istituzioni valorizzino e finanzino questo lavoro. Poi: educarle meglio tocca a noi.");
+
 s = pres.addSlide({ masterName: "TITOLO", sectionTitle: "Chiusura" });
 s.addText("Educarle meglio tocca a noi", { placeholder: "title" });
 // animazione: «maestre» → X rossa sulla «e» → «maestrɜ» → «maestre e maestri» (anim7_maestre_schwa.py)
