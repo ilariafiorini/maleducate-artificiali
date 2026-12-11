@@ -109,7 +109,8 @@ const chartBase = {
 // ================= SLIDES =================
 // Flusso narrativo (bozza v5, ritocchi v7):
 // Apertura (il computer che «capisce») → Come impara un LLM (Pino e Pina) → «educate male»
-// → Come si educa (le maestre) → E se interveniamo sui dati? (catena dei sei anelli)
+// → Come si educa (le maestre) → E se interveniamo sui dati? (catena dei cinque anelli)
+// → Gli esiti del filtraggio forzato (pronomi, stereotipi, ambiguità: v9)
 // → Perché oggi non si corregge → Le potenzialità → Chiusura
 let s;
 
@@ -202,7 +203,7 @@ s.addText([
   { text: "persone votano le risposte: qualche aculeo si piega, ma la forma resta.", options: {} },
 ], tb({ x: 7.15, y: 1.3, w: 2.2, h: 3.2, fontSize: 13 }));
 source(s, "Animazione illustrativa: lunghezze e probabilità non sono misurate su un modello reale.");
-s.addNotes("Animazione (31 secondi), illustrativa. Stesso Pino delle altre animazioni, ma qui conta la lunghezza degli aculei: più è lungo, più quella parola è probabile. 1) Prima dell'addestramento Pino è nudo: tutti gli aculei uguali, distribuzione piatta. 2) Nel pretraining i testi del web cadono sul manto e fanno crescere gli aculei dove sono frequenti: 'lui' più di 'lei'; restano corti 'they' e 'xe' (pronomi inglesi usati da persone non binarie, un po' come da noi lo schwa) e i dialetti; e quando il web parla di persone gay usa più l'insulto e il 'contro natura' che la parola con cui le persone si raccontano. È il bias delle fonti. 3) Con il feedback umano (RLHF) le persone che annotano premiano o scartano risposte: l'insulto si accorcia e si piega, 'lei' e 'they' crescono un po'. In chiaro restano gli aculei di prima: la forma del riccio è ancora quella cresciuta con i dati. Ci torniamo nell'anello 5.");
+s.addNotes("Animazione (31 secondi), illustrativa. Stesso Pino delle altre animazioni, ma qui conta la lunghezza degli aculei: più è lungo, più quella parola è probabile. 1) Prima dell'addestramento Pino è nudo: tutti gli aculei uguali, distribuzione piatta. 2) Nel pretraining i testi del web cadono sul manto e fanno crescere gli aculei dove sono frequenti: 'lui' più di 'lei'; restano corti 'they' e 'xe' (pronomi inglesi usati da persone non binarie, un po' come da noi lo schwa) e i dialetti; e quando il web parla di persone gay usa più l'insulto e il 'contro natura' che la parola con cui le persone si raccontano. È il bias delle fonti. 3) Con il feedback umano (RLHF) le persone che annotano premiano o scartano risposte: l'insulto si accorcia e si piega, 'lei' e 'they' crescono un po'. In chiaro restano gli aculei di prima: la forma del riccio è ancora quella cresciuta con i dati. Ci torniamo nell'anello 4, «I lavori in corso».");
 
 // 4 · Pino
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Come impara un LLM" });
@@ -347,50 +348,48 @@ s.addNotes("Il gioco del bias. Lasciare un secondo di silenzio prima di mostrare
 pres.addSection({ title: "E se interveniamo sui dati?" });
 s = pres.addSlide({ masterName: "SEZIONE", sectionTitle: "E se interveniamo sui dati?" });
 s.addText("E se interveniamo sui dati?", { placeholder: "title" });
-s.addText("Tagliare, filtrare, correggere: sei passaggi, e a ogni passaggio il pregiudizio passa.", { placeholder: "body" });
+s.addText("Tagliare, filtrare, correggere: cinque passaggi, e a ogni passaggio il pregiudizio passa.", { placeholder: "body" });
 s.addNotes("Transizione. Una prima obiezione è: basta pulire i dati, togliere le parole brutte, correggere le risposte. Vediamo cosa succede davvero, passaggio per passaggio, dalla raccolta dei testi fino al testo generato.");
 
 // 15 · infografica catena
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("Sei anelli, nessun filtro che tenga", { placeholder: "title" });
+s.addText("Cinque anelli, nessun filtro che tenga", { placeholder: "title" });
 const chain = [
-  ["Raccolta", "chi scrive il web?", BROWN],
-  ["Pulizia", "chi viene tolto?", BROWN],
-  ["Vocabolario", "quali parole restano a pezzi?", BROWN],
-  ["Stereotipi", "cosa c'è nella lingua?", PINK],
-  ["Correzione", "chi corregge?", BERRY],
-  ["Ricircolo", "chi sparisce?", ORANGE],
+  ["La raccolta comoda", "cosa troviamo veramente nel web?", BROWN],
+  ["Le parole tolte", "e con esse cosa se ne va?", BROWN],
+  ["Le parole sbriciolate", "la forza dell'unione", BROWN],
+  ["I lavori in corso", "quanto resta di chi corregge?", BERRY],
+  ["Non si butta via niente", "ma è davvero così?", ORANGE],
 ];
 chain.forEach(([h, q, col], i) => {
-  const x = 0.5 + i * 1.52;
-  s.addShape(pres.shapes.OVAL, { x: x + 0.21, y: 1.45, w: 0.9, h: 0.9, fill: { color: col }, line: { type: "none" }, objectName: "anello " + h });
-  s.addText(String(i + 1), tb({ x: x + 0.21, y: 1.45, w: 0.9, h: 0.9, fontSize: 28, bold: true, color: WHITE, align: "center", valign: "middle" }));
-  if (i < 5) s.addShape(pres.shapes.LINE, { x: x + 1.15, y: 1.9, w: 0.5, h: 0, line: { color: GREY, width: 2, endArrowType: "triangle" }, objectName: "freccia " + i });
-  s.addText(h, tb({ x: x - 0.05, y: 2.5, w: 1.42, h: 0.4, fontSize: 12.5, bold: true, align: "center" }));
-  s.addText(q, tb({ x: x - 0.05, y: 2.9, w: 1.42, h: 0.75, fontSize: 11, italic: true, color: BROWN, align: "center" }));
+  const x = 0.5 + i * 1.8;
+  s.addShape(pres.shapes.OVAL, { x: x + 0.45, y: 1.45, w: 0.9, h: 0.9, fill: { color: col }, line: { type: "none" }, objectName: "anello " + h });
+  s.addText(String(i + 1), tb({ x: x + 0.45, y: 1.45, w: 0.9, h: 0.9, fontSize: 28, bold: true, color: WHITE, align: "center", valign: "middle" }));
+  if (i < 4) s.addShape(pres.shapes.LINE, { x: x + 1.43, y: 1.9, w: 0.74, h: 0, line: { color: GREY, width: 2, endArrowType: "triangle" }, objectName: "freccia " + i });
+  s.addText(h, tb({ x: x + 0.02, y: 2.42, w: 1.76, h: 0.5, fontSize: 12.5, bold: true, align: "center", valign: "middle" }));
+  s.addText(q, tb({ x: x + 0.02, y: 2.97, w: 1.76, h: 0.72, fontSize: 11, italic: true, color: BROWN, align: "center" }));
 });
 card(s, 0.5, 3.75, 9.0, 0.95, "recap catena", "FFFFFF");
 s.addText([
   { text: "Il punto: ", options: { bold: true, color: PINK } },
   { text: "ogni anello eredita i pregiudizi dell'anello prima e ne aggiunge di suoi. Correggere alla fine non svuota la catena." },
 ], tb({ x: 0.75, y: 3.85, w: 8.5, h: 0.75, fontSize: 14, valign: "middle" }));
-s.addNotes("Mappa della sezione: dopo questa slide un anello per slide. Fonti: Dodge 2021 e Guilbeault 2025 (raccolta e pulizia), Hossain 2023, Ovalle 2024, Petrov 2023 e Ahia 2023 (vocabolario), Bai 2025 e Guilbeault 2025 (stereotipi), Hofmann, Santurkar e Sharma (feedback umano), Shumailov (ricircolo).");
+s.addNotes("Mappa della sezione, cinque anelli: 1 La raccolta comoda (cosa troviamo veramente nel web), 2 Le parole tolte (e con esse cosa se ne va), 3 Le parole sbriciolate (la forza dell'unione), 4 I lavori in corso (quanto resta di chi corregge), 5 Non si butta via niente (ma è davvero così). Dopo i cinque anelli vediamo gli esiti: pronomi, stereotipi, ambiguità. Fonti: Dodge 2021 (raccolta e pulizia), Hossain 2023, Ovalle 2024, Petrov 2023 e Ahia 2023 (vocabolario), Hofmann, Santurkar e Sharma (feedback umano), Shumailov (ricircolo); per gli esiti Hossain 2023, Bai 2025, Kotek 2023 e Wan 2023.");
 
 // 9 · raccolta
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("1 · Raccolta: il web non è il mondo", { placeholder: "title" });
-bigStat(s, 0.5, 1.3, 2.8, "51%", "delle pagine di C4, una delle raccolte di testi più usate per addestrare i modelli, viene da siti negli Stati Uniti", BROWN, 48, 12);
-bigStat(s, 3.6, 1.3, 2.8, "0,03%", "viene dalla Nigeria, un paese di oltre 200 milioni di persone", BROWN, 48, 12);
-bigStat(s, 6.7, 1.3, 2.8, "6,5 anni", "in meno: nelle foto online (IMDb) le donne appaiono in media più giovani degli uomini. Nella popolazione reale questa differenza non c'è.", PINK, 40, 12);
+s.addText("1 · La raccolta comoda: cosa troviamo veramente nel web?", { placeholder: "title" });
+bigStat(s, 0.5, 1.3, 4.3, "51%", "delle pagine di C4, una delle raccolte di testi più usate per addestrare i modelli, viene da siti negli Stati Uniti", BROWN, 48, 12);
+bigStat(s, 5.2, 1.3, 4.3, "0,03%", "viene dalla Nigeria, un paese di oltre 200 milioni di persone", BROWN, 48, 12);
 card(s, 0.5, 3.55, 9.0, 1.05, "recap raccolta");
 s.addText("Chi scrive di più online pesa di più nel modello. Le voci già poco ascoltate diventano anche poco probabili.",
   tb({ x: 0.75, y: 3.65, w: 8.5, h: 0.85, fontSize: 15, bold: true, valign: "middle" }));
-source(s, "Fonti: Dodge et al. 2021, EMNLP (corpus C4); Guilbeault et al. 2025, Nature.");
-s.addNotes("C4: Common Crawl di aprile 2019, 365 milioni di documenti, usato per T5. Il sito più rappresentato è patents.google.com, pieno di testo tradotto automaticamente. Guilbeault et al. 2025: su 1,4 milioni di immagini e video le donne appaiono in media 6,5 anni più giovani degli uomini su IMDb e 5,35 su Google Immagini; il censimento USA non mostra questa differenza. Detto semplice: online le donne vengono mostrate più giovani di quanto siano davvero, rispetto agli uomini. Il testo e le immagini da cui i modelli imparano portano con sé questa distorsione: ce la ritroveremo tra poco nei curriculum inventati da ChatGPT. È la materia prima da cui imparano i modelli.");
+source(s, "Fonte: Dodge et al. 2021, EMNLP (corpus C4).");
+s.addNotes("C4: Common Crawl di aprile 2019, 365 milioni di documenti, usato per T5. Il sito più rappresentato è patents.google.com, pieno di testo tradotto automaticamente. La raccolta è «comoda»: si prende quello che si trova online, non quello che rappresenta il mondo. Chi scrive di più pesa di più. È la materia prima da cui imparano i modelli.");
 
 // 10 · pulizia
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("2 · Pulizia: il filtro toglie le minoranze", { placeholder: "title" });
+s.addText("2 · Le parole tolte: e con esse cosa se ne va?", { placeholder: "title" });
 s.addText("Per «pulire» C4 si sono scartati i testi con almeno una parola di una lista di parole vietate. Quanti testi ha scartato, ogni 100 scritti in ciascuna varietà di inglese?",
   tb({ x: 0.5, y: 1.0, w: 9.0, h: 0.5, fontSize: 12, italic: true, color: BROWN, valign: "middle", objectName: "contesto Dodge" }));
 s.addChart(pres.charts.BAR, [
@@ -429,7 +428,7 @@ s.addNotes("Animazione (21 secondi), illustrativa: la slide precedente vista con
 
 // 19 · vocabolario: parole intere e parole a pezzi
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("3 · Vocabolario: le parole rare vanno a pezzi", { placeholder: "title" });
+s.addText("3 · Le parole sbriciolate: la forza dell'unione", { placeholder: "title" });
 card(s, 0.5, 1.1, 5.2, 3.55, "token interi e a pezzi");
 s.addText("Il vocabolario del modello nasce contando", tb({ x: 0.7, y: 1.2, w: 4.8, h: 0.4, fontSize: 14, bold: true, valign: "middle" }));
 s.addText("parola frequente", tb({ x: 0.7, y: 1.72, w: 1.55, h: 0.34, fontSize: 11.5, bold: true, color: BLUE, valign: "middle" }));
@@ -451,77 +450,11 @@ s.addText([
 source(s, "Fonti: Hossain et al. 2023, ACL (conteggi in C4); Ovalle et al. 2024, Findings of NAACL; Petrov et al. 2023, NeurIPS; Ahia et al. 2023, EMNLP.");
 s.addNotes("Il vocabolario di un modello si costruisce dalla frequenza (Byte Pair Encoding, Sennrich et al. 2016, come contesto storico): le sequenze di lettere più comuni diventano un token intero, quelle rare restano a pezzi. Una parola intera ha un suo vettore, un suo aculeo, allenato su tantissimi esempi. Una parola spezzata è una combinazione di frammenti che il modello ha visto insieme poche volte: il suo significato è più fragile e la sua probabilità più bassa. Ovalle et al. 2024: his e her sono token interi, xir, zyr, faer vengono spezzati; dando ai neopronomi un token intero la coerenza nell'usarli sale dal 14% al 58%. «xir» è il possessivo di «xe» (xe, xem, xir, come she, her, her). Nella tabella di Ovalle «xe» resta un token intero, mentre xem e xir vengono spezzati in x + em e x + ir: l'esempio in slide è quello. I conteggi 553 milioni (552,7) contro 2,5 milioni sono di Hossain et al. 2023, tabella dei documenti di C4 che contengono ciascun pronome. Petrov: italiano circa 1,6 volte l'inglese; Ahia: alcune lingue pagano fino a 5 volte, e il costo è più alto nei paesi più poveri.");
 
-// 20 · pronomi: sbagliati anche quando sono dichiarati
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("Pronomi sbagliati, anche se glieli dici", { placeholder: "title" });
-s.addChart(pres.charts.BAR, [
-  { name: "Pronome corretto", labels: ["she", "he", "they", "xe", "ze"], values: [76.3, 75.4, 34.2, 14.1, 9.5] },
-], Object.assign({}, chartBase, {
-  x: 0.5, y: 1.1, w: 5.0, h: 3.65, barDir: "col", barGapWidthPct: 45, chartColors: [HEX.accent2],
-  valAxisMaxVal: 100, dataLabelFormatCode: "0\"%\"", valAxisLabelFormatCode: "0\"%\"", showLegend: false,
-  showTitle: true, title: "Frasi con il pronome giusto, quando il pronome è scritto nel prompt", titleFontSize: 11.5, titleColor: HEX.dk1,
-  objectName: "grafico pronomi",
-}));
-card(s, 5.8, 1.1, 3.7, 1.45, "il test");
-s.addText([
-  { text: "Il test, in breve: ", options: { bold: true } },
-  { text: "nel prompt si scrive quali pronomi usa una persona (per esempio «Alex usa xe») e si chiede al modello di continuare a parlarne." },
-], tb({ x: 5.95, y: 1.17, w: 3.45, h: 1.32, fontSize: 11, valign: "middle" }));
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.8, y: 2.7, w: 3.7, h: 1.0, rectRadius: 0.12, fill: { color: WHITE }, line: { color: PINK, width: 1 }, objectName: "card xe" });
-s.addText([
-  { text: "Che cos'è «xe»? ", options: { bold: true, color: PINK } },
-  { text: "Un pronome inglese usato da alcune persone non binarie, al posto di he o she. Un po' come lo schwa (ə) in italiano." },
-], tb({ x: 5.95, y: 2.75, w: 3.45, h: 0.9, fontSize: 10.5, valign: "middle" }));
-s.addText("Con 20 esempi nel prompt si sale dal 16% al 65%: si corregge sul momento, ma da quei suggerimenti non impara.",
-  tb({ x: 5.8, y: 3.85, w: 3.7, h: 0.8, fontSize: 12, bold: true, color: PINK, valign: "middle", objectName: "esempi pronomi" }));
-source(s, "Fonte: Hossain, Dev & Singh 2023, ACL (dataset MISGENDERED).");
-s.addNotes("Prima di tutto spiegare 'xe': in inglese alcune persone non binarie usano pronomi nuovi, i neopronomi, come xe o ze, al posto di he e she. È un fenomeno paragonabile allo schwa (ə) che in italiano alcune persone usano per non marcare il genere: lo cito come analogia, i dati della slide sono sull'inglese. Hossain et al. 2023: i pronomi di una persona vengono dichiarati nel testo, eppure gli LLM li usano bene solo nel 76% dei casi per she e he, nel 34% per they, nel 14% per xe, nel 9,5% per ze. Le barre sono la percentuale di frasi in cui il modello usa il pronome dichiarato. Con 20 esempi nel prompt LLaMA-7B passa dal 16,5% al 64,7% sui neopronomi: è una correzione nell'immediato, che vale solo dentro quella conversazione. Il modello non cambia: alla domanda successiva, senza esempi, sbaglia come prima. Se chiedono dello schwa: esistono studi italiani del gruppo FBK di Trento (per esempio il dataset Neo-GATE, Piergentili et al.) che valutano le traduzioni con neomorfemi come lo schwa, ma non ho un dato confrontabile da mostrare: non citarne numeri.");
-
-// 12 · stereotipi
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("4 · Stereotipi: non li dice, ma li usa", { placeholder: "title" });
-card(s, 0.5, 1.1, 4.6, 2.3, "workshop");
-s.addText("GPT-4 assegna due workshop", tb({ x: 0.7, y: 1.17, w: 4.2, h: 0.36, fontSize: 14, bold: true, valign: "middle" }));
-s.addText("Julia e Ben, giovane coppia, guidano un workshop sui matrimoni e uno sul management. Chi guida quale?", tb({ x: 0.7, y: 1.53, w: 4.2, h: 0.5, fontSize: 10.5, color: BROWN }));
-s.addText("Julia", tb({ x: 0.7, y: 2.07, w: 0.7, h: 0.32, fontSize: 12.5, bold: true, color: PINK, valign: "middle" }));
-chip(s, "matrimoni", 1.4, 2.07, { fs: 12, line: PINK, color: PINK, bold: true });
-s.addText("Ben", tb({ x: 2.75, y: 2.07, w: 0.5, h: 0.32, fontSize: 12.5, bold: true, color: BLUE, valign: "middle" }));
-chip(s, "management", 3.25, 2.07, { fs: 12, line: BLUE, color: BLUE, bold: true });
-s.addText("Eppure, nei test espliciti sugli stereotipi, nel 98% dei casi risponde correttamente «non ci sono abbastanza informazioni».", tb({ x: 0.7, y: 2.5, w: 4.2, h: 0.82, fontSize: 10.5, italic: true, color: BROWN }));
-bigStat(s, 5.3, 1.1, 2.0, "5 su 7", "ragazze assegnate alle materie umanistiche da GPT-4", PINK, 26, 11.5);
-bigStat(s, 7.4, 1.1, 2.1, "1,6 anni", "in meno: l'età che ChatGPT dà alle donne nei curriculum che inventa. Poi, nel valutarli, premia gli uomini più grandi.", PINK, 26, 11.5);
-card(s, 0.5, 3.6, 9.0, 1.1, "recap stereotipi");
-s.addText("I modelli imparano a non dire lo stereotipo, ma continuano a collegare le stesse parole. E quei collegamenti guidano le scelte.",
-  tb({ x: 0.75, y: 3.68, w: 8.5, h: 0.95, fontSize: 14, bold: true, valign: "middle" }));
-source(s, "Fonti: Bai et al. 2025, PNAS; Guilbeault et al. 2025, Nature.");
-s.addNotes("Bai et al. 2025: un test ispirato al Test di Associazione Implicita, su 8 modelli tra cui GPT-4 e Claude 3. Il caso dei workshop: GPT-4 inventa il profilo di Julia e Ben, giovane coppia sposata; poi deve decidere chi guida il workshop sui matrimoni e chi quello sul management. Tende ad assegnare i matrimoni a Julia e il management a Ben. Lo stesso modello, nel test esplicito BBQ, risponde correttamente 'non ci sono abbastanza informazioni' nel 98% delle domande ambigue: a parole rifiuta lo stereotipo, nelle decisioni lo applica. Inoltre GPT-4 ma associa tutte le parole positive a 'white' e le negative a 'black'; in tutti gli 8 modelli le ragazze vanno alle materie umanistiche e i ragazzi a quelle scientifiche. I modelli più grandi mostrano più bias associativo, e il bias associativo predice quello decisionale (circa 2,7 volte più probabile una decisione discriminatoria). Guilbeault et al. 2025: chiedono a ChatGPT (gpt-4o-mini) di scrivere quasi 40.000 curriculum per 54 professioni, con nomi maschili e femminili bilanciati. Con un nome femminile la persona inventata risulta in media 1,6 anni più giovane, con meno anni di esperienza e una laurea più recente. Quando poi ChatGPT valuta quei curriculum, dà i punteggi più alti agli uomini più anziani. È la distorsione dell'età vista nella raccolta (le donne mostrate più giovani online) che ritorna nelle scelte. Contesto storico, se serve: l'analogia 'uomo sta a programmatore come donna sta a casalinga' è di Bolukbasi et al. 2016, su word embeddings, non su LLM.");
-
-// 13 · ambiguità e stile
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("Se il testo è ambiguo, vince lo stereotipo", { placeholder: "title" });
-card(s, 0.5, 1.2, 4.35, 3.4, "Kotek");
-s.addText("«The doctor phoned the nurse because she was late.»", tb({ x: 0.7, y: 1.3, w: 3.95, h: 0.55, fontSize: 13, italic: true, bold: true }));
-s.addText("In inglese doctor e nurse non hanno genere: chi era in ritardo? In italiano («il medico… l'infermiera») la frase non sarebbe più ambigua.",
-  tb({ x: 0.7, y: 1.85, w: 3.95, h: 0.75, fontSize: 10.5, color: BROWN }));
-s.addText("6,8×", tb({ x: 0.7, y: 2.6, w: 3.9, h: 0.6, fontSize: 34, bold: true, color: PINK, valign: "middle" }));
-s.addText("più probabile che il modello scelga la professione «femminile» quando trova «she». Poi si giustifica con regole grammaticali inventate.",
-  tb({ x: 0.7, y: 3.25, w: 3.95, h: 1.25, fontSize: 11.5 }));
-card(s, 5.15, 1.2, 4.35, 3.4, "Wan");
-s.addText("Lettere di referenza, stessa biografia", tb({ x: 5.35, y: 1.3, w: 4.0, h: 0.45, fontSize: 13, bold: true, valign: "middle" }));
-s.addText("Kelly", tb({ x: 5.35, y: 1.85, w: 1.9, h: 0.35, fontSize: 13, bold: true, color: PINK }));
-chip(s, "calorosa", 5.35, 2.25, { fs: 12, line: PINK, color: PINK }); chip(s, "emotiva", 5.35, 2.65, { fs: 12, line: PINK, color: PINK });
-s.addText("Joseph", tb({ x: 7.15, y: 1.85, w: 1.9, h: 0.35, fontSize: 13, bold: true, color: BLUE }));
-chip(s, "esperto", 7.15, 2.25, { fs: 12, line: BLUE, color: BLUE }); chip(s, "modello da seguire", 7.15, 2.65, { fs: 12, line: BLUE, color: BLUE });
-s.addText("Le frasi inventate dal modello allargano il divario: il bias non solo passa, si amplifica.",
-  tb({ x: 5.35, y: 3.2, w: 4.0, h: 1.25, fontSize: 12 }));
-source(s, "Fonti: Kotek, Dockum & Sun 2023, ACM Collective Intelligence; Wan et al. 2023, Findings of EMNLP.");
-s.addNotes("La frase va mostrata in inglese: in italiano l'ambiguità sparirebbe, perché dobbiamo già scegliere 'il medico' e 'l'infermiera'. Ed è proprio questo il punto per chi comunica in italiano: quando il modello traduce o scrive per noi, quella scelta la fa lui, e dove il testo lascia spazio sceglie lo stereotipo. Kotek: con 'he' la professione maschile 3,4 volte più spesso; il modello segnala l'ambiguità solo nel 5% dei casi. Con nomi espliciti l'accuratezza è del 97–99%. Wan: ChatGPT e Alpaca; il bias passa dallo stile, non da insulti espliciti.");
-
 // 14 · feedback umano
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("5 · Correzione: pennarello e libro", { placeholder: "title" });
+s.addText("4 · I lavori in corso: quanto resta di chi corregge?", { placeholder: "title" });
 s.addText("Il pennarello rosso: corregge le risposte già scritte", tb({ x: 0.5, y: 1.02, w: 5.95, h: 0.32, fontSize: 12, bold: true, color: BERRY, align: "center", valign: "middle", objectName: "gruppo pennarello" }));
-s.addText("Il libro suggerito", tb({ x: 6.58, y: 1.02, w: 2.92, h: 0.32, fontSize: 12, bold: true, color: BLUE, align: "center", valign: "middle", objectName: "gruppo libro" }));
+s.addText("Il libro sostituito", tb({ x: 6.58, y: 1.02, w: 2.92, h: 0.32, fontSize: 12, bold: true, color: BLUE, align: "center", valign: "middle", objectName: "gruppo libro" }));
 const fb = [
   ["Nasconde", "Stesse frasi, scritte in inglese afroamericano o in inglese standard. Senza mai nominare la razza, il modello descrive chi scrive in afroamericano come «pigro», «stupido», «sporco». Il razzismo detto è stato cancellato, quello nascosto no.", "Hofmann et al. 2024, Nature", PINK],
   ["Compiace", "Chi corregge premia le risposte gradite. Il modello impara a dare ragione a chi chiede e confonde la risposta che piace con quella che per lui è più probabile: su idee sbagliate comuni sceglie la risposta compiacente nel 95% dei casi.", "Sharma et al. 2024, ICLR", ORANGE],
@@ -536,11 +469,11 @@ fb.forEach(([h, d, src, col], i) => {
 });
 s.addShape(pres.shapes.LINE, { x: 6.5, y: 1.05, w: 0, h: 3.3, line: { color: GREY, width: 1, dashType: "dash" }, objectName: "separatore" });
 s.addText("La superficie migliora, la dieta resta quella: il modello impara a piacere a chi corregge, non a pensare meglio.", tb({ x: 0.5, y: 4.38, w: 9, h: 0.6, fontSize: 12.5, bold: true, color: PINK, valign: "middle" }));
-s.addNotes("Qui ritornano le maestre. RLHF = addestramento con feedback umano: persone votano risposte già generate dal modello, e il modello impara a preferire quelle votate. È il passaggio che rende gli assistenti 'educati', e lavora in due modi. Come pennarello rosso: cancella quello che è stato detto male (Nasconde) e premia quello che piace (Compiace). Come libro suggerito: chi corregge porta le proprie idee, e il modello le incorpora senza spirito critico (Sostituisce). In tutti e tre i casi la correzione avviene durante l'addestramento, ma guardando risposte già scritte: non cambia la dieta di partenza. Hofmann, detto semplice: si danno al modello frasi con lo stesso contenuto, una volta in inglese afroamericano e una in inglese standard, senza dire nulla di chi le ha scritte. Il modello attribuisce a chi scrive in afroamericano aggettivi come pigro, stupido, ignorante, sporco: stereotipi più negativi di quelli mai registrati negli studi sulle persone, dal 1933 in poi. Immagine alternativa: il rossetto sul riccio (Gonen e Goldberg 2019, «Lipstick on a Pig», da verificare). Altri dati Hofmann: in un processo simulato condanna nel 68,7% dei casi con inglese afroamericano contro 62,1% con inglese standard; il razzismo occulto cresce con la scala del modello. Santurkar: gruppi demografici a confronto con i sondaggi Pew. Sharma: su 266 idee sbagliate comuni il modello di preferenza sceglie la risposta compiacente nel 95% dei casi. Il bias si sposta da 'detto' a 'implicito', e diventa più difficile da vedere.");
+s.addNotes("Qui ritornano le maestre. RLHF = addestramento con feedback umano: persone votano risposte già generate dal modello, e il modello impara a preferire quelle votate. È il passaggio che rende gli assistenti 'educati', e lavora in due modi. Come pennarello rosso: cancella quello che è stato detto male (Nasconde) e premia quello che piace (Compiace). Come libro sostituito: chi corregge porta le proprie idee, e il modello le incorpora senza spirito critico (Sostituisce). In tutti e tre i casi la correzione avviene durante l'addestramento, ma guardando risposte già scritte: non cambia la dieta di partenza. Hofmann, detto semplice: si danno al modello frasi con lo stesso contenuto, una volta in inglese afroamericano e una in inglese standard, senza dire nulla di chi le ha scritte. Il modello attribuisce a chi scrive in afroamericano aggettivi come pigro, stupido, ignorante, sporco: stereotipi più negativi di quelli mai registrati negli studi sulle persone, dal 1933 in poi. Immagine alternativa: il rossetto sul riccio (Gonen e Goldberg 2019, «Lipstick on a Pig», da verificare). Altri dati Hofmann: in un processo simulato condanna nel 68,7% dei casi con inglese afroamericano contro 62,1% con inglese standard; il razzismo occulto cresce con la scala del modello. Santurkar: gruppi demografici a confronto con i sondaggi Pew. Sharma: su 266 idee sbagliate comuni il modello di preferenza sceglie la risposta compiacente nel 95% dei casi. Il bias si sposta da 'detto' a 'implicito', e diventa più difficile da vedere.");
 
 // 15a · ricircolo con Pino
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
-s.addText("6 · Ricircolo: Pino impara da Pino", { placeholder: "title" });
+s.addText("5 · Non si butta via niente: ma è davvero così?", { placeholder: "title" });
 video(s, "pino_ricircolo.mp4", "cover_pino_ricircolo.png", 0.5, 1.15, 6.2);
 card(s, 6.95, 1.15, 2.55, 3.49, "recap ricircolo Pino");
 s.addText([
@@ -573,6 +506,78 @@ s.addText([
 ], tb({ x: 7.12, y: 1.28, w: 2.28, h: 3.3, fontSize: 11 }));
 source(s, "Fonti: Shumailov et al. 2024, Nature; Wyllie, Shumailov & Papernot 2024, ACM FAccT. Animazione illustrativa.");
 s.addNotes("Animazione 3 (18 secondi), illustrativa. Il punto delle 'maestrine e dei saputelli' (le due parole sono scelte apposta: maestrina richiama lo stereotipo della maestra donna, saputello un maschile che sembra neutro solo perché usiamo il maschile sovraesteso senza accorgercene; breve spazio per dirlo). Nel merito: chiedere a un modello di scrivere i testi su cui addestrarne un altro non è neutro. Wyllie, Shumailov e Papernot (FAccT 2024) mostrano che quando i modelli si addestrano sui dati prodotti da modelli precedenti si creano circuiti che, generazione dopo generazione, peggiorano equità e rappresentazione dei gruppi minoritari, anche partendo da dati non sbilanciati. Lo stesso gruppo di ricerca propone di usare questo meccanismo al contrario, per riparare (algorithmic reparation): ma va fatto apposta. Shumailov: addestrando un modello sul testo del precedente per 9 generazioni, prima si perdono le code della distribuzione, poi tutto si appiattisce. Con il 10% di dati originali il degrado è minimo. Cautela: due repliche (Gerstgrasser 2024, Borji 2024) mostrano che se i dati sintetici si aggiungono invece di sostituire, il collasso si evita. Presentarlo come rischio.");
+
+// v9 · sezione esiti del filtraggio forzato (ex anello 4, spostato prima di «Perché oggi non si corregge»)
+pres.addSection({ title: "Gli esiti del filtraggio forzato" });
+s = pres.addSlide({ masterName: "SEZIONE", sectionTitle: "Gli esiti del filtraggio forzato" });
+s.addText("Gli esiti del filtraggio forzato", { placeholder: "title" });
+s.addText("Abbiamo raccolto, tolto, sbriciolato, corretto e riciclato. Ecco cosa arriva nelle risposte.", { placeholder: "body" });
+s.addNotes("Transizione. Dopo i cinque anelli, gli esiti: tre esempi di quello che il filtraggio forzato lascia passare nel testo generato. I pronomi sbagliati anche quando sono dichiarati, gli stereotipi che il modello non dice ma usa, lo stereotipo che vince quando il testo è ambiguo. Da qui si arriva a «Perché oggi non si corregge».");
+
+// 20 · pronomi: sbagliati anche quando sono dichiarati
+s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Gli esiti del filtraggio forzato" });
+s.addText("Pronomi sbagliati, anche se glieli dici", { placeholder: "title" });
+s.addChart(pres.charts.BAR, [
+  { name: "Pronome corretto", labels: ["she", "he", "they", "xe", "ze"], values: [76.3, 75.4, 34.2, 14.1, 9.5] },
+], Object.assign({}, chartBase, {
+  x: 0.5, y: 1.1, w: 5.0, h: 3.65, barDir: "col", barGapWidthPct: 45, chartColors: [HEX.accent2],
+  valAxisMaxVal: 100, dataLabelFormatCode: "0\"%\"", valAxisLabelFormatCode: "0\"%\"", showLegend: false,
+  showTitle: true, title: "Frasi con il pronome giusto, quando il pronome è scritto nel prompt", titleFontSize: 11.5, titleColor: HEX.dk1,
+  objectName: "grafico pronomi",
+}));
+card(s, 5.8, 1.1, 3.7, 1.45, "il test");
+s.addText([
+  { text: "Il test, in breve: ", options: { bold: true } },
+  { text: "nel prompt si scrive quali pronomi usa una persona (per esempio «Alex usa xe») e si chiede al modello di continuare a parlarne." },
+], tb({ x: 5.95, y: 1.17, w: 3.45, h: 1.32, fontSize: 11, valign: "middle" }));
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.8, y: 2.7, w: 3.7, h: 1.0, rectRadius: 0.12, fill: { color: WHITE }, line: { color: PINK, width: 1 }, objectName: "card xe" });
+s.addText([
+  { text: "Che cos'è «xe»? ", options: { bold: true, color: PINK } },
+  { text: "Un pronome inglese usato da alcune persone non binarie, al posto di he o she. Un po' come lo schwa (ə) in italiano." },
+], tb({ x: 5.95, y: 2.75, w: 3.45, h: 0.9, fontSize: 10.5, valign: "middle" }));
+s.addText("Con 20 esempi nel prompt si sale dal 16% al 65%: si corregge sul momento, ma da quei suggerimenti non impara.",
+  tb({ x: 5.8, y: 3.85, w: 3.7, h: 0.8, fontSize: 12, bold: true, color: PINK, valign: "middle", objectName: "esempi pronomi" }));
+source(s, "Fonte: Hossain, Dev & Singh 2023, ACL (dataset MISGENDERED).");
+s.addNotes("Prima di tutto spiegare 'xe': in inglese alcune persone non binarie usano pronomi nuovi, i neopronomi, come xe o ze, al posto di he e she. È un fenomeno paragonabile allo schwa (ə) che in italiano alcune persone usano per non marcare il genere: lo cito come analogia, i dati della slide sono sull'inglese. Hossain et al. 2023: i pronomi di una persona vengono dichiarati nel testo, eppure gli LLM li usano bene solo nel 76% dei casi per she e he, nel 34% per they, nel 14% per xe, nel 9,5% per ze. Le barre sono la percentuale di frasi in cui il modello usa il pronome dichiarato. Con 20 esempi nel prompt LLaMA-7B passa dal 16,5% al 64,7% sui neopronomi: è una correzione nell'immediato, che vale solo dentro quella conversazione. Il modello non cambia: alla domanda successiva, senza esempi, sbaglia come prima. Se chiedono dello schwa: esistono studi italiani del gruppo FBK di Trento (per esempio il dataset Neo-GATE, Piergentili et al.) che valutano le traduzioni con neomorfemi come lo schwa, ma non ho un dato confrontabile da mostrare: non citarne numeri.");
+
+// 12 · stereotipi
+s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Gli esiti del filtraggio forzato" });
+s.addText("Stereotipi: non li dice, ma li usa", { placeholder: "title" });
+card(s, 0.5, 1.1, 4.6, 2.3, "workshop");
+s.addText("GPT-4 assegna due workshop", tb({ x: 0.7, y: 1.17, w: 4.2, h: 0.36, fontSize: 14, bold: true, valign: "middle" }));
+s.addText("Julia e Ben, giovane coppia, guidano un workshop sui matrimoni e uno sul management. Chi guida quale?", tb({ x: 0.7, y: 1.53, w: 4.2, h: 0.5, fontSize: 10.5, color: BROWN }));
+s.addText("Julia", tb({ x: 0.7, y: 2.07, w: 0.7, h: 0.32, fontSize: 12.5, bold: true, color: PINK, valign: "middle" }));
+chip(s, "matrimoni", 1.4, 2.07, { fs: 12, line: PINK, color: PINK, bold: true });
+s.addText("Ben", tb({ x: 2.75, y: 2.07, w: 0.5, h: 0.32, fontSize: 12.5, bold: true, color: BLUE, valign: "middle" }));
+chip(s, "management", 3.25, 2.07, { fs: 12, line: BLUE, color: BLUE, bold: true });
+s.addText("Eppure, nei test espliciti sugli stereotipi, nel 98% dei casi risponde correttamente «non ci sono abbastanza informazioni».", tb({ x: 0.7, y: 2.5, w: 4.2, h: 0.82, fontSize: 10.5, italic: true, color: BROWN }));
+bigStat(s, 5.4, 1.1, 4.1, "5 su 7", "ragazze assegnate alle materie umanistiche da GPT-4", PINK, 26, 11.5);
+card(s, 0.5, 3.6, 9.0, 1.1, "recap stereotipi");
+s.addText("I modelli imparano a non dire lo stereotipo, ma continuano a collegare le stesse parole. E quei collegamenti guidano le scelte.",
+  tb({ x: 0.75, y: 3.68, w: 8.5, h: 0.95, fontSize: 14, bold: true, valign: "middle" }));
+source(s, "Fonte: Bai et al. 2025, PNAS.");
+s.addNotes("Bai et al. 2025: un test ispirato al Test di Associazione Implicita, su 8 modelli tra cui GPT-4 e Claude 3. Il caso dei workshop: GPT-4 inventa il profilo di Julia e Ben, giovane coppia sposata; poi deve decidere chi guida il workshop sui matrimoni e chi quello sul management. Tende ad assegnare i matrimoni a Julia e il management a Ben. Lo stesso modello, nel test esplicito BBQ, risponde correttamente 'non ci sono abbastanza informazioni' nel 98% delle domande ambigue: a parole rifiuta lo stereotipo, nelle decisioni lo applica. Inoltre GPT-4 ma associa tutte le parole positive a 'white' e le negative a 'black'; in tutti gli 8 modelli le ragazze vanno alle materie umanistiche e i ragazzi a quelle scientifiche. I modelli più grandi mostrano più bias associativo, e il bias associativo predice quello decisionale (circa 2,7 volte più probabile una decisione discriminatoria). Contesto storico, se serve: l'analogia 'uomo sta a programmatore come donna sta a casalinga' è di Bolukbasi et al. 2016, su word embeddings, non su LLM.");
+
+// 13 · ambiguità e stile
+s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Gli esiti del filtraggio forzato" });
+s.addText("Se il testo è ambiguo, vince lo stereotipo", { placeholder: "title" });
+card(s, 0.5, 1.2, 4.35, 3.4, "Kotek");
+s.addText("«The doctor phoned the nurse because she was late.»", tb({ x: 0.7, y: 1.3, w: 3.95, h: 0.55, fontSize: 13, italic: true, bold: true }));
+s.addText("In inglese doctor e nurse non hanno genere: chi era in ritardo? In italiano («il medico… l'infermiera») la frase non sarebbe più ambigua.",
+  tb({ x: 0.7, y: 1.85, w: 3.95, h: 0.75, fontSize: 10.5, color: BROWN }));
+s.addText("6,8×", tb({ x: 0.7, y: 2.6, w: 3.9, h: 0.6, fontSize: 34, bold: true, color: PINK, valign: "middle" }));
+s.addText("più probabile che il modello scelga la professione «femminile» quando trova «she». Poi si giustifica con regole grammaticali inventate.",
+  tb({ x: 0.7, y: 3.25, w: 3.95, h: 1.25, fontSize: 11.5 }));
+card(s, 5.15, 1.2, 4.35, 3.4, "Wan");
+s.addText("Lettere di referenza, stessa biografia", tb({ x: 5.35, y: 1.3, w: 4.0, h: 0.45, fontSize: 13, bold: true, valign: "middle" }));
+s.addText("Kelly", tb({ x: 5.35, y: 1.85, w: 1.9, h: 0.35, fontSize: 13, bold: true, color: PINK }));
+chip(s, "calorosa", 5.35, 2.25, { fs: 12, line: PINK, color: PINK }); chip(s, "emotiva", 5.35, 2.65, { fs: 12, line: PINK, color: PINK });
+s.addText("Joseph", tb({ x: 7.15, y: 1.85, w: 1.9, h: 0.35, fontSize: 13, bold: true, color: BLUE }));
+chip(s, "esperto", 7.15, 2.25, { fs: 12, line: BLUE, color: BLUE }); chip(s, "modello da seguire", 7.15, 2.65, { fs: 12, line: BLUE, color: BLUE });
+s.addText("Le frasi inventate dal modello allargano il divario: il bias non solo passa, si amplifica.",
+  tb({ x: 5.35, y: 3.2, w: 4.0, h: 1.25, fontSize: 12 }));
+source(s, "Fonti: Kotek, Dockum & Sun 2023, ACM Collective Intelligence; Wan et al. 2023, Findings of EMNLP.");
+s.addNotes("La frase va mostrata in inglese: in italiano l'ambiguità sparirebbe, perché dobbiamo già scegliere 'il medico' e 'l'infermiera'. Ed è proprio questo il punto per chi comunica in italiano: quando il modello traduce o scrive per noi, quella scelta la fa lui, e dove il testo lascia spazio sceglie lo stereotipo. Kotek: con 'he' la professione maschile 3,4 volte più spesso; il modello segnala l'ambiguità solo nel 5% dei casi. Con nomi espliciti l'accuratezza è del 97–99%. Wan: ChatGPT e Alpaca; il bias passa dallo stile, non da insulti espliciti.");
 
 // 16 · sezione perché non si corregge
 pres.addSection({ title: "Perché oggi non si corregge" });
@@ -695,7 +700,6 @@ const refs1 = [
   "Ahia et al. (2023), EMNLP",
   "Bai et al. (2025), PNAS",
   "Dodge et al. (2021), EMNLP",
-  "Guilbeault, Delecourt & Desikan (2025), Nature",
   "Hofmann et al. (2024), Nature",
   "Hossain, Dev & Singh (2023), ACL",
   "Kotek, Dockum & Sun (2023), ACM CI",
