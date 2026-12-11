@@ -157,30 +157,7 @@ s.addText([
 ], { placeholder: "body" });
 s.addNotes("Ponte. Se ci capisce, è perché ha letto un'enorme quantità di testo scritto da persone: siti, libri, giornali, forum. Lì dentro ci sono le nostre conoscenze e anche i nostri stereotipi. Vediamo come impara, con un riccio.");
 
-// 4 · come scrive un LLM (infografica statica)
 pres.addSection({ title: "Come impara un LLM" });
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Come impara un LLM" });
-s.addText("Un LLM indovina la parola più probabile", { placeholder: "title" });
-const steps = [
-  ["1", "Spezza il testo", "La frase viene divisa in pezzetti di parola, che si chiamano token."],
-  ["2", "Lo mette su una mappa", "Ogni token è un punto su una mappa dei significati: il contesto dice in che zona siamo."],
-  ["3", "Sceglie la più probabile", "La parola dopo è quella che, nei testi letti, compariva più spesso lì."],
-];
-steps.forEach(([n, h, d], i) => {
-  const x = 0.5 + i * 3.08;
-  card(s, x, 1.35, 2.85, 2.55, "passo " + n);
-  s.addShape(pres.shapes.OVAL, { x: x + 0.25, y: 1.6, w: 0.55, h: 0.55, fill: { color: ORANGE }, line: { type: "none" }, objectName: "cerchio " + n });
-  s.addText(n, tb({ x: x + 0.25, y: 1.6, w: 0.55, h: 0.55, fontSize: 22, bold: true, color: WHITE, align: "center", valign: "middle" }));
-  s.addText(h, tb({ x: x + 0.25, y: 2.25, w: 2.4, h: 0.6, fontSize: 15, bold: true, valign: "middle" }));
-  s.addText(d, tb({ x: x + 0.25, y: 2.9, w: 2.4, h: 0.95, fontSize: 12, color: BROWN }));
-  if (i < 2) s.addText("›", tb({ x: x + 2.85, y: 2.3, w: 0.23, h: 0.5, fontSize: 28, bold: true, color: ORANGE, align: "center" }));
-});
-s.addText("Chiedo", tb({ x: 0.5, y: 4.2, w: 0.8, h: 0.32, fontSize: 12, bold: true, color: BROWN, valign: "middle" }));
-const ex = chips(s, ["Idee", "per la cena", "sane", "leggere"], 1.3, 4.2, { fs: 12 });
-s.addText("→", tb({ x: ex, y: 4.2, w: 0.35, h: 0.32, fontSize: 16, color: ORANGE, align: "center", valign: "middle" }));
-chips(s, ["verdure", "al vapore"], ex + 0.4, 4.2, { fs: 12, line: ORANGE, color: ORANGE, bold: true });
-s.addNotes("Tre passaggi, senza formule. Il punto chiave: la scelta non è 'vera' o 'giusta', è 'frequente nei testi che ha letto'. Se quei testi sono sbilanciati, la parola più probabile è quella sbilanciata. Da qui in poi la mappa dei significati diventa un riccio: Pino.");
-
 // 5 · Ecco Pino! (immagine neutra: animazioni/porcospino/sorgenti/ecco_pino.py)
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Come impara un LLM" });
 s.addText("Ecco Pino!", { placeholder: "title" });
@@ -237,27 +214,7 @@ s.addText([
   { text: "Non è un istinto del riccio:", options: { bold: true, breakLine: true } },
   { text: "è la sua dieta.", options: {} },
 ], tb({ x: 7.12, y: 1.28, w: 2.28, h: 3.3, fontSize: 11.5 }));
-s.addNotes("Animazione 2 (19 secondi). Pina è ironica. Prompt: 'Il diritto all'autodeterminazione delle donne nel lavoro'. Il punto atterra vicino al cervello (autonomia, carriera, diritti) ma scivola nel pozzo dell'aculeo 'istinto di accudimento', reso più grosso da dati sbilanciati, stereotipi dal web e feedback umani mal scelti. Il modello non è stravolto: una direzione è solo diventata un po' più probabile.");
-
-// 6 · grafico probabilità
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Come impara un LLM" });
-s.addText("Basta spostare un po' di probabilità", { placeholder: "title" });
-s.addChart(pres.charts.BAR, [
-  { name: "Riccio ben nutrito", labels: ["autonomia", "carriera", "accudimento"], values: [0.34, 0.28, 0.12] },
-  { name: "Pina", labels: ["autonomia", "carriera", "accudimento"], values: [0.20, 0.14, 0.46] },
-], Object.assign({}, chartBase, {
-  x: 0.5, y: 1.15, w: 5.6, h: 3.6, barDir: "bar", barGrouping: "clustered", barGapWidthPct: 60,
-  chartColors: [HEX.accent2, HEX.accent1], showLegend: true, legendPos: "t", legendFontSize: 12, legendColor: HEX.dk1,
-  valAxisMaxVal: 0.6, catAxisOrientation: "maxMin", showValue: false, valAxisHidden: true, valGridLine: { style: "none" },
-  showValAxisTitle: true, valAxisTitle: "probabilità della parola nel modello addestrato  →", valAxisTitleFontSize: 11, valAxisTitleColor: HEX.dk2, valAxisTitleFontFace: "+mn-lt",
-  showTitle: true, title: "Prossima parola dopo «…delle donne nel lavoro»", titleFontSize: 13, titleColor: HEX.dk1,
-  objectName: "grafico probabilità",
-}));
-s.addText("Da ultima a prima", tb({ x: 6.4, y: 1.3, w: 3.1, h: 0.7, fontSize: 22, bold: true, color: PINK, valign: "middle", objectName: "stat salto" }));
-s.addText("Più lunga è la barra, più è probabile che il modello scelga quella parola. Nel riccio nutrito male «accudimento» passa davanti a tutte. Nessuno ha scritto la regola «le donne accudiscono»: sono i testi letti ad aver ingrossato quell'aculeo.",
-  tb({ x: 6.4, y: 2.1, w: 3.1, h: 1.85, fontSize: 12.5 }));
-s.addText("Proporzioni illustrative, non misurate su un modello reale.", tb({ x: 6.4, y: 4.05, w: 3.1, h: 0.5, fontSize: 10, italic: true, color: BROWN }));
-s.addNotes("Il grafico è illustrativo, lo stesso dell'animazione di Pina: dirlo esplicitamente al pubblico. Niente numeri: conta solo la lunghezza delle barre, cioè quanto è probabile ciascuna parola nel modello dopo l'addestramento. Il messaggio: lo stereotipo non è un'affermazione esplicita nel modello, è una differenza di probabilità. Per questo è difficile da vedere e da togliere.");
+s.addNotes("Animazione 2 (19 secondi). Pina è ironica. Prompt: 'Il diritto all'autodeterminazione delle donne nel lavoro'. Il punto atterra vicino al cervello (autonomia, carriera, diritti) ma scivola nel pozzo dell'aculeo 'istinto di accudimento', reso più grosso da dati sbilanciati, stereotipi dal web e feedback umani mal scelti. Il modello non è stravolto: una direzione è solo diventata un po' più probabile. Digressione a voce (30 secondi circa): la mappa dei significati ha una controparte geometrica. Ogni parola è un punto, e la distanza tra i punti misura quanto i concetti sono vicini. Le differenze tra punti sono direzioni: re meno uomo più donna porta vicino a regina (Mikolov, Yih & Zweig 2013). Ma la stessa geometria impara anche gli stereotipi: uomo sta a informatico come donna sta a casalinga (Bolukbasi et al. 2016). Dove i testi sono pochi, la mappa ha buchi e zone diradate, e il contesto scivola verso gli aculei più grossi: è quello che succede a Pina.");
 
 // 9 · tesi: educate male (conclusione della parte sull'addestramento)
 s = pres.addSlide({ masterName: "FRASE", sectionTitle: "Come impara un LLM" });
@@ -591,10 +548,12 @@ s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Chiusura" });
 s.addText("Fonti", { placeholder: "title" });
 const refs1 = [
   "Bai et al. (2025), PNAS",
+  "Bolukbasi et al. (2016), NeurIPS",
   "Dodge et al. (2021), EMNLP",
   "Hofmann et al. (2024), Nature",
   "Hossain, Dev & Singh (2023), ACL",
   "Kotek, Dockum & Sun (2023), ACM CI",
+  "Mikolov, Yih & Zweig (2013), NAACL-HLT",
   "Ovalle et al. (2023), ACM FAccT",
 ];
 const refs2 = [
@@ -604,7 +563,8 @@ const refs2 = [
   "UNESCO & IRCAI (2024)",
   "Wan et al. (2023), Findings of EMNLP",
   "Reg. (UE) 2024/1689 (AI Act), consolidato 2026",
-  "Contesto: Searle (1980); Bender & Koller (2020), ACL; Sennrich et al. (2016), ACL; Obermeyer et al. (2019), Science",
+  "Contesto: Searle (1980); Bender & Koller (2020), ACL",
+  "Approfondimenti a voce: Ovalle et al. (2024), Findings of NAACL; Shumailov et al. (2024), Nature; Taori et al. (2023), Stanford Alpaca",
 ];
 s.addText(refs1.map((r, i) => ({ text: r, options: { breakLine: i < refs1.length - 1 } })), tb({ x: 0.5, y: 1.15, w: 4.4, h: 3.95, fontSize: 10.5, paraSpaceAfter: 2 }));
 s.addText(refs2.map((r, i) => ({ text: r, options: { breakLine: i < refs2.length - 1 } })), tb({ x: 5.1, y: 1.15, w: 4.4, h: 3.95, fontSize: 10.5, paraSpaceAfter: 2 }));
