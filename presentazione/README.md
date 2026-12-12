@@ -1,15 +1,14 @@
 # Presentazione · bozza intermedia
 
-[maleducate-artificiali_bozza.pptx](maleducate-artificiali_bozza.pptx): bozza v13 per *Comunicare: femminile plurale* (Rimini, 12 dicembre 2026), 27 slide con note per chi parla, in un flusso narrativo:
+[maleducate-artificiali_bozza.pptx](maleducate-artificiali_bozza.pptx): bozza v14 per *Comunicare: femminile plurale* (Rimini, 12 dicembre 2026), 21 slide con note per chi parla, in un flusso narrativo:
 
 1. **Apertura** (1–3): lo stesso computer, ma ora «ci capisce»; ha imparato leggendo quello che abbiamo scritto.
 2. **Come impara un LLM** (4–8): «Ecco Pino!», Pino e Pina (con la digressione a voce sulla geometria dei significati), e la tesi «non sono macchine cattive, sono educate male».
-3. **Come si educa** (9–12): le quattro maestre, la maestra zero con la carriola e il pennarello rosso, il gioco «Vi siete accortɜ che ho detto maestre e non maestro?».
-4. **E se interveniamo sui dati?** (13–18): la catena dei tre anelli (1 La raccolta comoda, 2 Le parole tolte, 3 I lavori in corso).
-5. **Gli esiti del filtraggio forzato** (19–21): stereotipi non detti ma usati, ambiguità.
-6. **Le potenzialità** (22–23), **Chiusura e fonti** (24–27: AI Act, non solo profitto, servono le istituzioni; grazie; fonti).
+3. **Come si educa** (9–11): le quattro maestre, la maestra zero con la carriola e il pennarello rosso.
+4. **E se interveniamo sui dati?** (12–16): 1 La raccolta comoda, 2 Le parole tolte, 3 I lavori in corso, e un esito: gli stereotipi non detti ma usati.
+5. **Le potenzialità** (17–18), **Chiusura e fonti** (19–21: non solo profitto, servono le istituzioni, con l'AI Act a voce; grazie e svelamento del gioco «maestre»; fonti).
 
-Le illustrazioni vengono da `animazioni/porcospino/sorgenti/maestre.py` ed `ecco_pino.py`. Le cinque animazioni sono nelle slide 5, 6, 7, 17 e 26 (maestrɜ e «maestre e maestri» che si alternano su un tabellone a palette, in loop) e **partono da sole** quando si arriva sulla slide; per passare alla slide successiva serve un clic.
+Le illustrazioni vengono da `animazioni/porcospino/sorgenti/maestre.py` ed `ecco_pino.py`. Le quattro animazioni sono nelle slide 5, 6, 7 e 20 (maestrɜ e «maestre e maestri» che si alternano su un tabellone a palette, in loop) e **partono da sole** quando si arriva sulla slide; per passare alla slide successiva serve un clic.
 
 ## Rigenerare la bozza
 Servono Node.js con `pptxgenjs`, Python 3 e `ffmpeg`.
