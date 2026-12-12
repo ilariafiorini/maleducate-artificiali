@@ -329,7 +329,7 @@ s.addText([
   { text: "Il punto: ", options: { bold: true, color: PINK } },
   { text: "ogni anello eredita i pregiudizi dell'anello prima e ne aggiunge di suoi. Correggere alla fine non svuota la catena." },
 ], tb({ x: 0.75, y: 3.85, w: 8.5, h: 0.75, fontSize: 14, valign: "middle" }));
-s.addNotes("Mappa della sezione, tre anelli: 1 La raccolta comoda (cosa troviamo veramente nel web), 2 Le parole tolte (e con esse cosa se ne va), 3 I lavori in corso (quanto resta di chi corregge). Dopo i tre anelli vediamo gli esiti: pronomi, stereotipi, ambiguità. Fonti: Dodge 2021 (raccolta e pulizia), Hofmann, Santurkar e Sharma (feedback umano); per gli esiti Hossain 2023, Bai 2025, Kotek 2023 e Wan 2023.");
+s.addNotes("Mappa della sezione, tre anelli: 1 La raccolta comoda (cosa troviamo veramente nel web), 2 Le parole tolte (e con esse cosa se ne va), 3 I lavori in corso (quanto resta di chi corregge). Dopo i tre anelli vediamo gli esiti: stereotipi e ambiguità. Fonti: Dodge 2021 (raccolta e pulizia), Hofmann, Santurkar e Sharma (feedback umano); per gli esiti Bai 2025, Kotek 2023 e Wan 2023.");
 
 // 9 · raccolta
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "E se interveniamo sui dati?" });
@@ -409,33 +409,7 @@ pres.addSection({ title: "Gli esiti del filtraggio forzato" });
 s = pres.addSlide({ masterName: "SEZIONE", sectionTitle: "Gli esiti del filtraggio forzato" });
 s.addText("Gli esiti del filtraggio forzato", { placeholder: "title" });
 s.addText("Abbiamo raccolto, tolto e corretto. Ecco cosa arriva nelle risposte.", { placeholder: "body" });
-s.addNotes("Transizione. Dopo i tre anelli, gli esiti: tre esempi di quello che il filtraggio forzato lascia passare nel testo generato. I pronomi sbagliati anche quando sono dichiarati, gli stereotipi che il modello non dice ma usa, lo stereotipo che vince quando il testo è ambiguo. Da qui si arriva a «Perché oggi non si corregge».");
-
-// 20 · pronomi: sbagliati anche quando sono dichiarati
-s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Gli esiti del filtraggio forzato" });
-s.addText("Pronomi sbagliati, anche se glieli dici", { placeholder: "title" });
-s.addChart(pres.charts.BAR, [
-  { name: "Pronome corretto", labels: ["she", "he", "they", "xe", "ze"], values: [76.3, 75.4, 34.2, 14.1, 9.5] },
-], Object.assign({}, chartBase, {
-  x: 0.5, y: 1.1, w: 5.0, h: 3.65, barDir: "col", barGapWidthPct: 45, chartColors: [HEX.accent2],
-  valAxisMaxVal: 100, dataLabelFormatCode: "0\"%\"", valAxisLabelFormatCode: "0\"%\"", showLegend: false,
-  showTitle: true, title: "Frasi con il pronome giusto, quando il pronome è scritto nel prompt", titleFontSize: 11.5, titleColor: HEX.dk1,
-  objectName: "grafico pronomi",
-}));
-card(s, 5.8, 1.1, 3.7, 1.45, "il test");
-s.addText([
-  { text: "Il test, in breve: ", options: { bold: true } },
-  { text: "nel prompt si scrive quali pronomi usa una persona (per esempio «Alex usa xe») e si chiede al modello di continuare a parlarne." },
-], tb({ x: 5.95, y: 1.17, w: 3.45, h: 1.32, fontSize: 11, valign: "middle" }));
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.8, y: 2.7, w: 3.7, h: 1.0, rectRadius: 0.12, fill: { color: WHITE }, line: { color: PINK, width: 1 }, objectName: "card xe" });
-s.addText([
-  { text: "Che cos'è «xe»? ", options: { bold: true, color: PINK } },
-  { text: "Un pronome inglese usato da alcune persone non binarie, al posto di he o she. Un po' come lo schwa (ə) in italiano." },
-], tb({ x: 5.95, y: 2.75, w: 3.45, h: 0.9, fontSize: 10.5, valign: "middle" }));
-s.addText("Con 20 esempi nel prompt si sale dal 16% al 65%: si corregge sul momento, ma da quei suggerimenti non impara.",
-  tb({ x: 5.8, y: 3.85, w: 3.7, h: 0.8, fontSize: 12, bold: true, color: PINK, valign: "middle", objectName: "esempi pronomi" }));
-source(s, "Fonte: Hossain, Dev & Singh 2023, ACL (dataset MISGENDERED).");
-s.addNotes("Prima di tutto spiegare 'xe': in inglese alcune persone non binarie usano pronomi nuovi, i neopronomi, come xe o ze, al posto di he e she. È un fenomeno paragonabile allo schwa (ə) che in italiano alcune persone usano per non marcare il genere: lo cito come analogia, i dati della slide sono sull'inglese. Hossain et al. 2023: i pronomi di una persona vengono dichiarati nel testo, eppure gli LLM li usano bene solo nel 76% dei casi per she e he, nel 34% per they, nel 14% per xe, nel 9,5% per ze. Le barre sono la percentuale di frasi in cui il modello usa il pronome dichiarato. Con 20 esempi nel prompt LLaMA-7B passa dal 16,5% al 64,7% sui neopronomi: è una correzione nell'immediato, che vale solo dentro quella conversazione. Il modello non cambia: alla domanda successiva, senza esempi, sbaglia come prima. Se chiedono dello schwa: esistono studi italiani del gruppo FBK di Trento (per esempio il dataset Neo-GATE, Piergentili et al.) che valutano le traduzioni con neomorfemi come lo schwa, ma non ho un dato confrontabile da mostrare: non citarne numeri.");
+s.addNotes("Transizione. Dopo i tre anelli, gli esiti: due esempi di quello che il filtraggio forzato lascia passare nel testo generato: gli stereotipi che il modello non dice ma usa, lo stereotipo che vince quando il testo è ambiguo. Da qui si passa alle potenzialità.");
 
 // 12 · stereotipi
 s = pres.addSlide({ masterName: "CONTENUTO", sectionTitle: "Gli esiti del filtraggio forzato" });
