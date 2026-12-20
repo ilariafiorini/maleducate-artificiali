@@ -23,6 +23,6 @@ La versione presentata è la **v15**, che è anche quella in [`presentazione/`](
 | [v14](v14_tagli_tempi/) | 12 dic | `7a68f3d` | Tagli per i tempi |
 | [v15](v15_video_windows/) | 12 dic | `9a55cc3` | Video fermi sull'ultimo fotogramma (riquadro nero con LibreOffice su Windows) |
 
-Ogni versione ha anche un tag git con lo stesso nome (`v1` … `v15`, `v4.1`), se si preferisce tornare allo stato completo del repository in quel momento.
+Per tornare allo stato completo del repository in quel momento basta aprire il commit indicato (su GitHub: *Browse files* dal commit).
 
 Nota sui nomi: nella cartella Dropbox del talk la prima bozza si chiama `..._v2.pptx` e la v4.1 `..._bozza.pptx`; qui seguono l'ordine dei commit.
